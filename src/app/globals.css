@@ -8,8 +8,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist);
+  --font-geist: var(--font-geist);
   --font-mono: var(--font-geist-mono);
+  --font-cinzel: var(--font-cinzel);
+  --font-barlow-condensed: var(--font-barlow-condensed);
+  --font-dm-serif-text: var(--font-dm-serif-text);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +26,549 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist), Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================================================
+   Reusable Semantic Cinematic Typography System
+   ========================================================================== */
+
+.type-royal-title {
+  font-family: var(--font-cinzel), serif;
+  font-weight: 800;
+}
+
+.type-royal-subtitle {
+  font-family: var(--font-cinzel), serif;
+  font-weight: 500;
+}
+
+.type-chapter-heading {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.type-section-heading {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.type-character-name {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.type-narrative {
+  font-family: var(--font-dm-serif-text), serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.type-label {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.type-body {
+  font-family: var(--font-geist), sans-serif;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Avengers: Doomsday — Scoped Cinematic Navbar Styles
+   Palette:
+     Obsidian Black:    #080C09
+     Dark Emerald:      #10251A
+     Doom Green:        #387C50
+     Metallic Silver:   #C0C8C2
+     Muted Silver:      #9BAAA0
+     Emerald Highlight: #83D6A0
+   ========================================================================== */
+
+.doom-navbar {
+  background-color: rgba(8, 12, 9, 0);
+  border-bottom: 1px solid rgba(192, 200, 194, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-navbar--scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 9, 0.86) 0%,
+    rgba(10, 18, 13, 0.74) 100%
+  );
+  border-bottom-color: rgba(192, 200, 194, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(8, 12, 9, 0.45);
+}
+
+/* Initial page-load staggered entrance */
+@keyframes doom-nav-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.doom-nav-reveal {
+  opacity: 0;
+  animation: doom-nav-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--doom-delay, 0ms);
+}
+
+/* Metallic Shiny Text for DOOMSDAY logo */
+@keyframes doom-logo-shine {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+.doom-logo-shiny {
+  background-image: linear-gradient(
+    110deg,
+    #9baaa0 0%,
+    #c0c8c2 32%,
+    #ffffff 48%,
+    #d8efe0 52%,
+    #c0c8c2 68%,
+    #9baaa0 100%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(56, 124, 80, 0.24));
+  animation: doom-logo-shine 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transition: filter 300ms ease;
+}
+
+.doom-logo-link:hover .doom-logo-shiny,
+.doom-logo-link:focus-visible .doom-logo-shiny {
+  filter: drop-shadow(0 0 14px rgba(131, 214, 160, 0.34));
+}
+
+/* Desktop navigation link hover & active underline */
+.doom-nav-link {
+  position: relative;
+  color: #9baaa0;
+  transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #387c50 0%, #83d6a0 50%, #387c50 100%);
+  box-shadow:
+    0 0 8px rgba(131, 214, 160, 0.38),
+    0 0 3px rgba(56, 124, 80, 0.55);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.doom-nav-link:hover,
+.doom-nav-link:focus-visible,
+.doom-nav-link--active {
+  color: #f2f6f3;
+}
+
+.doom-nav-link:hover::after,
+.doom-nav-link:focus-visible::after,
+.doom-nav-link--active::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.doom-nav-link:focus-visible,
+.doom-logo-link:focus-visible,
+.doom-mobile-toggle:focus-visible,
+.doom-mobile-link:focus-visible {
+  outline: 1.5px solid rgba(131, 214, 160, 0.7);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* Mobile staggered overlay & items */
+.doom-mobile-overlay {
+  background:
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(16, 37, 26, 0.82) 0%,
+      rgba(8, 12, 9, 0.97) 58%
+    ),
+    #080c09;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 340ms step-end;
+}
+
+.doom-mobile-overlay--open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0ms step-start;
+}
+
+.doom-mobile-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+.doom-mobile-overlay--open .doom-mobile-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--doom-mobile-delay, 80ms);
+}
+
+.doom-mobile-link {
+  position: relative;
+  color: #9baaa0;
+  transition: color 260ms ease;
+}
+
+.doom-mobile-link:hover,
+.doom-mobile-link:focus-visible,
+.doom-mobile-link--active {
+  color: #f2f6f3;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .doom-navbar,
+  .doom-nav-link,
+  .doom-nav-link::after,
+  .doom-logo-shiny,
+  .doom-mobile-overlay,
+  .doom-mobile-item,
+  .doom-mobile-link,
+  .doom-hamburger-line {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+
+  .doom-nav-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .doom-logo-shiny {
+    background-position: 50% 50%;
+  }
+
+  .doom-mobile-item {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Avengers: Doomsday — Scoped Cinematic Hero Styles
+   ========================================================================== */
+
+.doom-hero-saga {
+  font-size: clamp(0.6875rem, 1.05vw, 0.875rem);
+  color: #c6ac7c;
+  text-shadow: 0 2px 10px rgba(8, 11, 10, 0.9);
+}
+
+.doom-hero-subtitle {
+  font-size: clamp(0.8125rem, 1.55vw, 1.3rem);
+  color: #d6c096;
+  text-shadow: 0 2px 12px rgba(8, 11, 10, 0.9);
+}
+
+.doom-hero-title {
+  font-size: clamp(3.15rem, 9.2vw, 9.25rem);
+  background-image: linear-gradient(
+    180deg,
+    #f9f1dc 0%,
+    #e2c88f 40%,
+    #b69454 76%,
+    #777b61 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(8, 11, 10, 0.88));
+}
+
+.doom-hero-tagline {
+  font-size: clamp(1.125rem, 1.9vw, 1.55rem);
+  text-shadow: 0 2px 12px rgba(8, 11, 10, 0.92);
+}
+
+.doom-hero-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 9, 0.34) 0%,
+    rgba(8, 12, 9, 0) 20%,
+    rgba(8, 12, 9, 0) 52%,
+    rgba(8, 12, 9, 0.56) 76%,
+    rgba(8, 12, 9, 0.84) 100%
+  );
+}
+
+.doom-hero-emerald-aura {
+  background: radial-gradient(
+    ellipse 54% 30% at 50% 78%,
+    rgba(8, 12, 9, 0.62) 0%,
+    rgba(16, 37, 26, 0.3) 48%,
+    rgba(8, 12, 9, 0) 80%
+  );
+}
+
+@keyframes doom-scroll-float {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+.doom-scroll-chevron {
+  animation: doom-scroll-float 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-scroll-chevron {
+    animation: none !important;
+    opacity: 0.8;
+  }
+}
+
+/* ==========================================================================
+   Avengers: Doomsday — Scoped Chapter 01 (After the End) Styles
+   ========================================================================== */
+
+.doom-chapter-label {
+  font-size: clamp(0.75rem, 1vw, 0.9375rem);
+  color: #c6ac7c;
+  text-shadow: 0 2px 12px rgba(8, 11, 10, 0.9);
+}
+
+.doom-chapter-heading {
+  font-size: clamp(2.875rem, 6.2vw, 6.5rem);
+  color: #f2eee4;
+  text-shadow: 0 4px 18px rgba(8, 11, 10, 0.88);
+}
+
+.doom-chapter-question {
+  font-size: clamp(1.0625rem, 1.45vw, 1.4375rem);
+  color: #b8bdba;
+  text-shadow: 0 2px 14px rgba(8, 11, 10, 0.9);
+}
+
+.doom-chapter-narrative {
+  font-size: clamp(1.625rem, 3.1vw, 3rem);
+  color: #f2eee4;
+  text-shadow: 0 2px 14px rgba(8, 11, 10, 0.9);
+}
+
+.doom-chapter-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 9, 0.28) 0%,
+    rgba(8, 12, 9, 0) 22%,
+    rgba(8, 12, 9, 0) 52%,
+    rgba(8, 12, 9, 0.45) 78%,
+    rgba(8, 12, 9, 0.72) 100%
+  );
+}
+
+.doom-scene2-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 9, 0.22) 0%,
+    rgba(8, 12, 9, 0) 20%,
+    rgba(8, 12, 9, 0) 62%,
+    rgba(8, 12, 9, 0.38) 82%,
+    rgba(8, 12, 9, 0.62) 100%
+  );
+}
+
+.doom-scene3-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 9, 0.26) 0%,
+    rgba(8, 12, 9, 0) 20%,
+    rgba(8, 12, 9, 0) 58%,
+    rgba(8, 12, 9, 0.44) 80%,
+    rgba(8, 12, 9, 0.72) 100%
+  );
+}
+
+/* ==========================================================================
+   Avengers: Doomsday — Scoped Chapter 02 (A Fractured Multiverse) Styles
+   ========================================================================== */
+
+.doom-ch2-heading-top {
+  font-size: clamp(2.625rem, 5.5vw, 5.65rem);
+  color: #f2eee4;
+  text-shadow: 0 4px 18px rgba(8, 11, 10, 0.88);
+}
+
+.doom-ch2-heading-bottom {
+  font-size: clamp(3rem, 6.5vw, 6.75rem);
+  color: #f2eee4;
+  text-shadow: 0 4px 20px rgba(8, 11, 10, 0.9);
+}
+
+.doom-ch2-narrative-lead {
+  font-size: clamp(1.625rem, 2.9vw, 2.85rem);
+  color: #f2eee4;
+  text-shadow: 0 2px 14px rgba(8, 11, 10, 0.92);
+}
+
+.doom-ch2-narrative-emphasis {
+  font-size: clamp(1.75rem, 3.3vw, 3.25rem);
+  color: #c6ac7c;
+  text-shadow: 0 2px 16px rgba(8, 11, 10, 0.94);
+}
+
+.doom-ch2-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 10, 0.28) 0%,
+    rgba(8, 11, 10, 0) 20%,
+    rgba(8, 11, 10, 0) 56%,
+    rgba(8, 11, 10, 0.48) 80%,
+    rgba(8, 11, 10, 0.76) 100%
+  );
+}
+
+.doom-ch2-s2-lead {
+  font-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  color: #f2eee4;
+  text-shadow: 0 2px 14px rgba(8, 11, 10, 0.9);
+}
+
+.doom-ch2-s2-emphasis {
+  font-size: clamp(1.875rem, 3.85vw, 3.85rem);
+  color: #c6ac7c;
+  text-shadow: 0 2px 16px rgba(8, 11, 10, 0.92);
+}
+
+.doom-ch2-s2-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 10, 0.24) 0%,
+    rgba(8, 11, 10, 0) 20%,
+    rgba(8, 11, 10, 0) 58%,
+    rgba(8, 11, 10, 0.44) 80%,
+    rgba(8, 11, 10, 0.72) 100%
+  );
+}
+
+.doom-ch2-s3-emphasis {
+  font-size: clamp(1.875rem, 3.85vw, 3.85rem);
+  color: #c6ac7c;
+  text-shadow:
+    0 2px 18px rgba(8, 11, 10, 0.96),
+    0 1px 4px rgba(8, 11, 10, 0.95);
+}
+
+.doom-ch2-s3-question {
+  font-size: clamp(2rem, 4.1vw, 4.15rem);
+  color: #c6ac7c;
+  text-shadow:
+    0 2px 20px rgba(8, 11, 10, 0.96),
+    0 1px 5px rgba(8, 11, 10, 0.95);
+}
+
+.doom-ch2-s3-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 10, 0.2) 0%,
+    rgba(8, 11, 10, 0) 18%,
+    rgba(8, 11, 10, 0) 46%,
+    rgba(8, 11, 10, 0.56) 72%,
+    rgba(8, 11, 10, 0.88) 100%
+  );
+}
+
+/* ==========================================================================
+   Avengers: Doomsday — Scoped Chapter 03 (The Rise of Doom) Styles
+   ========================================================================== */
+
+.doom-ch3-heading-top {
+  font-size: clamp(2.625rem, 5.4vw, 5.75rem);
+  color: #f2eee4;
+  text-shadow: 0 4px 18px rgba(8, 11, 10, 0.9);
+}
+
+.doom-ch3-heading-main {
+  font-size: clamp(4rem, 9.2vw, 9.5rem);
+  color: #82ae90;
+  text-shadow: 0 4px 22px rgba(8, 11, 10, 0.92);
+}
+
+.doom-ch3-identity-name {
+  font-size: clamp(2.125rem, 4.3vw, 4.35rem);
+  color: #c6ac7c;
+  text-shadow:
+    0 2px 18px rgba(8, 11, 10, 0.96),
+    0 1px 4px rgba(8, 11, 10, 0.95);
+}
+
+.doom-ch3-ambition-emphasis {
+  font-size: clamp(1.875rem, 3.6vw, 3.65rem);
+  color: #82ae90;
+  text-shadow:
+    0 2px 18px rgba(8, 11, 10, 0.96),
+    0 1px 4px rgba(8, 11, 10, 0.95);
+}
+
+.doom-ch3-vignette {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 11, 10, 0.28) 0%,
+    rgba(8, 11, 10, 0) 20%,
+    rgba(8, 11, 10, 0) 50%,
+    rgba(8, 11, 10, 0.56) 76%,
+    rgba(8, 11, 10, 0.84) 100%
+  );
 }
