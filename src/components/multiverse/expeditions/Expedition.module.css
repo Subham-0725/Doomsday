@@ -1,0 +1,118 @@
+/* Transparent overlay so the live 3D Earth stays visible throughout orbital dive & ascent! */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.arrivalLayer,
+.envPreviewLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.arrivalImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+/* Cool upper-atmosphere horizon glow during live 3D Earth dive */
+.atmoGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 96% 42% at 50% 100%, rgba(108, 166, 248, 0.56) 0%, rgba(36, 60, 80, 0.22) 48%, transparent 78%);
+  will-change: opacity;
+}
+
+/* Subtle peripheral plasma streaks — leaves the center view of Earth unobstructed */
+.plasmaLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 56% at 50% 50%, transparent 48%, rgba(232, 199, 141, 0.38) 76%, rgba(108, 166, 248, 0.32) 100%);
+  will-change: opacity, transform;
+}
+
+/* Three depth-separated cool daylight cloud decks matching arrival.webp & environment.webp */
+.cloudFar {
+  position: absolute;
+  inset: -14%;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 40% at 22% 32%, rgba(206, 214, 224, 0.88) 0%, rgba(176, 188, 202, 0.55) 52%, transparent 80%),
+    radial-gradient(ellipse 62% 44% at 78% 66%, rgba(214, 220, 228, 0.92) 0%, rgba(180, 190, 204, 0.58) 54%, transparent 82%),
+    radial-gradient(ellipse 70% 52% at 50% 50%, rgba(198, 208, 220, 0.85) 0%, transparent 78%);
+  filter: blur(26px);
+  will-change: opacity, transform;
+}
+
+.cloudMid {
+  position: absolute;
+  inset: -18%;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 32% at 34% 62%, rgba(230, 234, 240, 0.92) 0%, rgba(192, 200, 210, 0.58) 48%, transparent 76%),
+    radial-gradient(ellipse 48% 36% at 68% 34%, rgba(238, 240, 244, 0.94) 0%, rgba(196, 204, 214, 0.54) 48%, transparent 76%),
+    radial-gradient(ellipse 54% 38% at 50% 84%, rgba(220, 226, 232, 0.88) 0%, transparent 74%);
+  filter: blur(18px);
+  will-change: opacity, transform;
+}
+
+.cloudFore {
+  position: absolute;
+  inset: -22%;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 44% 30% at 18% 48%, rgba(242, 242, 240, 0.92) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 34% at 80% 42%, rgba(232, 236, 240, 0.9) 0%, transparent 74%),
+    radial-gradient(ellipse 68% 48% at 50% 50%, rgba(226, 230, 236, 0.88) 0%, transparent 82%);
+  filter: blur(14px);
+  will-change: opacity, transform;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(210, 218, 226, 0.42) 0%, rgba(18, 26, 32, 0.58) 100%);
+  pointer-events: none;
+}
+
+.skipBtn {
+  position: fixed;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.5rem, 4svh, 2.6rem);
+  z-index: 45;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(242, 238, 228, 0.36);
+  background: rgba(8, 13, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(242, 238, 228, 0.9);
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.skipBtn:hover,
+.skipBtn:focus-visible {
+  border-color: #c6ac7c;
+  color: #ffffff;
+  outline: none;
+}

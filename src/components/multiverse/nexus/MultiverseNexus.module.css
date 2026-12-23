@@ -1,0 +1,500 @@
+.nexusHeader {
+  position: absolute;
+  top: var(--nexus-header-top, clamp(7.25rem, 15svh, 8.25rem));
+  left: 50%;
+  transform: translate3d(-50%, 8px, 0);
+  z-index: 4;
+  text-align: center;
+  width: min(94vw, 68rem);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nexusHeader.visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.nexusHeader.headerDimmed {
+  opacity: 0.72;
+}
+
+.eyebrow {
+  font-size: clamp(0.625rem, 0.75vw, 0.75rem);
+  letter-spacing: 0.3em;
+  color: rgba(198, 172, 124, 0.88);
+  margin-bottom: 0.35rem;
+  text-shadow: 0 2px 12px rgba(3, 5, 9, 0.92);
+}
+
+.heading {
+  font-size: clamp(1.65rem, 3.1vw, 3.05rem);
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  color: #f2eee4;
+  text-shadow: 0 6px 26px rgba(3, 5, 9, 0.92);
+  white-space: nowrap;
+}
+
+.headingGold {
+  color: #c6ac7c;
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  font-size: clamp(0.92rem, 1.15vw, 1.1rem);
+  color: rgba(242, 238, 228, 0.8);
+  text-shadow: 0 2px 12px rgba(3, 5, 9, 0.92);
+}
+
+.hoverBadge {
+  position: absolute;
+  top: clamp(13rem, 25svh, 16rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(198, 172, 124, 0.36);
+  background: rgba(8, 13, 26, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.hoverDesignation {
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  color: #c6ac7c;
+}
+
+.hoverDivider {
+  width: 1px;
+  height: 12px;
+  background: rgba(242, 238, 228, 0.25);
+}
+
+.hoverName {
+  font-size: 0.8125rem;
+  color: #f2eee4;
+}
+
+.overview {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 5.5rem clamp(1.25rem, 5vw, 4.5rem) 4rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overview.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.overviewEditorial {
+  width: min(100%, 34rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem) 0;
+  pointer-events: auto;
+}
+
+.overviewDesignation {
+  font-size: 0.72rem;
+  letter-spacing: 0.36em;
+  color: var(--reality-accent, #c6ac7c);
+  margin-bottom: 0.65rem;
+  text-shadow: 0 2px 12px rgba(3, 5, 9, 0.92);
+}
+
+.overviewName {
+  font-size: clamp(2.25rem, 4.6vw, 3.85rem);
+  line-height: 0.98;
+  letter-spacing: 0.08em;
+  color: #f2eee4;
+  text-shadow: 0 6px 28px rgba(3, 5, 9, 0.94);
+}
+
+.overviewTitle {
+  margin-top: 0.65rem;
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  color: #c6ac7c;
+  text-shadow: 0 2px 14px rgba(3, 5, 9, 0.92);
+}
+
+.overviewDesc {
+  margin-top: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: rgba(242, 238, 228, 0.88);
+  max-width: 44ch;
+  text-shadow: 0 2px 12px rgba(3, 5, 9, 0.9);
+}
+
+.overviewActions {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.inspectHint {
+  font-size: 0.625rem;
+  letter-spacing: 0.28em;
+  color: rgba(198, 172, 124, 0.72);
+}
+
+.skipBtn {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.5rem, 4svh, 2.6rem);
+  z-index: 6;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(242, 238, 228, 0.28);
+  background: rgba(3, 5, 9, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(242, 238, 228, 0.86);
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.skipBtn:hover,
+.skipBtn:focus-visible {
+  border-color: #c6ac7c;
+  color: #ffffff;
+  outline: none;
+}
+
+.rosterBlock {
+  margin-top: 1.35rem;
+}
+
+.rosterLabel {
+  font-size: 0.625rem;
+  letter-spacing: 0.28em;
+  color: rgba(198, 172, 124, 0.82);
+  margin-bottom: 0.7rem;
+}
+
+.rosterList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.9rem;
+}
+
+.rosterItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.avatarWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(198, 172, 124, 0.42);
+  background: #080d1a;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.avatarName {
+  font-size: 0.8125rem;
+  color: #f2eee4;
+}
+
+.returnBtn {
+  min-height: 42px;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid rgba(198, 172, 124, 0.56);
+  background: rgba(8, 13, 26, 0.78);
+  color: #f2eee4;
+  font-size: 0.6875rem;
+  letter-spacing: 0.26em;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+.enterRealityBtn {
+  min-height: 42px;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid #c6ac7c;
+  background: linear-gradient(135deg, rgba(198, 172, 124, 0.26) 0%, rgba(36, 60, 80, 0.52) 100%);
+  color: #f2eee4;
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.enterRealityBtn:hover,
+.enterRealityBtn:focus-visible {
+  border-color: #e8c78d;
+  box-shadow: 0 0 18px rgba(232, 199, 141, 0.28);
+  outline: none;
+}
+
+.returnBtn:hover,
+.returnBtn:focus-visible {
+  background: rgba(198, 172, 124, 0.16);
+  border-color: #c6ac7c;
+  color: #ffffff;
+  outline: none;
+}
+
+/* Minimal Zone 03 bottom bar in NEXUS_EXPLORE */
+.controlsBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(1rem, 2.8svh, 1.8rem);
+  z-index: 4;
+  width: min(100%, 84rem);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3.5vw, 3rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.controlsBar.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.barHint {
+  font-size: 0.625rem;
+  letter-spacing: 0.28em;
+  color: rgba(242, 238, 228, 0.62);
+}
+
+.barActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+.selectorWrap {
+  position: relative;
+}
+
+.selectorMenu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.65rem);
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 0.35rem;
+  border: 1px solid rgba(198, 172, 124, 0.34);
+  background: rgba(5, 8, 13, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: rgba(242, 238, 228, 0.86);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.menuItem:hover,
+.menuItem:focus-visible,
+.realityBtnHover,
+.realityBtnActive {
+  border-left-color: var(--btn-accent, #c6ac7c);
+  background: rgba(23, 37, 84, 0.34);
+  color: #f2eee4;
+  outline: none;
+}
+
+.menuItemSub {
+  margin-left: auto;
+  color: rgba(198, 172, 124, 0.76);
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+}
+
+.realityDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--btn-accent, #c6ac7c);
+}
+
+.utilityBtn {
+  padding: 0.35rem 0.25rem;
+  background: transparent;
+  border: none;
+  color: rgba(198, 172, 124, 0.82);
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.utilityBtn:hover,
+.utilityBtn:focus-visible {
+  color: #f2eee4;
+  outline: none;
+}
+
+/* Enter Nexus CTA revealed at end of Phase 1 scroll */
+.enterNexusBtn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(2.2rem, 6svh, 4rem);
+  transform: translate3d(-50%, 10px, 0);
+  z-index: 4;
+  min-height: 44px;
+  padding: 0.75rem 1.8rem;
+  border: 1px solid rgba(198, 172, 124, 0.68);
+  background: rgba(8, 13, 26, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f2eee4;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+
+.enterNexusBtn.visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: auto;
+}
+
+.enterNexusBtn:hover,
+.enterNexusBtn:focus-visible {
+  background: rgba(198, 172, 124, 0.18);
+  border-color: #c6ac7c;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  .heading {
+    white-space: normal;
+    font-size: clamp(1.5rem, 6.8vw, 2.2rem);
+  }
+
+  .controlsBar {
+    flex-direction: column;
+    align-items: center;
+    bottom: 0.9rem;
+    gap: 0.45rem;
+  }
+
+  .barHint {
+    font-size: 0.5625rem;
+    letter-spacing: 0.2em;
+  }
+
+  .selectorMenu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .overview {
+    align-items: flex-end;
+    padding: 4.5rem 1rem 2rem;
+  }
+
+  .overviewEditorial {
+    width: 100%;
+    padding: 1rem 0 0.5rem;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(3, 5, 9, 0.82) 26%,
+      rgba(3, 5, 9, 0.96) 100%
+    );
+  }
+
+  .rosterList {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .avatarWrap {
+    width: 34px;
+    height: 34px;
+  }
+
+  .controlsBar {
+    bottom: 0.9rem;
+  }
+
+  .realityBtn {
+    min-height: 34px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexusHeader,
+  .overview,
+  .controlsBar,
+  .enterNexusBtn {
+    transition: opacity 200ms ease;
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  .overview {
+    transform: none;
+  }
+}

@@ -1,0 +1,375 @@
+/* Purely environmental Void composition — zero characters, zero WebGL overhead */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  color: #ded6c8;
+  background: #0d0c10;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envWrap {
+  position: absolute;
+  inset: -1.5%;
+  will-change: transform;
+}
+
+/* Nearly imperceptible cinematic breathing — keeps static ruins & Alioth grounded */
+.envBreathe {
+  animation: voidBreathe 28s ease-in-out infinite alternate;
+}
+
+@keyframes voidBreathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.024) translate3d(-0.4%, -0.3%, 0);
+  }
+}
+
+.envImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Preserves Alioth in the upper-right sky and ruined monuments across the horizon */
+  object-position: 64% 38%;
+}
+
+/* Layer 01: Occasional localized distant storm glow behind Alioth (no full-screen flash) */
+.distantStorm {
+  position: absolute;
+  top: 4%;
+  right: 8%;
+  width: 44vw;
+  height: 36vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(138, 92, 168, 0.22) 0%,
+    rgba(100, 81, 110, 0.09) 46%,
+    transparent 74%
+  );
+  opacity: 0.2;
+  animation: distantStormPulse 11s ease-in-out infinite;
+}
+
+@keyframes distantStormPulse {
+  0%,
+  70%,
+  100% {
+    opacity: 0.16;
+  }
+  75% {
+    opacity: 0.56;
+  }
+  79% {
+    opacity: 0.22;
+  }
+  83% {
+    opacity: 0.44;
+  }
+}
+
+/* Layer 02: Soft midground drifting haze */
+.midHaze {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: 42%;
+  height: 28%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(48, 42, 56, 0.2) 32%,
+    rgba(100, 81, 110, 0.12) 64%,
+    transparent 100%
+  );
+  animation: hazeDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes hazeDrift {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  100% {
+    transform: translate3d(3%, -4px, 0);
+  }
+}
+
+/* Layer 03: Restrained low ground-level mist */
+.groundMist {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -2%;
+  height: 30%;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(13, 12, 16, 0.28) 72%, rgba(13, 12, 16, 0.62) 100%),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(133, 121, 104, 0.14) 30%,
+      rgba(100, 81, 110, 0.08) 62%,
+      transparent 100%
+    );
+  animation: mistDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(3%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+/* Sparse wind-carried wasteland dust */
+.dustField {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dustSpeck {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(222, 214, 200, 0.42);
+  animation: speckDrift linear infinite;
+}
+
+@keyframes speckDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.45;
+  }
+  82% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(14vw, -3vh, 0);
+    opacity: 0;
+  }
+}
+
+/* Localized scrim strongest behind left editorial column, fading cleanly before Alioth */
+.localizedScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 12, 16, 0.88) 0%,
+      rgba(13, 12, 16, 0.62) 26%,
+      rgba(13, 12, 16, 0.22) 48%,
+      transparent 66%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 12, 16, 0.38) 0%,
+      transparent 20%,
+      transparent 78%,
+      rgba(13, 12, 16, 0.62) 100%
+    );
+}
+
+/* Protected layout regions: left editorial text (~34%), open right wasteland & Alioth */
+.layout {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: min(100%, 96rem);
+  margin: 0 auto;
+  padding: clamp(6.6rem, 13svh, 8.2rem) clamp(1.25rem, 4vw, 3.6rem)
+    clamp(1.8rem, 4svh, 3rem);
+  display: flex;
+  align-items: center;
+}
+
+.copyCol {
+  max-width: min(36vw, 29rem);
+  min-width: 280px;
+}
+
+.regRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.38rem;
+}
+
+.regTick {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #a64d35;
+}
+
+.expeditionMeta {
+  font-size: 0.625rem;
+  letter-spacing: 0.32em;
+  color: #ded6c8;
+  text-shadow: 0 2px 10px rgba(13, 12, 16, 0.94);
+}
+
+.realityMeta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  color: #9b84aa;
+  margin-bottom: 0.55rem;
+  text-shadow: 0 2px 10px rgba(13, 12, 16, 0.94);
+}
+
+.rustRule {
+  display: block;
+  width: 88px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #a64d35 0%, #64516e 68%, transparent 100%);
+  margin-bottom: 0.85rem;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.85;
+  letter-spacing: 0.03em;
+  text-shadow: 0 6px 24px rgba(13, 12, 16, 0.88);
+}
+
+.headingTop {
+  font-size: clamp(2.35rem, 4.3vw, 3.9rem);
+  color: #ded6c8;
+}
+
+.headingMain {
+  font-size: clamp(4.2rem, 8.8vw, 7.8rem);
+  background-image: linear-gradient(
+    180deg,
+    #eee7dc 0%,
+    #ded6c8 46%,
+    #766381 86%,
+    #52415c 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: url(#voidTemporalErosion);
+}
+
+.subtitle {
+  margin-top: 1rem;
+  font-size: clamp(1.08rem, 1.48vw, 1.36rem);
+  color: #ded6c8;
+  text-shadow: 0 2px 12px rgba(13, 12, 16, 0.94);
+}
+
+.locationMeta {
+  margin-top: 0.5rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  color: #a64d35;
+  text-shadow: 0 2px 10px rgba(13, 12, 16, 0.94);
+}
+
+.narrative {
+  margin-top: 0.95rem;
+  font-size: 0.88rem;
+  line-height: 1.66;
+  color: rgba(222, 214, 200, 0.92);
+  max-width: 42ch;
+  text-shadow: 0 2px 10px rgba(13, 12, 16, 0.94);
+}
+
+.primaryActions {
+  margin-top: 1.7rem;
+}
+
+.returnBtn {
+  min-height: 44px;
+  padding: 0.65rem 1.45rem;
+  border: 1px solid rgba(166, 77, 53, 0.68);
+  background: rgba(13, 12, 16, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ded6c8;
+  font-size: 0.625rem;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.returnBtn:hover,
+.returnBtn:focus-visible {
+  background: rgba(100, 81, 110, 0.32);
+  border-color: #ded6c8;
+  color: #ffffff;
+  outline: none;
+}
+
+/* ── TABLET ── */
+@media (max-width: 1024px) {
+  .copyCol {
+    max-width: 26rem;
+  }
+
+  .envImg {
+    object-position: 68% 36%;
+  }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 680px) {
+  .layout {
+    align-items: flex-end;
+    padding: 5.5rem 1.25rem 2.2rem;
+    overflow-y: auto;
+  }
+
+  .copyCol {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .envImg {
+    /* Frame Alioth clearly above the mobile bottom text block */
+    object-position: 74% 26%;
+  }
+
+  .localizedScrim {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 12, 16, 0.38) 0%,
+      transparent 28%,
+      rgba(13, 12, 16, 0.78) 64%,
+      rgba(13, 12, 16, 0.94) 100%
+    );
+  }
+
+  .dustField,
+  .midHaze {
+    display: none;
+  }
+
+  .headingMain {
+    font-size: clamp(3.3rem, 16.5vw, 4.9rem);
+  }
+
+  .narrative {
+    font-size: 0.84rem;
+  }
+}

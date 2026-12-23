@@ -1,0 +1,254 @@
+.section {
+  position: relative;
+  width: 100%;
+  height: 360vh;
+  background-color: #030509;
+  color: #f2eee4;
+}
+
+.sectionReduced {
+  height: 100svh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 58% at 62% 48%, rgba(23, 37, 84, 0.24) 0%, transparent 66%),
+    #030509;
+}
+
+.canvasLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canvasReady {
+  opacity: 1;
+}
+
+.overlayVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 5, 9, 0.62) 0%,
+      rgba(3, 5, 9, 0) 24%,
+      rgba(3, 5, 9, 0) 70%,
+      rgba(3, 5, 9, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse 72% 62% at 50% 48%,
+      transparent 44%,
+      rgba(3, 5, 9, 0.56) 100%
+    );
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  width: min(100%, 84rem);
+  margin: 0 auto;
+  padding: 6rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: clamp(0.6875rem, 0.95vw, 0.8125rem);
+  letter-spacing: 0.34em;
+  color: #c6ac7c;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 12px rgba(3, 5, 9, 0.9);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(3.15rem, 8.6vw, 8.1rem);
+  line-height: 0.92;
+  letter-spacing: 0.11em;
+  color: #f2eee4;
+  text-shadow: 0 8px 34px rgba(3, 5, 9, 0.92);
+}
+
+.headingLine {
+  display: block;
+}
+
+.headingGold {
+  background-image: linear-gradient(
+    180deg,
+    #f2eee4 0%,
+    #e2cca0 46%,
+    #c6ac7c 78%,
+    #8f7a52 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(3, 5, 9, 0.92));
+}
+
+.subtitle {
+  margin-top: 1.4rem;
+  font-size: clamp(1.125rem, 1.9vw, 1.6rem);
+  color: rgba(242, 238, 228, 0.88);
+  text-shadow: 0 2px 14px rgba(3, 5, 9, 0.92);
+}
+
+.stageCopy {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(4.5rem, 11svh, 7rem);
+  transform: translateX(-50%);
+  z-index: 3;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  width: min(92vw, 42rem);
+}
+
+.stageEyebrow {
+  font-size: clamp(0.6875rem, 0.9vw, 0.8125rem);
+  letter-spacing: 0.36em;
+  color: #c6ac7c;
+  margin-bottom: 0.55rem;
+  text-shadow: 0 2px 12px rgba(3, 5, 9, 0.9);
+}
+
+.stageLine {
+  font-size: clamp(1.25rem, 2.3vw, 1.95rem);
+  color: #f2eee4;
+  text-shadow: 0 3px 16px rgba(3, 5, 9, 0.92);
+}
+
+.scrollIndicator {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.5rem, 4svh, 2.6rem);
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.scrollText {
+  font-size: 0.6875rem;
+  letter-spacing: 0.32em;
+  color: rgba(242, 238, 228, 0.72);
+  text-shadow: 0 2px 10px rgba(3, 5, 9, 0.9);
+}
+
+.scrollLine {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(198, 172, 124, 0.85) 0%, transparent 100%);
+  animation: mv-scroll-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes mv-scroll-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+}
+
+/* Lightweight static cosmic fallback when WebGL is unavailable or context is lost */
+.fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 68% 48%, rgba(23, 37, 84, 0.5) 0%, rgba(8, 13, 26, 0.4) 38%, transparent 66%),
+    #030509;
+}
+
+.fallbackStars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, #f2eee4 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 68%, #cbd5e1 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 18%, #c6ac7c 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 26%, #f2eee4 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 86% 64%, #a5f3fc 0%, transparent 100%),
+    radial-gradient(1px 1px at 62% 78%, #ddd6fe 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 14%, #f2eee4 0%, transparent 100%);
+  background-size: 360px 360px;
+}
+
+.fallbackPlanet {
+  position: absolute;
+  right: max(6vw, 24px);
+  top: 50%;
+  width: min(46vw, 440px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 72% 32%, rgba(96, 165, 250, 0.6) 0%, rgba(21, 72, 122, 0.52) 26%, rgba(7, 24, 50, 0.94) 64%, #030509 92%);
+  box-shadow:
+    inset -18px 8px 46px rgba(3, 5, 9, 0.92),
+    0 0 60px rgba(96, 165, 250, 0.16);
+}
+
+.fallbackHorizon {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent 0%, #030509 100%);
+}
+
+@media (max-width: 767px) {
+  .heroCopy {
+    justify-content: flex-start;
+    padding-top: 7.5rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .heading {
+    font-size: clamp(2.55rem, 13vw, 4rem);
+  }
+
+  .fallbackPlanet {
+    right: 50%;
+    top: 62%;
+    transform: translate(50%, -50%);
+    width: min(72vw, 300px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollLine {
+    animation: none;
+    opacity: 0.72;
+  }
+
+  .canvasLayer {
+    transition: none;
+  }
+}

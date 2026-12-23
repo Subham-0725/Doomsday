@@ -1,0 +1,667 @@
+/* Pure HTML/CSS/GSAP Illuminati Assembly stage — zero WebGL overhead inside Earth-838 */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  color: #eae8df;
+  background: #101820;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envWrap {
+  position: absolute;
+  inset: -2%;
+  will-change: transform;
+  transition: transform 200ms ease-out;
+}
+
+.envImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+}
+
+/* Localized slate-obsidian scrim preserving natural marble & gold architecture */
+.localizedScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 24, 32, 0.84) 0%,
+      rgba(16, 24, 32, 0.5) 30%,
+      rgba(16, 24, 32, 0.08) 56%,
+      rgba(16, 24, 32, 0.14) 84%,
+      rgba(16, 24, 32, 0.36) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 24, 32, 0.34) 0%,
+      transparent 18%,
+      transparent 72%,
+      rgba(16, 24, 32, 0.76) 100%
+    );
+}
+
+/* Protected layout regions */
+.layout {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: min(100%, 98rem);
+  margin: 0 auto;
+  padding: clamp(5.8rem, 11svh, 7.2rem) clamp(1.25rem, 3.6vw, 3.2rem)
+    clamp(0.75rem, 1.8svh, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ── ENSEMBLE ROW ── */
+.ensembleRow {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 31%) 1fr;
+  align-items: stretch;
+  gap: clamp(0.5rem, 1.4vw, 1.2rem);
+}
+
+.copyCol {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 28rem;
+  padding-bottom: 1.4rem;
+}
+
+.regRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.3rem;
+}
+
+.regTick {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #c5ab76;
+}
+
+.expeditionMeta {
+  font-size: 0.625rem;
+  letter-spacing: 0.32em;
+  color: #c5ab76;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.realityMeta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  color: #c2ccd1;
+  margin-bottom: 0.45rem;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.goldRule {
+  display: block;
+  width: 84px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #c5ab76 0%, #c2ccd1 72%, transparent 100%);
+  margin-bottom: 0.65rem;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.85;
+  letter-spacing: 0.03em;
+  text-shadow: 0 4px 22px rgba(16, 24, 32, 0.78);
+}
+
+.headingTop {
+  font-size: clamp(1.9rem, 3.4vw, 2.95rem);
+  color: #eae8df;
+}
+
+.headingMain {
+  font-size: clamp(3.6rem, 7.2vw, 6.6rem);
+  background-image: linear-gradient(
+    180deg,
+    #f5f4ef 0%,
+    #eae8df 38%,
+    #c2ccd1 76%,
+    #718d9e 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  margin-top: 0.8rem;
+  font-size: clamp(1.04rem, 1.4vw, 1.28rem);
+  color: #eae8df;
+  text-shadow: 0 2px 12px rgba(16, 24, 32, 0.92);
+}
+
+.locationMeta {
+  margin-top: 0.4rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  color: #c5ab76;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.narrative {
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: rgba(234, 232, 223, 0.92);
+  max-width: 40ch;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.primaryActions {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.primaryBtn {
+  min-height: 40px;
+  padding: 0.58rem 1.35rem;
+  border: 1px solid #c5ab76;
+  background: rgba(16, 24, 32, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #eae8df;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.primaryBtn:hover,
+.primaryBtn:focus-visible {
+  background: rgba(197, 171, 118, 0.26);
+  border-color: #f5f4ef;
+  outline: none;
+}
+
+.returnBtn {
+  min-height: 40px;
+  padding: 0.5rem 0.4rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(197, 171, 118, 0.52);
+  color: #eae8df;
+  font-size: 0.625rem;
+  letter-spacing: 0.26em;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.returnBtn:hover,
+.returnBtn:focus-visible {
+  color: #c5ab76;
+  border-color: #c5ab76;
+  outline: none;
+}
+
+/* ── RIGHT COUNCIL ENSEMBLE STAGE ── */
+.ensembleStage {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.charBtn {
+  position: absolute;
+  left: var(--char-x, 50%);
+  bottom: var(--char-bottom, 0%);
+  width: var(--char-w, 24%);
+  height: var(--char-h, 76%);
+  transform: none;
+  translate: -50% 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  pointer-events: auto;
+  transition: opacity 240ms ease, filter 240ms ease, transform 280ms ease;
+  will-change: transform, opacity;
+}
+
+.charBtn:focus-visible {
+  outline: none;
+}
+
+.charImgWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.charImg {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: var(--char-filter, brightness(0.96) contrast(1.04))
+    drop-shadow(0 12px 20px rgba(10, 16, 24, 0.54));
+  transition: filter 240ms ease;
+}
+
+.contactShadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -1%;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 16, 24, 0.72) 0%,
+    rgba(10, 16, 24, 0.24) 56%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+.charBtnActive {
+  translate: -50% -4px;
+  scale: 1.02;
+}
+
+.charBtnActive .charImg {
+  filter: brightness(1.07) contrast(1.06)
+    drop-shadow(0 14px 28px rgba(10, 16, 24, 0.72))
+    drop-shadow(0 0 18px color-mix(in srgb, var(--char-accent, #c5ab76) 44%, transparent));
+}
+
+.charBtnDimmed {
+  opacity: 0.6;
+}
+
+.hoverTag {
+  position: absolute;
+  top: -1%;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 0.24rem 0.65rem;
+  border-bottom: 1.5px solid var(--char-accent, #c5ab76);
+  background: rgba(16, 24, 32, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  white-space: nowrap;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.charBtnActive .hoverTag,
+.charBtn:focus-visible .hoverTag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hoverName {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f5f4ef;
+}
+
+/* Center-anchored Illuminati council formation.
+   Widths are generously sized to each render's natural aspect ratio so `object-fit: contain`
+   is strictly height-driven — preventing wider poses (Captain Marvel, Baron Mordo) from shrinking. */
+.posBlackBolt {
+  --char-x: 8%;
+  --char-bottom: 4%;
+  --char-w: 32%;
+  --char-h: 72%;
+}
+
+.posCarter {
+  --char-x: 24%;
+  --char-bottom: 2%;
+  --char-w: 28%;
+  --char-h: 76%;
+}
+
+.posReed {
+  --char-x: 40%;
+  --char-bottom: 4%;
+  --char-w: 26%;
+  --char-h: 78%;
+}
+
+.posXavier {
+  --char-x: 54%;
+  --char-bottom: 2%;
+  --char-w: 28%;
+  --char-h: 58%;
+}
+
+.posMarvel {
+  --char-x: 71%;
+  --char-bottom: 9%;
+  --char-w: 38%;
+  --char-h: 74%;
+}
+
+.posMordo {
+  --char-x: 88%;
+  --char-bottom: 2%;
+  --char-w: 44%;
+  --char-h: 72%;
+}
+
+/* ── FOCUSED CHARACTER PRESENTATION ── */
+.focusRow {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(290px, 42%) 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.focusCopy {
+  position: relative;
+  z-index: 6;
+  max-width: 30rem;
+}
+
+.focusEyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  color: #c5ab76;
+  margin-bottom: 0.45rem;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.focusName {
+  font-size: clamp(2.8rem, 5.4vw, 4.9rem);
+  line-height: 0.88;
+  letter-spacing: 0.03em;
+  color: #f5f4ef;
+  text-shadow: 0 4px 22px rgba(16, 24, 32, 0.88);
+}
+
+.focusRealName {
+  margin-top: 0.5rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.38rem);
+  color: #c2ccd1;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.focusActor {
+  margin-top: 0.25rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--char-accent, #c5ab76);
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.focusDesc {
+  margin-top: 0.95rem;
+  font-size: 0.88rem;
+  line-height: 1.66;
+  color: rgba(234, 232, 223, 0.94);
+  max-width: 44ch;
+  text-shadow: 0 2px 10px rgba(16, 24, 32, 0.92);
+}
+
+.abilityList {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.abilityItem {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: #eae8df;
+  text-shadow: 0 1px 8px rgba(16, 24, 32, 0.94);
+}
+
+.abilityDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--char-accent, #c5ab76);
+  flex-shrink: 0;
+}
+
+.focusActions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1rem;
+}
+
+.focusVisual {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.focusGroundShadow {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(70%, 380px);
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 16, 24, 0.74) 0%,
+    rgba(10, 16, 24, 0.24) 58%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.focusRenderWrap {
+  position: relative;
+  width: 100%;
+  height: min(94%, 640px);
+}
+
+.focusRender {
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 18px 34px rgba(10, 16, 24, 0.68));
+}
+
+/* ── COMPACT BOTTOM CIRCULAR PORTRAIT SELECTOR ── */
+.selectorBar {
+  position: relative;
+  z-index: 16;
+  width: 100%;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(194, 204, 209, 0.24);
+}
+
+.selectorScroll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.65rem, 1.8vw, 1.7rem);
+  overflow-x: auto;
+  padding: 0.25rem 0.2rem;
+  scrollbar-width: none;
+}
+
+.selectorScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.portraitItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.15rem 0.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: rgba(234, 232, 223, 0.74);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.portraitItem:hover,
+.portraitItem:focus-visible,
+.portraitHover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.portraitRing {
+  position: relative;
+  width: clamp(36px, 3.2vw, 44px);
+  height: clamp(36px, 3.2vw, 44px);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid rgba(194, 204, 209, 0.45);
+  background: #101820;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.portraitActive {
+  color: #ffffff;
+}
+
+.portraitActive .portraitRing {
+  border-color: #c5ab76;
+  box-shadow: 0 0 0 2px rgba(197, 171, 118, 0.28), 0 0 12px rgba(197, 171, 118, 0.36);
+}
+
+.portraitHover .portraitRing {
+  border-color: #c2ccd1;
+}
+
+.portraitImg {
+  object-fit: cover;
+}
+
+.portraitName {
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 6px rgba(16, 24, 32, 0.95);
+}
+
+/* ── TABLET ── */
+@media (max-width: 1024px) {
+  .ensembleRow {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0.5rem;
+  }
+
+  .copyCol {
+    max-width: 38rem;
+    padding-bottom: 0;
+  }
+
+  .narrative {
+    font-size: 0.8rem;
+    max-width: 52ch;
+  }
+
+  .selectorScroll {
+    justify-content: flex-start;
+  }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 680px) {
+  .layout {
+    padding: 4.8rem 1rem 0.7rem;
+  }
+
+  .ensembleStage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, minmax(100px, 1fr));
+    gap: 0.3rem;
+    align-items: end;
+    padding-top: 0.5rem;
+  }
+
+  .charBtn {
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    z-index: 1 !important;
+  }
+
+  .focusRow {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(190px, 40%) 1fr;
+    gap: 0.65rem;
+    overflow-y: auto;
+  }
+
+  .focusVisual {
+    order: -1;
+  }
+
+  .focusRenderWrap {
+    height: 100%;
+  }
+
+  .focusDesc {
+    font-size: 0.8rem;
+  }
+
+  .hoverTag {
+    display: none;
+  }
+}
