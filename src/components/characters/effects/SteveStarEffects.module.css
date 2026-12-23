@@ -1,0 +1,89 @@
+.wrapper {
+  position: absolute;
+  width: min(68vw, calc(var(--stage-height) * 1.06));
+  height: calc((var(--stage-height) - var(--foot)) * 0.88);
+  left: calc(var(--tablet-focus, var(--focus, 68%)) - min(33vw, var(--stage-height) * 0.51));
+  top: max(46px, 4%);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 6% 10% 10% 10%;
+  background:
+    radial-gradient(ellipse 46% 38% at 52% 40%, rgba(37, 99, 235, 0.2), transparent 68%),
+    radial-gradient(ellipse 30% 26% at 60% 56%, rgba(185, 28, 44, 0.14), transparent 70%),
+    radial-gradient(ellipse 34% 28% at 32% 46%, rgba(212, 165, 116, 0.12), transparent 72%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 78% 76% at 50% 48%, black 56%, transparent 99%);
+}
+
+/* Sparse slow-drifting battlefield embers */
+.embers {
+  position: absolute;
+  inset: 14% 12% 18% 12%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ember {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d4a574;
+  box-shadow: 0 0 6px rgba(212, 165, 116, 0.55);
+  opacity: 0;
+  animation: emberDrift 9s ease-in-out infinite;
+}
+
+.ember:nth-child(1) { left: 18%; bottom: 16%; animation-delay: 0s; animation-duration: 8.5s; }
+.ember:nth-child(2) { left: 34%; bottom: 8%; animation-delay: 2.1s; animation-duration: 10.2s; background: #f2eee4; width: 2px; height: 2px; }
+.ember:nth-child(3) { left: 58%; bottom: 20%; animation-delay: 4s; animation-duration: 9.4s; }
+.ember:nth-child(4) { left: 74%; bottom: 12%; animation-delay: 1.4s; animation-duration: 11s; background: #b91c2c; }
+.ember:nth-child(5) { left: 84%; bottom: 24%; animation-delay: 5.5s; animation-duration: 9.8s; width: 2px; height: 2px; }
+
+@keyframes emberDrift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  18% { opacity: 0.65; }
+  75% { opacity: 0.35; }
+  100% { transform: translate3d(-18px, -110px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember {
+    animation: none;
+    opacity: 0.32;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 18vw);
+    height: 56vw;
+    width: 82vw;
+    left: calc(var(--tablet-focus, 73%) - 41vw);
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 66px;
+    left: 4%;
+    width: 112%;
+    height: calc(var(--art-height) * 0.8);
+  }
+
+  .embers {
+    display: none;
+  }
+}

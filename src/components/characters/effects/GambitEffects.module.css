@@ -1,0 +1,485 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  perspective: 1100px;
+  z-index: 1;
+}
+
+/* Soft localized magenta/amethyst atmosphere behind Gambit's shoulders (never washes left copy) */
+.ambientGlow {
+  position: absolute;
+  right: clamp(20px, 6vw, 110px);
+  top: 10%;
+  width: min(500px, 44vw);
+  height: 360px;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 48%,
+    rgba(219, 39, 119, 0.22) 0%,
+    rgba(88, 28, 135, 0.16) 44%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+/* THE KINETIC DECK — asymmetrical organic 5-card arc inside right viewport safe zone */
+.fanStage {
+  position: absolute;
+  right: clamp(24px, 4.5vw, 88px);
+  top: 10%;
+  width: min(490px, 43vw);
+  height: min(440px, 56svh);
+  pointer-events: none;
+}
+
+@keyframes cardFloatA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(3px, -9px, 0px) rotate(2.6deg) rotateY(5deg);
+  }
+}
+
+@keyframes cardFloatB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: translate3d(-4px, -11px, 0px) rotate(-3deg) rotateX(5deg);
+  }
+}
+
+@keyframes cardFloatC {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(5px, -6px, 0px) rotate(3.2deg) rotateY(-6deg);
+  }
+}
+
+/* Positioning lives strictly on .cardSlot — GSAP never overwrites it */
+.cardSlot {
+  position: absolute;
+  width: clamp(76px, 6.6vw, 102px);
+  aspect-ratio: 472 / 732;
+  translate: -50% -50%;
+  transform-origin: center center;
+  pointer-events: auto;
+  --charge: 0;
+}
+
+.cardButton {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  display: block;
+  transition: transform 0.22s ease;
+}
+
+.cardButton:active {
+  cursor: grabbing;
+}
+
+.cardButton:hover,
+.cardButton:focus-visible {
+  transform: translateY(-10px) scale(1.06);
+  outline: none;
+}
+
+.cardButton:hover .cardVeins,
+.cardButton:focus-visible .cardVeins {
+  opacity: 0.72;
+}
+
+.cardButton:focus-visible .cardFloatWrap {
+  box-shadow:
+    0 0 0 1.5px #fff1f7,
+    0 0 22px rgba(244, 114, 182, 0.72);
+}
+
+.cardFloatWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 114, 182, 0.34);
+  background: #140818;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.78),
+    inset 0 0 10px rgba(20, 8, 24, 0.45),
+    0 0 10px rgba(219, 39, 119, 0.2);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floatA {
+  animation-name: cardFloatA;
+}
+
+.floatB {
+  animation-name: cardFloatB;
+}
+
+.floatC {
+  animation-name: cardFloatC;
+}
+
+.cardUsed .cardFloatWrap {
+  border-color: rgba(244, 114, 182, 0.85);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.76),
+    0 0 18px rgba(244, 114, 182, 0.46);
+}
+
+.cardCharging .cardFloatWrap {
+  animation-play-state: paused;
+  border-color: #fff1f7;
+  box-shadow:
+    0 0 calc(14px + var(--charge, 0) * 26px) rgba(244, 114, 182, calc(0.45 + var(--charge, 0) * 0.45)),
+    0 0 calc(22px + var(--charge, 0) * 34px) rgba(219, 39, 119, calc(0.28 + var(--charge, 0) * 0.44));
+}
+
+/* Warm ivory physical paper grading + shaded card edge */
+.cardImg {
+  object-fit: cover;
+  filter: brightness(0.74) contrast(1.06) sepia(0.18) saturate(0.8);
+  pointer-events: none;
+}
+
+.cardSheen {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 246, 240, 0.14) 0%,
+      transparent 38%,
+      rgba(190, 24, 93, 0.14) 76%,
+      rgba(88, 28, 135, 0.28) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 52%,
+      rgba(10, 4, 14, 0.36) 100%
+    );
+  pointer-events: none;
+}
+
+/* Internal SVG kinetic fracture veins — subtle at rest, intense while charging */
+.cardVeins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: calc(0.18 + var(--charge, 0) * 0.8);
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.cardCoreGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 50%,
+    rgba(255, 241, 247, 0.56) 0%,
+    rgba(244, 114, 182, 0.32) 40%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  opacity: calc(var(--charge, 0) * 0.9);
+  pointer-events: none;
+}
+
+.usedPip {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff1f7;
+  box-shadow: 0 0 6px #f472b6, 0 0 12px #db2777;
+  pointer-events: none;
+}
+
+/* Stage-wide aiming trajectory, projectiles & kinetic detonations */
+.fxStage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.trajectorySvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.projectile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50px;
+  height: 76px;
+  margin-left: -25px;
+  margin-top: -38px;
+  border-radius: 5px;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.projectileCard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1.5px solid #fff1f7;
+  box-shadow:
+    0 0 16px rgba(244, 114, 182, 0.84),
+    0 0 28px rgba(219, 39, 119, 0.58);
+}
+
+.projectileTrail {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 92px;
+  translate: -50% 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 241, 247, 0.72) 0%,
+    rgba(244, 114, 182, 0.54) 36%,
+    rgba(147, 51, 234, 0.18) 76%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.explosion {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 168px;
+  height: 168px;
+  margin-left: -84px;
+  margin-top: -84px;
+  opacity: 0;
+  transform: scale(0.16);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.explosionCore {
+  position: absolute;
+  inset: 18%;
+  background: radial-gradient(
+    ellipse 52% 46% at 50% 50%,
+    #fff1f7 0%,
+    rgba(244, 114, 182, 0.82) 26%,
+    rgba(219, 39, 119, 0.48) 54%,
+    rgba(88, 28, 135, 0.16) 76%,
+    transparent 100%
+  );
+}
+
+.explosionRing {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 241, 247, 0.84);
+  clip-path: polygon(
+    0% 10%,
+    42% 0%,
+    60% 14%,
+    100% 8%,
+    92% 54%,
+    100% 92%,
+    54% 100%,
+    38% 84%,
+    0% 94%,
+    10% 48%
+  );
+  box-shadow: 0 0 22px rgba(219, 39, 119, 0.72), inset 0 0 12px rgba(147, 51, 234, 0.5);
+}
+
+.explosionSparks {
+  position: absolute;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
+}
+
+/* Temporary Royal Flush / Final Hand title */
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  translate: -50% 0;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5eef1;
+  text-shadow:
+    -2px 0 rgba(244, 114, 182, 0.55),
+    2px 0 rgba(88, 28, 135, 0.65),
+    0 4px 18px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 7;
+  white-space: nowrap;
+}
+
+/* Readable guidance positioned cleanly in open center gap above 20 / 20 pill */
+.controls {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--foot, 108px) + 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  pointer-events: auto;
+  z-index: 6;
+  text-align: center;
+}
+
+.hintBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: opacity 0.45s ease;
+}
+
+.hintFaded {
+  opacity: 0.64;
+}
+
+.hintTitle {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f5eef1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.hintSub {
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 114, 182, 0.96);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+
+.royalFlushBtn {
+  padding: 9px 20px;
+  border: 1.5px solid #f472b6;
+  background: linear-gradient(125deg, #581c87 0%, #db2777 100%);
+  color: #fff1f7;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(219, 39, 119, 0.56);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+.royalFlushBtn:hover,
+.royalFlushBtn:focus-visible {
+  border-color: #fff1f7;
+  box-shadow: 0 0 30px rgba(244, 114, 182, 0.82);
+  outline: 1.5px solid #fff1f7;
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+
+.royalFlushBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardFloatWrap {
+    animation: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .fanStage {
+    right: 3vw;
+    top: 12%;
+    width: 48vw;
+    height: 300px;
+  }
+
+  .cardSlot {
+    width: 68px;
+  }
+
+  .controls {
+    bottom: calc(var(--foot, 142px) + 54px);
+  }
+}
+
+@media (max-width: 639px) {
+  .fanStage {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    top: calc(var(--art-top, 90px) + 14px);
+    width: 92vw;
+    height: 155px;
+  }
+
+  .cardSlot {
+    width: 54px;
+  }
+
+  .controls {
+    position: relative;
+    inset: auto;
+    translate: none;
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 14px;
+  }
+
+  .hintBox {
+    align-items: flex-start;
+  }
+
+  .hintSub {
+    white-space: normal;
+  }
+}

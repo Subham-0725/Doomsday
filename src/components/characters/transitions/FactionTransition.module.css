@@ -1,0 +1,380 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080a0c;
+  color: #f2eee4;
+  font-family: var(--font-geist), sans-serif;
+}
+
+/* Background atmospheric layers */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 46%, rgba(32, 37, 43, 0.72) 0%, #080a0c 72%),
+    linear-gradient(180deg, #050709 0%, #080a0c 50%, #040506 100%);
+  pointer-events: none;
+}
+
+.crimsonGlow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 46% 36% at 50% 50%,
+    rgba(185, 28, 28, 0.34) 0%,
+    rgba(127, 29, 29, 0.16) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.sweepBeam {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(168, 173, 180, 0.16) 48%,
+    rgba(242, 238, 228, 0.24) 50%,
+    rgba(185, 28, 28, 0.14) 52%,
+    transparent 64%
+  );
+  pointer-events: none;
+}
+
+/* Bounded atmospheric sparks/dust */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0;
+  background: radial-gradient(circle, #f2eee4 0%, #b91c1c 56%, transparent 100%);
+}
+
+/* Scene 01 — X-Men Farewell */
+.sceneXMen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Clipped circular frame eliminates baked checkerboard corners of x-men/emblem.webp */
+.xmenEmblemWrap {
+  position: relative;
+  width: clamp(180px, 28vw, 310px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(203, 213, 225, 0.28);
+  box-shadow:
+    0 0 38px rgba(37, 99, 235, 0.34),
+    inset 0 0 28px rgba(5, 7, 12, 0.85);
+  background: #05070c;
+}
+
+.xmenEmblemImg {
+  object-fit: cover;
+  transform: scale(1.16);
+  filter: contrast(1.12) brightness(0.92);
+}
+
+.xmenLabel {
+  margin-top: 22px;
+  font: 500 11px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.82);
+}
+
+/* Scene 02 — Classified Transmission */
+.sceneClassified {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dossier {
+  position: relative;
+  width: min(560px, 92vw);
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid rgba(168, 173, 180, 0.34);
+  background: rgba(12, 15, 19, 0.92);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.86);
+  overflow: hidden;
+}
+
+.scanLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(185, 28, 28, 0.85), rgba(212, 200, 172, 0.9), transparent);
+  opacity: 0;
+}
+
+.dossierMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 500 10.5px/1.4 var(--font-geist), sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a8adb4;
+}
+
+.dossierArchive {
+  margin-top: 8px;
+  font: 400 11px/1.4 var(--font-geist), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(212, 200, 172, 0.72);
+}
+
+.redactedRow {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.redactedBar {
+  height: 8px;
+  background: #20252b;
+  flex: 1;
+}
+
+.classifiedStamp {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 6px 14px;
+  border: 2px solid #b91c1c;
+  color: #b91c1c;
+  font: 800 clamp(1.35rem, 3.2vw, 2rem)/1 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  box-shadow: 0 0 22px rgba(185, 28, 28, 0.34);
+}
+
+.protocolLine {
+  margin-top: 18px;
+  font: 600 12px/1.4 var(--font-geist), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d4c8ac;
+}
+
+/* Scene 03 — Mechanical Emblem Reconstruction (8 masked structural segments) */
+.sceneEmblem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.emblemFrame {
+  position: relative;
+  width: clamp(220px, 32vw, 340px);
+  aspect-ratio: 837 / 954;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(168, 173, 180, 0.26);
+  background: #0d1014;
+  box-shadow:
+    0 24px 68px rgba(0, 0, 0, 0.88),
+    0 0 42px rgba(185, 28, 28, 0.18);
+}
+
+.emblemSlice {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.emblemImg {
+  object-fit: contain;
+  filter: contrast(1.06) brightness(0.94);
+}
+
+/* Scene 04 — The New Avengers Reveal */
+.sceneTitle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.titleEyebrow {
+  font: 600 clamp(0.95rem, 2vw, 1.35rem)/1.2 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #d4c8ac;
+}
+
+.titleMain {
+  margin-top: 4px;
+  font: 800 clamp(3.6rem, 12vw, 9.2rem)/0.88 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #f2eee4 0%, #a8adb4 48%, #4b5563 82%, #20252b 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 18px rgba(185, 28, 28, 0.28));
+}
+
+.tagline {
+  margin-top: 22px;
+  font: 500 clamp(0.76rem, 1.25vw, 0.95rem)/1.65 var(--font-geist), sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(212, 200, 172, 0.88);
+}
+
+.tagline strong {
+  display: block;
+  margin-top: 2px;
+  font-weight: 600;
+  color: #f2eee4;
+}
+
+/* Development-only start gate (satisfies browser autoplay policies) */
+.previewGate {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 28px;
+}
+
+.previewEyebrow {
+  font: 500 10.5px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b91c1c;
+}
+
+.previewTitle {
+  font: 800 clamp(2rem, 5vw, 3.6rem)/0.95 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f2eee4;
+}
+
+.previewNote {
+  max-width: 44ch;
+  font: 400 12.5px/1.55 var(--font-geist), sans-serif;
+  color: #a8adb4;
+}
+
+.previewActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.playBtn {
+  padding: 11px 24px;
+  border: 1px solid #b91c1c;
+  background: linear-gradient(125deg, #7f1d1d 0%, #b91c1c 100%);
+  color: #f2eee4;
+  font: 600 11px/1 var(--font-geist), sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.playBtn:hover,
+.playBtn:focus-visible {
+  border-color: #f2eee4;
+  outline: 1.5px solid #f2eee4;
+  outline-offset: 2px;
+}
+
+/* Skip Transition control */
+.skipBtn {
+  position: absolute;
+  right: max(5vw, 24px);
+  bottom: max(5svh, 24px);
+  z-index: 20;
+  padding: 9px 16px;
+  border: 1px solid rgba(168, 173, 180, 0.38);
+  background: rgba(8, 10, 12, 0.82);
+  color: #d4c8ac;
+  font: 500 10.5px/1 var(--font-geist), sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.skipBtn:hover,
+.skipBtn:focus-visible {
+  border-color: #f2eee4;
+  color: #f2eee4;
+  outline: 1.5px solid #f2eee4;
+  outline-offset: 2px;
+}
+
+@media (max-width: 899px) {
+  .sparkTabletHide {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .sparkMobileHide {
+    display: none;
+  }
+
+  .skipBtn {
+    right: 50%;
+    translate: 50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanLine,
+  .sweepBeam,
+  .particles {
+    display: none;
+  }
+}

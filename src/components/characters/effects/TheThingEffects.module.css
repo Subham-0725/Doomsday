@@ -1,0 +1,411 @@
+.wrapper {
+  --dmg: 0;
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  translate: -50% 0;
+  bottom: calc(var(--floor) - 18px);
+  width: min(62vw, calc(var(--stage-height) * 0.94));
+  height: calc((var(--stage-height) - var(--floor)) * 0.96);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* Grounded contact shadow locked beneath Ben Grimm's boots */
+.contactShadow {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  width: min(360px, 56%);
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 11, 8, 0.9) 0%,
+    rgba(23, 19, 16, 0.58) 46%,
+    transparent 76%
+  );
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Monumental carved-stone Fantastic Four emblem behind The Thing */
+.emblemLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-7%);
+  pointer-events: none;
+}
+
+.emblemSvg {
+  width: 82%;
+  height: auto;
+  max-height: 76%;
+  overflow: visible;
+  filter: drop-shadow(0 18px 28px rgba(10, 8, 6, 0.74));
+}
+
+/* Individual clickable stone rim segments (only visible areas outside Ben receive hits) */
+.stoneSegment {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: filter 0.18s ease, opacity 0.35s ease, transform 0.45s cubic-bezier(0.55, 0, 1, 0.45);
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.stoneSegment:hover,
+.stoneSegment:focus-visible {
+  filter: brightness(1.24);
+  outline: none;
+}
+
+.stoneSegmentBroken {
+  opacity: 0.16;
+  transform: translateY(22px) rotate(8deg);
+  pointer-events: none;
+}
+
+.stoneSegmentDisabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Spatial ground fracture network layer */
+.spatialFractures {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fractureSite {
+  position: absolute;
+  width: 320px;
+  height: 92px;
+  margin-left: -160px;
+  margin-bottom: -42px;
+  pointer-events: none;
+}
+
+/* Stage-wide impact VFX (shockwave, dust eruption, ballistic debris) */
+.impactStage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.shockwave {
+  position: absolute;
+  width: 340px;
+  height: 82px;
+  margin-left: -170px;
+  margin-bottom: -41px;
+  border-radius: 50%;
+  border: 5px solid rgba(214, 195, 165, 0.68);
+  box-shadow:
+    0 0 24px rgba(168, 162, 158, 0.45),
+    inset 0 0 18px rgba(214, 195, 165, 0.34);
+  opacity: 0;
+  transform: scale(0.18);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.dustCloud {
+  position: absolute;
+  width: 480px;
+  height: 220px;
+  margin-left: -240px;
+  margin-bottom: -68px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 72%,
+    rgba(214, 195, 165, 0.66) 0%,
+    rgba(168, 162, 158, 0.46) 32%,
+    rgba(87, 83, 78, 0.24) 58%,
+    transparent 80%
+  );
+  opacity: 0;
+  transform: scale(0.35);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.debris {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 11px;
+  background: linear-gradient(140deg, #d6c3a5 0%, #78716c 48%, #292524 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  clip-path: polygon(14% 0%, 84% 12%, 100% 66%, 72% 100%, 16% 88%, 0% 38%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Brief attack classification banner */
+.impactBanner {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  translate: -50% 0;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(1.6rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0b878;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), 0 2px 0 #78350f;
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+
+/* Understated Ben Grimm editorial reaction */
+.reaction {
+  position: absolute;
+  right: max(var(--gutter, 6vw), 28px);
+  top: 20%;
+  max-width: 230px;
+  padding: 7px 12px;
+  background: rgba(23, 19, 16, 0.86);
+  border-left: 2px solid #e89b50;
+  color: #f2eee4;
+  font-family: var(--font-dm-serif-text), serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Compact physical controls outside aria-hidden */
+.controls {
+  position: absolute;
+  right: max(var(--gutter, 6vw), 28px);
+  bottom: calc(var(--foot, 108px) + 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.gaugeGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 214px;
+}
+
+.gaugeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 10px;
+  background: rgba(23, 19, 16, 0.84);
+  border: 1px solid rgba(194, 103, 50, 0.34);
+}
+
+.gaugeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(242, 238, 228, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeVal {
+  color: #e89b50;
+  font-weight: 600;
+}
+
+.powerTrack {
+  width: 100%;
+  height: 4px;
+  background: rgba(168, 162, 158, 0.22);
+  overflow: hidden;
+}
+
+.powerFill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #d6c3a5 0%, #e89b50 45%, #c26732 76%, #92400e 100%);
+  will-change: transform;
+}
+
+.damageSegments {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  height: 4px;
+}
+
+.damageSeg {
+  background: rgba(168, 162, 158, 0.22);
+  transition: background-color 0.35s ease;
+}
+
+.seg1 { background: #d6c3a5; }
+.seg2 { background: #c26732; }
+.seg3 { background: #e89b50; }
+.seg4 { background: #92400e; }
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.clobberBtn {
+  min-width: 196px;
+  padding: 9px 16px;
+  border: 1.5px solid #c26732;
+  background: linear-gradient(150deg, #292524 0%, #171310 100%);
+  color: #f2eee4;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(240, 184, 120, 0.26);
+  transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+}
+
+.clobberBtn:hover:not(:disabled),
+.clobberBtn:focus-visible:not(:disabled) {
+  border-color: #f0b878;
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.72),
+    0 0 14px rgba(194, 103, 50, 0.38);
+  outline: 1.5px solid #f0b878;
+  outline-offset: 2px;
+}
+
+.clobberBtnCharging {
+  border-color: #f0b878;
+  background: linear-gradient(150deg, #4d2511 0%, #1c120d 100%);
+  box-shadow: 0 0 20px rgba(232, 155, 80, 0.48), inset 0 0 12px rgba(240, 184, 120, 0.24);
+  transform: translateY(1px);
+}
+
+.clobberBtn:disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.secondaryBtn {
+  padding: 8px 11px;
+  border: 1px solid rgba(168, 162, 158, 0.48);
+  background: rgba(23, 19, 16, 0.86);
+  color: #d6c3a5;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.secondaryBtn:hover:not(:disabled),
+.secondaryBtn:focus-visible:not(:disabled) {
+  border-color: #f2eee4;
+  color: #f2eee4;
+  outline: 1.5px solid #f2eee4;
+  outline-offset: 2px;
+}
+
+.secondaryBtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.subHint {
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(214, 195, 165, 0.72);
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    width: 66vw;
+    height: min(82vw, calc(var(--stage-height) - 230px));
+  }
+
+  .controls {
+    bottom: calc(var(--foot, 142px) + 16px);
+    right: 4vw;
+  }
+
+  .reaction {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: calc(var(--art-top, 90px) - 8px);
+    bottom: auto;
+    left: 66%;
+    width: 92vw;
+    height: calc(var(--art-height, 360px) + 18px);
+  }
+
+  .shockwave {
+    width: 240px;
+    height: 54px;
+    margin-left: -120px;
+  }
+
+  .dustCloud {
+    width: 280px;
+    height: 140px;
+    margin-left: -140px;
+  }
+
+  .reaction {
+    position: relative;
+    inset: auto;
+    margin-top: 12px;
+    max-width: 100%;
+  }
+
+  .controls {
+    position: relative;
+    inset: auto;
+    align-items: flex-start;
+    margin-top: 14px;
+  }
+
+  .buttonRow {
+    justify-content: flex-start;
+  }
+}

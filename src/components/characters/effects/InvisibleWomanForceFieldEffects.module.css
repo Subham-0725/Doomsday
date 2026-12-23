@@ -1,0 +1,267 @@
+.wrapper {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  transform: translateX(-50%);
+  bottom: calc(var(--floor) - 18px);
+  width: min(56vw, calc(var(--stage-height) * 0.86));
+  height: calc((var(--stage-height) - var(--floor)) * 0.96);
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+
+.backEmblemLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.backEmblemSvg {
+  width: 82%;
+  height: auto;
+  max-height: 78%;
+  overflow: visible;
+}
+
+/* Front protective optical dome anchored around Sue Storm */
+.shieldHost {
+  --fx-x: 50%;
+  --fx-y: 38%;
+  --fx-op: 0;
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  width: min(86%, 540px);
+  height: 92%;
+  border-radius: 50% / 48%;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Nearly invisible resting rim & glass-like optical contour */
+.shieldRim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(186, 230, 253, 0.18);
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 42%, rgba(56, 189, 248, 0.02) 0%, rgba(11, 37, 58, 0.05) 70%, rgba(125, 211, 252, 0.12) 100%),
+    linear-gradient(148deg, rgba(240, 249, 255, 0.09) 0%, transparent 24%, transparent 74%, rgba(56, 189, 248, 0.08) 100%);
+  box-shadow:
+    inset 0 0 28px rgba(56, 189, 248, 0.14),
+    inset 2px 3px 16px rgba(240, 249, 255, 0.12),
+    0 0 26px rgba(56, 189, 248, 0.08);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Localized cursor-proximity optical reveal */
+.cursorGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--fx-op);
+  background:
+    radial-gradient(circle 145px at var(--fx-x) var(--fx-y), rgba(240, 249, 255, 0.22) 0%, rgba(125, 211, 252, 0.16) 28%, rgba(56, 189, 248, 0.06) 56%, transparent 78%),
+    radial-gradient(circle 72px at var(--fx-x) var(--fx-y), transparent 44%, rgba(186, 230, 253, 0.34) 49%, transparent 55%);
+  mix-blend-mode: screen;
+  will-change: opacity, background;
+}
+
+/* Crisp glass-like curved specular highlights inspired by optical bubble ref */
+.specularSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0.78;
+}
+
+/* Full-dome transient flare triggered on click impact or Test Force Field */
+.impactFlare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid rgba(186, 230, 253, 0.72);
+  background:
+    radial-gradient(ellipse 72% 68% at 50% 45%, rgba(125, 211, 252, 0.06) 0%, rgba(56, 189, 248, 0.18) 82%, rgba(240, 249, 255, 0.34) 100%);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Bounded pool of impact ripples clipped strictly inside shieldHost */
+.rippleLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  margin-left: -70px;
+  margin-top: -70px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(240, 249, 255, 0.9);
+  background: radial-gradient(
+    circle,
+    transparent 42%,
+    rgba(186, 230, 253, 0.28) 64%,
+    rgba(56, 189, 248, 0.14) 76%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 14px rgba(56, 189, 248, 0.45),
+    inset 0 0 10px rgba(240, 249, 255, 0.36);
+  opacity: 0;
+  transform: scale(0.08);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Subtle interactive control cluster — outside aria-hidden */
+.controls {
+  position: absolute;
+  right: max(var(--gutter, 6vw), 24px);
+  bottom: calc(var(--foot, 108px) + 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 11px;
+  background: rgba(7, 19, 32, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(240, 249, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.statusText {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.percentWrap {
+  padding-left: 10px;
+  border-left: 1px solid rgba(125, 211, 252, 0.26);
+  color: #c6ac7c;
+  font-weight: 500;
+}
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controlBtn {
+  padding: 6px 12px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: rgba(11, 37, 58, 0.78);
+  color: #f0f9ff;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+}
+
+.controlBtn:hover,
+.controlBtn:focus-visible {
+  border-color: #bae6fd;
+  background: rgba(22, 78, 99, 0.56);
+  outline: 1.5px solid #bae6fd;
+  outline-offset: 2px;
+}
+
+.controlBtnActive {
+  border-color: #bae6fd;
+  background: rgba(56, 189, 248, 0.24);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    width: 64vw;
+    height: min(82vw, calc(var(--stage-height) - 230px));
+  }
+
+  .readout {
+    display: none;
+  }
+
+  .controls {
+    bottom: calc(var(--foot, 142px) + 14px);
+    right: 4vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: calc(var(--art-top, 90px) - 10px);
+    bottom: auto;
+    left: 66%;
+    width: 86vw;
+    height: calc(var(--art-height, 360px) + 18px);
+  }
+
+  .shieldHost {
+    width: 92%;
+    height: 98%;
+    bottom: 0;
+  }
+
+  .controls {
+    position: relative;
+    inset: auto;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 0;
+  }
+
+  .readout {
+    font-size: 0.54rem;
+    padding: 4px 8px;
+  }
+
+  .buttonRow {
+    flex-wrap: wrap;
+  }
+
+  .controlBtn {
+    font-size: 0.56rem;
+    padding: 6px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursorGlow {
+    opacity: 0;
+  }
+}

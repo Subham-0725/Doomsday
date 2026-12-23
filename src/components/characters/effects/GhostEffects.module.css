@@ -1,0 +1,244 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Cold industrial quantum research facility grading — keeps most of the lab stable */
+.quantumGrade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 8, 13, 0.94) 0%,
+      rgba(5, 8, 13, 0.86) 36%,
+      rgba(17, 24, 39, 0.48) 62%,
+      rgba(17, 24, 39, 0.28) 100%
+    ),
+    radial-gradient(
+      circle at 72% 46%,
+      rgba(165, 243, 252, 0.09) 0%,
+      rgba(38, 52, 66, 0.24) 36%,
+      rgba(5, 8, 13, 0.78) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 13, 0.62) 0%,
+      transparent 22%,
+      transparent 72%,
+      rgba(5, 8, 13, 0.92) 100%
+    );
+}
+
+/* Subtle dark falloff behind Ghost for silhouette separation without hiding the portal */
+.labShadowVeil {
+  position: absolute;
+  left: 54%;
+  top: 8%;
+  width: min(40vw, 500px);
+  height: 84%;
+  transform: translateX(-8%);
+  background: radial-gradient(
+    ellipse 42% 46% at 50% 48%,
+    rgba(5, 8, 13, 0.42) 0%,
+    rgba(5, 8, 13, 0.2) 52%,
+    transparent 100%
+  );
+  filter: blur(18px);
+}
+
+/* Localized subtle optical displacement haze confined near Ghost's silhouette */
+.opticalHalo {
+  position: absolute;
+  left: 55%;
+  top: 14%;
+  width: min(36vw, 440px);
+  height: 74%;
+  opacity: 0.42;
+  background:
+    radial-gradient(
+      ellipse 34% 42% at 48% 42%,
+      rgba(165, 243, 252, 0.16) 0%,
+      rgba(148, 163, 184, 0.08) 46%,
+      transparent 78%
+    ),
+    linear-gradient(
+      102deg,
+      transparent 26%,
+      rgba(165, 243, 252, 0.09) 48%,
+      rgba(226, 232, 240, 0.05) 52%,
+      transparent 74%
+    );
+  mix-blend-mode: screen;
+  filter: blur(10px);
+  will-change: transform, opacity;
+}
+
+/* Soft horizontal atmospheric refraction strips strictly within the figure zone */
+.refractionSlices {
+  position: absolute;
+  left: 56%;
+  top: 18%;
+  width: min(32vw, 390px);
+  height: 64%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.refractionBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(165, 243, 252, 0.34) 24%,
+    rgba(226, 232, 240, 0.56) 52%,
+    rgba(165, 243, 252, 0.22) 78%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.refractionBand[data-band="1"] {
+  top: 20%;
+}
+
+.refractionBand[data-band="2"] {
+  top: 48%;
+}
+
+.refractionBand[data-band="3"] {
+  top: 74%;
+}
+
+/* Softly masked ground fog with zero visible container edges */
+.groundFog {
+  position: absolute;
+  left: 24%;
+  right: -6%;
+  bottom: -4%;
+  height: 34%;
+  background:
+    radial-gradient(
+      ellipse 56% 58% at 62% 76%,
+      rgba(148, 163, 184, 0.16) 0%,
+      rgba(38, 52, 66, 0.1) 46%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 42% 48% at 44% 88%,
+      rgba(165, 243, 252, 0.08) 0%,
+      transparent 72%
+    );
+  opacity: 0.72;
+  will-change: transform, opacity;
+}
+
+/* Sparse floating molecular particles */
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.speck {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.76);
+  box-shadow: 0 0 6px rgba(165, 243, 252, 0.38);
+  opacity: 0.12;
+  will-change: transform, opacity;
+}
+
+.speckCyan {
+  background: rgba(165, 243, 252, 0.85);
+  box-shadow: 0 0 7px rgba(165, 243, 252, 0.5);
+}
+
+/* Cold white contact shadow grounding Ghost into the facility floor */
+.contactShadow {
+  position: absolute;
+  left: 69%;
+  bottom: 7%;
+  width: min(26vw, 290px);
+  height: 44px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(5, 8, 13, 0.88) 0%,
+    rgba(5, 8, 13, 0.42) 56%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 1024px) {
+  .speckTabletHide {
+    display: none;
+  }
+
+  .labShadowVeil {
+    left: 48%;
+    width: min(56vw, 480px);
+  }
+
+  .opticalHalo {
+    left: 50%;
+    width: min(44vw, 380px);
+  }
+}
+
+@media (max-width: 639px) {
+  .speckMobileHide {
+    display: none;
+  }
+
+  .labShadowVeil {
+    left: 16%;
+    top: 8%;
+    width: 72vw;
+    height: 78%;
+    transform: none;
+  }
+
+  .opticalHalo {
+    left: 20%;
+    top: 14%;
+    width: 62vw;
+    height: 68%;
+    opacity: 0.28;
+  }
+
+  .refractionSlices {
+    display: none;
+  }
+
+  .groundFog {
+    left: 0;
+    right: 0;
+    height: 26%;
+  }
+
+  .contactShadow {
+    left: 50%;
+    bottom: 10%;
+    width: 48vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opticalHalo {
+    opacity: 0.26;
+  }
+
+  .refractionSlices {
+    display: none;
+  }
+
+  .speck {
+    opacity: 0.14;
+  }
+}

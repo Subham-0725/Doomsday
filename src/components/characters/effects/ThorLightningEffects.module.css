@@ -1,0 +1,66 @@
+.wrapper {
+  position: absolute;
+  width: min(68vw, calc(var(--stage-height) * 1.05));
+  height: calc((var(--stage-height) - var(--foot)) * 0.84);
+  left: calc(var(--tablet-focus, var(--focus, 68%)) - min(32vw, var(--stage-height) * 0.49));
+  top: max(54px, 5%);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.auraWash {
+  position: absolute;
+  inset: 8% 12% 14% 12%;
+  background:
+    radial-gradient(ellipse 46% 36% at 54% 38%, rgba(0, 191, 255, 0.24), transparent 68%),
+    radial-gradient(ellipse 30% 28% at 38% 58%, rgba(255, 184, 0, 0.16), transparent 68%),
+    radial-gradient(ellipse 52% 44% at 62% 28%, rgba(37, 99, 235, 0.22), transparent 72%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 47%, black 56%, transparent 98%);
+}
+
+.stormbreakerGlow {
+  position: absolute;
+  left: 26%;
+  top: 56%;
+  width: 24%;
+  height: 22%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 52% 48%, rgba(255, 230, 160, 0.42) 0%, rgba(255, 184, 0, 0.16) 28%, rgba(0, 191, 255, 0.22) 52%, transparent 74%);
+  opacity: 0.72;
+  will-change: opacity, transform;
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 20vw);
+    height: 52vw;
+    width: 78vw;
+    left: calc(var(--tablet-focus, 73%) - 39vw);
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 72px;
+    left: 6%;
+    width: 108%;
+    height: calc(var(--art-height) * 0.76);
+  }
+
+  .stormbreakerGlow {
+    left: 28%;
+    top: 54%;
+    width: 28%;
+    height: 26%;
+  }
+}

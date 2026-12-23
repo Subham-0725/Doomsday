@@ -1,0 +1,926 @@
+.showcaseShell {
+  position: relative;
+  isolation: isolate;
+}
+.poster {
+  --gutter: max(6vw, calc((100vw - 1460px) / 2));
+  --foot: 108px;
+  --stage-height: max(750px, 100svh);
+  --floor: calc(var(--foot) + 13px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: var(--stage-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 112px var(--gutter) calc(var(--foot) + 34px);
+  background: var(--base);
+  color: #f2eee4;
+  font-family: var(--font-geist), sans-serif;
+}
+.scenery, .scenery > *, .figure { position: absolute; pointer-events: none; user-select: none; }
+.scenery { inset: 0; overflow: hidden; }
+.valley {
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--vignette, #030705) 70%, transparent), transparent 22%, transparent 68%, color-mix(in srgb, var(--vignette, #030705) 80%, transparent)),
+    var(--valley) center bottom / cover no-repeat;
+  opacity: var(--env-opacity, .83);
+  mask-image: var(--env-mask, linear-gradient(90deg, #0003, #000b 33%, black 52%));
+}
+.light {
+  inset: -12px;
+  background:
+    radial-gradient(ellipse 21% 28% at var(--tablet-focus,var(--focus,68%)) 27%, color-mix(in srgb, var(--light) 73%, transparent), transparent),
+    linear-gradient(128deg, transparent 39%, color-mix(in srgb, var(--accent) 8%, transparent) 53%, transparent 70%),
+    radial-gradient(ellipse 29% 40% at 74% 54%, color-mix(in srgb, var(--light) 18%, transparent), transparent);
+}
+.word {
+  top: var(--word-top, 18%); left: var(--word-left, 21%);
+  color: transparent;
+  -webkit-text-stroke: 1.2px color-mix(in srgb, var(--word-color, var(--accent)) 52%, transparent);
+  font: 800 var(--word-size, 33vw)/.85 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  mask-image: linear-gradient(100deg, transparent, #0006 19%, black 44%, black 81%, #0005);
+}
+.ink {
+  width: min(62vw, calc(var(--stage-height) * .94));
+  height: calc((var(--stage-height) - var(--foot)) * .75);
+  left: calc(var(--tablet-focus,var(--focus,68%)) - min(27vw, var(--stage-height) * .41));
+  top: max(80px, 9%);
+  background: center / contain no-repeat;
+  opacity: var(--energy, 1);
+}
+.ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: brightness(1.16) saturate(1.06);
+  mask-image: radial-gradient(ellipse 19% 18% at 23% 34%, black, transparent),
+    radial-gradient(ellipse 21% 20% at 77% 29%, black, transparent);
+}
+.ground {
+  bottom: calc(var(--floor) - 2%); left: calc(var(--tablet-focus,var(--focus,68%)) - 24%);
+  width: 49%; height: 10%;
+  background: radial-gradient(ellipse at 50% 53%, color-mix(in srgb, var(--vignette, #010403) 90%, transparent) 4%, color-mix(in srgb, var(--vignette, #07110d) 87%, transparent) 21%, transparent 47%),
+    radial-gradient(ellipse at center, var(--ground-glow, color-mix(in srgb, var(--accent) 24%, transparent)), transparent 68%);
+}
+.figure {
+  bottom: var(--floor); left: var(--tablet-focus,var(--focus,68%));
+  height: calc((var(--stage-height) - var(--floor) - 95px) * var(--figure-scale,1));
+  max-width: 48vw;
+  aspect-ratio: var(--figure-aspect, 828 / 1617);
+  translate: -50% 0;
+}
+.figure > div { position: relative; width: 100%; height: 100%; }
+.render {
+  object-fit: contain;
+  object-position: bottom;
+  filter: var(--rim-filter, contrast(1.08) saturate(.86) drop-shadow(-1px 0 1px #92bf8f55));
+  mask-image: var(--figure-mask, none);
+}
+.mjolnirArc {
+  position: absolute;
+  left: -2%;
+  top: 34%;
+  width: 38%;
+  height: auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.tenRingsAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.lokiPalmAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.shieldArcAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.vibraniumSuitAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.namorSpearAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.wolverineClawAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.gambitHandAura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: calc(0.66 + var(--gambit-charge, 0) * 0.34);
+  filter: drop-shadow(0 0 calc(4px + var(--gambit-charge, 0) * 14px) rgba(244, 114, 182, 0.6));
+  transition: opacity 0.16s ease-out, filter 0.16s ease-out;
+  will-change: opacity, filter;
+}
+.battleHaze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--foot);
+  height: 22%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 36% 68% at var(--tablet-focus, var(--focus, 68%)) 100%, rgba(16, 26, 44, 0.72), transparent 72%),
+    linear-gradient(180deg, transparent 0%, rgba(8, 14, 27, 0.42) 56%, rgba(8, 14, 27, 0.92) 100%);
+}
+.copy { position: relative; width: min(40vw, 580px); }
+.rank, .credits h2 {
+  font-weight: 500; font-size: clamp(.6rem,.76vw,.75rem);
+  letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
+}
+.rank { display: flex; align-items: center; gap: 13px; margin-bottom: 22px; }
+.rank::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+.name {
+  font: 800 clamp(5.6rem,min(10vw,16svh),12rem)/.85 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: -.025em; text-transform: uppercase;
+}
+.name span, .name b { display: block; }
+.name span { overflow: hidden; }
+.name b { width: fit-content; font-weight: inherit; padding: 0 .04em .055em 0; }
+.name span:last-child { font-size: var(--last-line-scale, 1.36em); }
+.singleWord span:last-child { font-size: var(--single-word-size, 1.62em); letter-spacing: -.018em; }
+.prefixMetal {
+  color: #bfc5ce;
+  background-image: var(--prefix-gradient, linear-gradient(118deg, #f2eee4, #bfc5ce)),
+    url('/images/characters/doctor-doom/grain.webp');
+  background-blend-mode: multiply;
+  background-color: #bfc5ce;
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.prefixOptical {
+  color: rgba(11, 37, 58, 0.34);
+  -webkit-text-fill-color: rgba(11, 37, 58, 0.34);
+  -webkit-text-stroke: 2px rgba(186, 230, 253, 0.92);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.24));
+}
+.sueGhost {
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0;
+  pointer-events: none;
+  filter: brightness(1.85) saturate(0.22) contrast(1.45)
+    drop-shadow(0 0 6px rgba(125, 211, 252, 0.78))
+    drop-shadow(0 0 1px rgba(240, 249, 255, 0.95));
+  will-change: opacity;
+}
+.metal {
+  color: var(--accent);
+  background-image: var(--metal-gradient, linear-gradient(114deg, #b8d4ab, var(--accent) 40%, #416f55 89%)),
+    url('/images/characters/doctor-doom/grain.webp');
+  background-blend-mode: multiply;
+  background-color: var(--accent);
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.alias { color: var(--gold); font: italic 400 clamp(1.65rem,2.45vw,2.7rem)/1.25 var(--font-dm-serif-text),serif; margin-top: 13px; }
+.description { max-width: 39ch; margin-top: 20px; color: var(--desc-color, #ced6cf); font-size: clamp(.94rem,1.09vw,1.12rem); line-height: 1.68; }
+.credits {
+  position: absolute; bottom: 0; left: var(--gutter); right: var(--gutter);
+  display: grid; grid-template-columns: max-content minmax(0,1fr);
+  align-items: start; column-gap: clamp(2rem,6vw,6rem);
+  min-height: var(--foot); padding: 21px 0 19px;
+  border-top: 1px solid var(--credits-border, #bba57664);
+}
+.credits h2 { margin-bottom: 8px; font-size: .625rem; }
+.credits p { font: 500 clamp(1rem,1.32vw,1.45rem)/1.25 var(--font-cinzel),serif; }
+.credits ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; }
+.credits li { display: flex; align-items: center; gap: 9px; font-size: clamp(.78rem,.95vw,1rem); color: var(--ability-color, #dae1d9); }
+.credits li::before { content: ""; flex: 0 0 4px; height: 4px; background: var(--diamond-color, var(--accent)); transform: rotate(45deg); }
+
+@media (min-width:640px) and (max-width:899px) {
+  .poster { --tablet-focus: 73%; --foot: 142px; --stage-height: max(740px, 94svh); --gutter: 5vw; }
+  .copy { width: 43vw; }
+  .name { font-size: 10.7vw; }
+  .figure { height: min(89vw, calc(var(--stage-height) - 263px)); }
+  .ink { top: auto; bottom: calc(var(--floor) + 25vw); height: 45vw; }
+  .credits { gap: 5vw; }
+  .credits ul { display: grid; grid-template-columns: repeat(2,max-content); }
+}
+@media (max-width:639px) {
+  .prefixOptical { -webkit-text-stroke: 1.5px rgba(186, 230, 253, 0.92); }
+  .poster { --gutter: 6vw; --art-height: clamp(310px,115vw,510px); --art-top: 90px;
+    display: block; min-height: 100svh; padding: 0 var(--gutter) 30px; }
+  .scenery { bottom: auto; height: calc(var(--art-top) + var(--art-height) + 63px);
+    mask-image: linear-gradient(black 84%, transparent); }
+  .valley { background-size: cover; background-position: 73% bottom; }
+  .light { background: radial-gradient(ellipse at 69% 43%, color-mix(in srgb,var(--light) 57%,transparent), transparent 48%); }
+  .word { top: 27%; left: -7%; font-size: 67vw; }
+  .ink { top: 90px; left: 12%; width: 101%; height: calc(var(--art-height) * .66); }
+  .figure { top: var(--art-top); bottom: auto; left: 66%; height: var(--art-height); max-width: 68vw; }
+  .ground { left: 29%; width: 72%; bottom: 43px; height: 45px; }
+  .battleHaze { bottom: auto; top: calc(var(--art-top) + var(--art-height) - 82px); height: 100px; }
+  .copy { width: 100%; padding-top: calc(var(--art-top) + var(--art-height) * .65); }
+  .rank { position: absolute; top: calc(var(--art-top) + 2px); left: 0; width: 23%; display: block; font-size: .61rem; line-height: 1.65; }
+  .rank::before { display: block; margin: 0 0 9px; width: 22px; }
+  .name { font-size: clamp(3.75rem,14vw,5.5rem); text-shadow: 0 1px 14px #03070566; }
+  .name span:last-child { font-size: var(--last-line-scale, 1.4em); text-shadow: none; }
+  .singleWord span:last-child { font-size: var(--single-word-size, 1.55em); }
+  .alias { margin-top: 17px; }
+  .description { margin-top: 12px; max-width: 45ch; }
+  .credits { position: relative; inset: auto; margin-top: 25px; padding: 20px 0 0; grid-template-columns: minmax(0,1fr); gap: 17px; }
+  .credits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 13px; }
+}
+@media (forced-colors: active) {
+  .prefixMetal,
+  .prefixOptical,
+  .metal { -webkit-text-fill-color: CanvasText; -webkit-text-stroke: 0; }
+}
+/* Keep the folded wing tips clear of the credits and the long title inside its measure. */
+.agentShieldGlint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.poster[data-effect="us-agent-shield"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="us-agent-shield"] .copy,
+.poster[data-effect="us-agent-shield"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="us-agent-shield"] .name {
+  padding-bottom: 12px;
+}
+/* Fractured Authority — dark crimson military bar beneath U.S. AGENT */
+.poster[data-effect="us-agent-shield"] .name::after {
+  content: "";
+  display: block;
+  width: min(100%, 420px);
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #701c24 0%, #a52a32 62%, transparent 100%);
+}
+.poster[data-effect="us-agent-shield"] .name b {
+  position: relative;
+}
+.poster[data-effect="us-agent-shield"] .metal {
+  filter: drop-shadow(0 4px 0 rgba(8, 9, 12, 0.94));
+}
+/* Physical metallic fracture hairline across AGENT */
+.poster[data-effect="us-agent-shield"] .metal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(122deg, transparent 26%, rgba(8, 9, 12, 0.8) 26.25%, rgba(165, 42, 50, 0.56) 26.6%, transparent 27.1%),
+    linear-gradient(64deg, transparent 70%, rgba(184, 181, 172, 0.34) 70.2%, transparent 70.7%);
+  opacity: 0.62;
+}
+.poster[data-effect="us-agent-shield"] .word {
+  opacity: 0.26;
+  -webkit-text-stroke: 1px color-mix(in srgb, #626a75 46%, #181f2b);
+}
+
+/* ── Ghost: Quantum Instability / Molecular Displacement ── */
+.ghostEchoFar,
+.ghostEchoNear,
+.ghostEchoFrag {
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+.ghostEchoFar {
+  z-index: 0;
+  opacity: 0.14;
+  transform: translate3d(34px, 6px, 0) scale(0.965);
+  filter: brightness(1.5) contrast(0.95) grayscale(0.55) drop-shadow(0 0 8px rgba(165, 243, 252, 0.28));
+}
+.ghostEchoNear {
+  z-index: 0;
+  opacity: 0.24;
+  transform: translate3d(-20px, -3px, 0) scale(0.99);
+  filter: brightness(1.42) contrast(1.06) sepia(0.28) hue-rotate(152deg) saturate(1.45) drop-shadow(-2px 0 6px rgba(165, 243, 252, 0.36));
+}
+/* Irregular molecular fragmentation bands across shoulder, torso & lower suit */
+.ghostEchoFrag {
+  z-index: 2;
+  opacity: 0.2;
+  transform: translate3d(8px, 0, 0);
+  filter: brightness(1.55) contrast(1.18) sepia(0.24) hue-rotate(154deg) saturate(1.6) drop-shadow(2px 0 5px rgba(165, 243, 252, 0.44));
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 17%,
+    #000 17%,
+    #000 23%,
+    transparent 23%,
+    transparent 42%,
+    #000 42%,
+    #000 47%,
+    transparent 47%,
+    transparent 67%,
+    #000 67%,
+    #000 72%,
+    transparent 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 17%,
+    #000 17%,
+    #000 23%,
+    transparent 23%,
+    transparent 42%,
+    #000 42%,
+    #000 47%,
+    transparent 47%,
+    transparent 67%,
+    #000 67%,
+    #000 72%,
+    transparent 72%,
+    transparent 100%
+  );
+}
+.poster[data-effect="ghost-phase"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="ghost-phase"] .render {
+  z-index: 1;
+}
+.poster[data-effect="ghost-phase"] .copy,
+.poster[data-effect="ghost-phase"] .credits {
+  z-index: 3;
+}
+/* Phase Shift typography — spectral silver heading with subtle cyan phase-echo slices */
+.poster[data-effect="ghost-phase"] .name {
+  padding-bottom: 12px;
+}
+.poster[data-effect="ghost-phase"] .name::after {
+  content: "";
+  display: block;
+  width: min(100%, 400px);
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(165, 243, 252, 0.72) 0%,
+    rgba(165, 243, 252, 0.72) 28%,
+    transparent 28%,
+    transparent 33%,
+    rgba(226, 232, 240, 0.65) 33%,
+    rgba(226, 232, 240, 0.65) 64%,
+    transparent 64%,
+    transparent 69%,
+    rgba(148, 163, 184, 0.5) 69%,
+    transparent 100%
+  );
+}
+.poster[data-effect="ghost-phase"] .metal {
+  position: relative;
+  filter: drop-shadow(0 0 18px rgba(165, 243, 252, 0.14));
+}
+.poster[data-effect="ghost-phase"] .metal::before,
+.poster[data-effect="ghost-phase"] .metal::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+.poster[data-effect="ghost-phase"] .metal::before {
+  color: rgba(165, 243, 252, 0.42);
+  -webkit-text-fill-color: rgba(165, 243, 252, 0.42);
+  clip-path: inset(28% 0 58% 0);
+  transform: translateX(-2px);
+  opacity: 0.45;
+}
+.poster[data-effect="ghost-phase"] .metal::after {
+  color: rgba(226, 232, 240, 0.32);
+  -webkit-text-fill-color: rgba(226, 232, 240, 0.32);
+  clip-path: inset(64% 0 24% 0);
+  transform: translateX(3px);
+  opacity: 0.36;
+}
+.poster[data-effect="ghost-phase"] [data-ghost-type][data-phase-shift="active"] .metal::before {
+  transform: translateX(-11px);
+  opacity: 0.85;
+}
+.poster[data-effect="ghost-phase"] [data-ghost-type][data-phase-shift="active"] .metal::after {
+  transform: translateX(13px);
+  opacity: 0.78;
+}
+.poster[data-effect="ghost-phase"] .word {
+  opacity: 0.2;
+  -webkit-text-stroke: 1px color-mix(in srgb, #94a3b8 44%, #a5f3fc);
+}
+@media (max-width: 1024px) {
+  .ghostEchoFrag {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .ghostEchoFar {
+    display: none;
+  }
+  .ghostEchoNear {
+    opacity: 0.14;
+    transform: translate3d(-12px, -2px, 0) scale(0.99);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster[data-effect="ghost-phase"] .metal::before,
+  .poster[data-effect="ghost-phase"] .metal::after {
+    display: none;
+  }
+}
+.guardianShieldGlint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.poster[data-effect="red-guardian-star"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="red-guardian-star"] .copy,
+.poster[data-effect="red-guardian-star"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="red-guardian-star"] .name {
+  padding-bottom: 12px;
+}
+/* Monumental Propaganda antique-brass underline beneath RED / GUARDIAN */
+.poster[data-effect="red-guardian-star"] .name::after {
+  content: "";
+  display: block;
+  width: min(100%, 440px);
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #d4af37 0%, #c6ac7c 70%, transparent 100%);
+}
+.poster[data-effect="red-guardian-star"] .metal {
+  filter: drop-shadow(0 4px 0 rgba(16, 9, 9, 0.92));
+}
+.poster[data-effect="red-guardian-star"] .word {
+  opacity: 0.28;
+  -webkit-text-stroke: 1px color-mix(in srgb, #b91c1c 48%, #350d0d);
+}
+.poster[data-effect="yelena-widow"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="yelena-widow"] .copy,
+.poster[data-effect="yelena-widow"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="yelena-widow"] .name {
+  position: relative;
+  padding-bottom: 12px;
+}
+/* Classified Precision — clean engineered crimson underline accent */
+.poster[data-effect="yelena-widow"] .name::after {
+  content: "";
+  display: block;
+  width: min(100%, 420px);
+  height: 2px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #991b1b 0%, #b91c1c 68%, transparent 100%);
+}
+.poster[data-effect="yelena-widow"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(8, 12, 9, 0.9));
+}
+.poster[data-effect="yelena-widow"] .word {
+  opacity: 0.28;
+  -webkit-text-stroke: 1px color-mix(in srgb, #70845a 46%, #18231b);
+}
+.vibraniumArmGlint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+.poster[data-effect="winter-soldier-hydra"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="winter-soldier-hydra"] .copy,
+.poster[data-effect="winter-soldier-hydra"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="winter-soldier-hydra"] .name b {
+  position: relative;
+}
+.poster[data-effect="winter-soldier-hydra"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(8, 10, 12, 0.9))
+    drop-shadow(0 0 12px rgba(32, 37, 43, 0.48));
+}
+/* Forged in Conflict — fine crimson fracture hairline across SOLDIER */
+.poster[data-effect="winter-soldier-hydra"] .metal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(124deg, transparent 30%, rgba(242, 238, 228, 0.48) 30.25%, rgba(185, 28, 28, 0.62) 30.65%, transparent 31.1%),
+    linear-gradient(68deg, transparent 72%, rgba(168, 173, 180, 0.36) 72.2%, transparent 72.7%);
+  mix-blend-mode: screen;
+  opacity: 0.48;
+}
+.poster[data-effect="winter-soldier-hydra"] .word {
+  opacity: 0.28;
+  -webkit-text-stroke: 1px color-mix(in srgb, #a8adb4 42%, #20252b);
+}
+.mystiqueScaleVeil {
+  position: absolute;
+  inset: -4% -16%;
+  opacity: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 46% 52% at 50% 48%,
+      rgba(37, 99, 235, 0.42) 0%,
+      rgba(16, 27, 53, 0.28) 54%,
+      transparent 82%
+    ),
+    url("/images/characters/mystique/effects/scales.webp");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, 240% auto;
+  background-position: center, 26% 38%;
+  mask-image: radial-gradient(ellipse 46% 50% at 50% 48%, black 34%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 48%, black 34%, transparent 90%);
+  filter: contrast(1.24) brightness(1.06);
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.poster[data-effect="mystique-mirrors"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="mystique-mirrors"][data-mys-accent] .metal {
+  filter: drop-shadow(0 3px 0 rgba(5, 7, 12, 0.88))
+    drop-shadow(0 0 calc(6px + var(--mystique-wave, 0) * 16px) var(--mystique-accent, rgba(37, 99, 235, 0.36)));
+}
+.poster[data-effect="mystique-mirrors"] .copy,
+.poster[data-effect="mystique-mirrors"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="mystique-mirrors"] .name b {
+  position: relative;
+}
+.poster[data-effect="mystique-mirrors"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(5, 7, 12, 0.88))
+    drop-shadow(0 0 calc(4px + var(--mystique-wave, 0) * 14px) rgba(37, 99, 235, calc(0.18 + var(--mystique-wave, 0) * 0.42)));
+  transition: filter 0.2s ease-out;
+}
+/* Crisp hairline glass fractures — ZERO rectangular background box behind MYSTIQUE */
+.poster[data-effect="mystique-mirrors"] .name b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(122deg, transparent 24%, rgba(242, 238, 228, 0.56) 24.3%, rgba(125, 211, 252, 0.28) 24.7%, transparent 25.1%),
+    linear-gradient(66deg, transparent 58%, rgba(203, 213, 225, 0.46) 58.25%, rgba(185, 28, 28, 0.28) 58.65%, transparent 59.1%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  mix-blend-mode: screen;
+  opacity: calc(0.24 + var(--mystique-wave, 0) * 0.52);
+  transition: opacity 0.2s ease-out;
+}
+.poster[data-effect="mystique-mirrors"] .word {
+  opacity: 0.3;
+  -webkit-text-stroke: 1.05px color-mix(in srgb, #7dd3fc 38%, #101b35);
+}
+.poster[data-effect="beast-genome"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="beast-genome"] .copy,
+.poster[data-effect="beast-genome"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="beast-genome"] .name b {
+  position: relative;
+}
+.poster[data-effect="beast-genome"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(6, 11, 16, 0.84))
+    drop-shadow(0 0 calc(4px + var(--beast-scan, 0) * 14px) rgba(103, 232, 249, calc(0.14 + var(--beast-scan, 0) * 0.44)));
+  transition: filter 0.16s ease-out;
+}
+/* Hybrid Genetic Evolution + Primal Fury hairline molecular & scratch accents */
+.poster[data-effect="beast-genome"] .name b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(104deg, transparent 18%, rgba(203, 213, 225, 0.46) 18.3%, transparent 18.8%),
+    linear-gradient(76deg, transparent 48%, rgba(103, 232, 249, 0.56) 48.25%, rgba(13, 148, 136, 0.42) 48.6%, transparent 49%),
+    linear-gradient(108deg, transparent 79%, rgba(251, 191, 36, 0.52) 79.2%, transparent 79.6%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 34px,
+      rgba(103, 232, 249, 0.12) 34px,
+      rgba(103, 232, 249, 0.12) 35px
+    );
+  mix-blend-mode: screen;
+  opacity: calc(0.32 + var(--beast-scan, 0) * 0.62);
+  transition: opacity 0.16s ease-out;
+}
+.poster[data-effect="beast-genome"] .word {
+  opacity: 0.32;
+  -webkit-text-stroke: 1.05px color-mix(in srgb, #0d9488 52%, #0c2435);
+}
+.ncScaleWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 97%;
+  will-change: transform;
+}
+.ncParallaxWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.ncParallaxWrap > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.poster[data-effect="nightcrawler-shadows"] .figure {
+  z-index: 2;
+  transition: none;
+}
+.poster[data-effect="nightcrawler-shadows"] .copy,
+.poster[data-effect="nightcrawler-shadows"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="nightcrawler-shadows"] .name span {
+  overflow: visible;
+}
+.poster[data-effect="nightcrawler-shadows"] .name b {
+  position: relative;
+}
+.poster[data-effect="nightcrawler-shadows"] .name b[data-text]::before,
+.poster[data-effect="nightcrawler-shadows"] .name b[data-text]::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  transition: transform 0.18s ease-out, opacity 0.18s ease-out, filter 0.18s ease-out;
+}
+.poster[data-effect="nightcrawler-shadows"] .name b[data-text]::before {
+  transform: translate3d(-0.048em, -0.012em, 0);
+  -webkit-text-fill-color: rgba(203, 213, 225, 0.22);
+  color: rgba(203, 213, 225, 0.22);
+  filter: blur(0.45px);
+}
+.poster[data-effect="nightcrawler-shadows"] .name b[data-text]::after {
+  transform: translate3d(0.056em, 0.014em, 0);
+  -webkit-text-fill-color: rgba(67, 56, 202, 0.28);
+  color: rgba(67, 56, 202, 0.28);
+  filter: blur(0.75px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="out"] .name b[data-text]::before {
+  transform: translate3d(-0.14em, -0.02em, 0);
+  -webkit-text-fill-color: rgba(203, 213, 225, 0.42);
+  filter: blur(0.9px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="out"] .name b[data-text]::after {
+  transform: translate3d(0.15em, 0.022em, 0);
+  -webkit-text-fill-color: rgba(67, 56, 202, 0.46);
+  filter: blur(1.2px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="cut"] .name b[data-text]::before {
+  transform: translate3d(0.11em, -0.03em, 0);
+  -webkit-text-fill-color: rgba(242, 238, 228, 0.45);
+  filter: blur(0.5px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="cut"] .name b[data-text]::after {
+  transform: translate3d(-0.12em, 0.03em, 0);
+  -webkit-text-fill-color: rgba(129, 140, 248, 0.36);
+  filter: blur(0.6px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="in"] .name b[data-text]::before {
+  transform: translate3d(-0.022em, 0, 0);
+  -webkit-text-fill-color: rgba(242, 238, 228, 0.36);
+  filter: blur(0.35px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="in"] .name b[data-text]::after {
+  transform: translate3d(0.026em, 0, 0);
+  -webkit-text-fill-color: rgba(129, 140, 248, 0.32);
+  filter: blur(0.55px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="chain"] .name b[data-text]::before {
+  transform: translate3d(-0.18em, -0.028em, 0);
+  -webkit-text-fill-color: rgba(203, 213, 225, 0.48);
+  filter: blur(1px);
+}
+.poster[data-effect="nightcrawler-shadows"][data-nc-pulse="chain"] .name b[data-text]::after {
+  transform: translate3d(0.19em, 0.028em, 0);
+  -webkit-text-fill-color: rgba(67, 56, 202, 0.52);
+  filter: blur(1.3px);
+}
+.poster[data-effect="nightcrawler-shadows"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(4, 5, 11, 0.84))
+    drop-shadow(0 1px 10px rgba(37, 35, 77, 0.36));
+}
+.poster[data-effect="nightcrawler-shadows"] .word {
+  opacity: 0.3;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1px color-mix(in srgb, #64748b 46%, #0c1024);
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster[data-effect="nightcrawler-shadows"][data-nc-pulse] .name b[data-text]::before,
+  .poster[data-effect="nightcrawler-shadows"][data-nc-pulse] .name b[data-text]::after {
+    transform: translate3d(-0.075em, -0.02em, 0);
+    transition: none;
+  }
+}
+.poster[data-effect="gambit-kinetic"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="gambit-kinetic"] .copy,
+.poster[data-effect="gambit-kinetic"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="gambit-kinetic"] .name b {
+  position: relative;
+}
+.poster[data-effect="gambit-kinetic"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(19, 8, 22, 0.84))
+    drop-shadow(0 0 calc(6px + var(--gambit-charge, 0) * 18px) rgba(219, 39, 119, calc(0.24 + var(--gambit-charge, 0) * 0.48)));
+  transition: filter 0.16s ease-out;
+}
+/* Kinetic Fracture 2.0 hairline energy crack overlay across GAMBIT */
+.poster[data-effect="gambit-kinetic"] .name b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(128deg, transparent 22%, rgba(255, 241, 247, 0.9) 22.3%, rgba(219, 39, 119, 0.85) 22.9%, transparent 23.4%),
+    linear-gradient(62deg, transparent 54%, rgba(244, 114, 182, 0.85) 54.3%, transparent 55%),
+    linear-gradient(112deg, transparent 74%, rgba(255, 241, 247, 0.8) 74.2%, rgba(192, 38, 211, 0.72) 74.7%, transparent 75.2%);
+  mix-blend-mode: screen;
+  opacity: calc(0.22 + var(--gambit-charge, 0) * 0.74);
+  transition: opacity 0.16s ease-out;
+}
+.poster[data-effect="gambit-kinetic"][data-gambit-boom="1"] .metal {
+  filter: drop-shadow(0 3px 0 rgba(19, 8, 22, 0.84))
+    drop-shadow(0 0 28px rgba(244, 114, 182, 0.86));
+}
+.poster[data-effect="gambit-kinetic"][data-gambit-boom="1"] .name b::after {
+  opacity: 1;
+}
+.poster[data-effect="gambit-kinetic"] .word {
+  opacity: 0.34;
+  -webkit-text-stroke: 1.05px color-mix(in srgb, #c05a8b 38%, #3b0764);
+}
+.poster[data-effect="professor-x-cerebro"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="professor-x-cerebro"] .copy,
+.poster[data-effect="professor-x-cerebro"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="professor-x-cerebro"] .metal {
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.32));
+}
+.poster[data-effect="professor-x-cerebro"] .word {
+  -webkit-text-stroke: 1.1px color-mix(in srgb, #38bdf8 48%, #e0f2fe);
+}
+.poster[data-effect="magneto-magnetic"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="magneto-magnetic"] .copy,
+.poster[data-effect="magneto-magnetic"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="magneto-magnetic"] .metal {
+  filter: drop-shadow(0 4px 0 rgba(16, 9, 15, 0.72))
+    drop-shadow(0 0 calc(var(--mag-power, 0) * 14px) rgba(216, 180, 254, calc(var(--mag-power, 0) * 0.34)));
+}
+.poster[data-effect="magneto-magnetic"] .word {
+  -webkit-text-stroke: 1.2px color-mix(in srgb, #a8a9ad calc(52% + var(--mag-power, 0) * 32%), #581c87);
+}
+.poster[data-effect="cyclops-optic"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="cyclops-optic"] .copy,
+.poster[data-effect="cyclops-optic"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="cyclops-optic"] .metal {
+  filter: drop-shadow(0 0 calc(var(--optic-power, 0) * 20px) rgba(255, 69, 69, calc(var(--optic-power, 0) * 0.65)));
+}
+.poster[data-effect="cyclops-optic"] .word {
+  -webkit-text-stroke: 1.4px color-mix(in srgb, #dc2626 calc(42% + var(--optic-power, 0) * 58%), #fff1d6);
+}
+.thingSmashRender {
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0;
+  pointer-events: none;
+  filter: var(--rim-filter, none);
+  will-change: transform, opacity;
+}
+.poster[data-effect="the-thing-stone"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="the-thing-stone"] .copy,
+.poster[data-effect="the-thing-stone"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="the-thing-stone"] .metal {
+  filter: drop-shadow(0 4px 0 rgba(23, 19, 16, 0.65))
+    drop-shadow(0 0 calc(var(--stone-damage, 0) * 14px) rgba(120, 53, 15, 0.48));
+}
+.poster[data-effect="the-thing-stone"] .word {
+  -webkit-text-stroke: 1.4px color-mix(in srgb, #d6c3a5 calc(38% + var(--stone-damage, 0) * 42%), #78350f);
+}
+.poster[data-effect="human-torch-inferno"] .figure {
+  z-index: 2;
+}
+.poster[data-effect="human-torch-inferno"] .copy,
+.poster[data-effect="human-torch-inferno"] .credits {
+  z-index: 3;
+}
+.poster[data-effect="human-torch-inferno"] .prefixMetal {
+  filter: drop-shadow(0 0 calc(var(--flame-heat, 0) * 10px) rgba(251, 191, 36, calc(var(--flame-heat, 0) * 0.28)));
+}
+.poster[data-effect="human-torch-inferno"] .metal {
+  filter: drop-shadow(0 0 calc(var(--flame-heat, 0) * 22px) rgba(249, 115, 22, calc(var(--flame-heat, 0) * 0.62)));
+}
+.poster[data-effect="human-torch-inferno"] .word {
+  -webkit-text-stroke: 1.2px color-mix(in srgb, var(--word-color, #ea580c) calc(40% + var(--flame-heat, 0) * 60%), #fff1c2);
+}
+.poster[data-effect="vibranium-wings"] .name {
+  font-size: clamp(3.7rem, min(8.6vw, 13svh), 9.4rem);
+}
+.poster[data-effect="vibranium-wings"] .name span:last-child { font-size: 1.08em; }
+.poster[data-effect="vibranium-wings"] .word {
+  mask-image: linear-gradient(95deg, transparent 1%, #0004 24%, black 50%, #0009 93%);
+}
+@media (min-width: 640px) {
+  .poster[data-effect="vibranium-wings"] .copy { margin-left: max(0px, calc(76px - var(--gutter))); }
+}
+@media (max-width: 639px) {
+  .poster[data-effect="vibranium-wings"] .name { font-size: clamp(3.35rem, 13.7vw, 5.2rem); }
+  .poster[data-effect="vibranium-wings"] .figure { left: 64%; max-width: 70vw; }
+  .poster[data-effect="vibranium-wings"] .copy { padding-top: calc(var(--art-top) + var(--art-height) * .73); }
+}

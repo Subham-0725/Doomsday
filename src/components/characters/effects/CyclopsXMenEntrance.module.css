@@ -1,0 +1,470 @@
+.overlay {
+  --sig: 0;
+  --charge: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #090607;
+  color: #f2eee4;
+  overflow: hidden;
+  font-family: var(--font-geist), sans-serif;
+  user-select: none;
+}
+
+/* Full-bleed atmospheric battlefield foundation */
+.bgBattlefield {
+  position: absolute;
+  inset: 0;
+  background: url("/images/characters/cyclops/background.webp") center center / cover no-repeat;
+  opacity: calc(0.1 + var(--sig) * 0.22);
+  filter: saturate(0.75) brightness(0.55);
+  pointer-events: none;
+}
+
+/* Large full-height battle-damaged portrait emerging smoothly as frequency locks */
+.portraitBackdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.portraitStage {
+  position: relative;
+  width: min(620px, 92vw);
+  height: 100%;
+  opacity: calc(0.14 + var(--sig) * 0.84);
+  filter:
+    contrast(calc(1.18 - var(--sig) * 0.12))
+    brightness(calc(0.42 + var(--sig) * 0.56))
+    saturate(calc(0.25 + var(--sig) * 0.72));
+  mask-image: radial-gradient(ellipse 68% 82% at 50% 42%, black 34%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 82% at 50% 42%, black 34%, transparent 94%);
+  will-change: transform, opacity, filter;
+}
+
+.portraitImg {
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+/* Atmospheric dark crimson vignette & horizontal scanlines */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(9, 6, 7, 0.86) 0%, rgba(9, 6, 7, 0.24) 36%, rgba(9, 6, 7, 0.42) 66%, rgba(9, 6, 7, 0.96) 100%),
+    radial-gradient(ellipse 68% 62% at 50% 44%, rgba(153, 27, 27, calc(0.08 + var(--charge) * 0.34)) 0%, transparent 72%);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: calc(0.28 - var(--sig) * 0.18);
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(220, 38, 38, 0.22) 3px
+  );
+}
+
+/* Top persistent metadata & skip/mute controls */
+.topBar {
+  position: absolute;
+  top: 22px;
+  left: max(4vw, 20px);
+  right: max(4vw, 20px);
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.metaCluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(242, 238, 228, 0.72);
+}
+
+.priorityTag {
+  color: #ff4545;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff4545;
+  box-shadow: 0 0 8px #ff4545;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topBtn {
+  padding: 6px 12px;
+  border: 1px solid rgba(242, 238, 228, 0.28);
+  background: rgba(9, 6, 7, 0.74);
+  color: rgba(242, 238, 228, 0.8);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.topBtn:hover,
+.topBtn:focus-visible {
+  border-color: #ff4545;
+  color: #fff1d6;
+  outline: 1.5px solid #ff4545;
+  outline-offset: 2px;
+}
+
+/* Stage 1: Full-width bottom-anchored Frequency Tuner */
+.tunerDock {
+  position: absolute;
+  left: 50%;
+  bottom: max(5vh, 28px);
+  translate: -50% 0;
+  width: min(760px, 92vw);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tunerHeading {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f2eee4;
+  text-align: center;
+}
+
+.tunerSub {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c6ac7c;
+  text-align: center;
+}
+
+.waveformSvg {
+  width: 100%;
+  height: 44px;
+  overflow: visible;
+}
+
+.dialWrap {
+  position: relative;
+  width: 100%;
+  padding: 16px 0 8px;
+}
+
+.tickRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 18px;
+  margin-bottom: 6px;
+}
+
+.tick {
+  width: 1px;
+  height: 8px;
+  background: rgba(168, 162, 158, 0.38);
+}
+
+.tickMajor {
+  height: 16px;
+  background: rgba(242, 238, 228, 0.72);
+}
+
+.tickTarget {
+  height: 18px;
+  width: 2px;
+  background: #ff4545;
+  box-shadow: 0 0 8px rgba(255, 69, 69, 0.8);
+}
+
+.rangeInput {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, rgba(168, 162, 158, 0.24) 0%, rgba(220, 38, 38, 0.62) 72%, rgba(168, 162, 158, 0.24) 100%);
+  outline: none;
+  cursor: grab;
+}
+
+.rangeInput:active {
+  cursor: grabbing;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 30px;
+  background: linear-gradient(180deg, #fff1d6 0%, #dc2626 55%, #450a0a 100%);
+  border: 1px solid #f2eee4;
+  box-shadow: 0 0 14px rgba(255, 69, 69, 0.8);
+  cursor: grab;
+}
+
+.rangeInput::-moz-range-thumb {
+  width: 16px;
+  height: 30px;
+  border-radius: 0;
+  background: linear-gradient(180deg, #fff1d6 0%, #dc2626 55%, #450a0a 100%);
+  border: 1px solid #f2eee4;
+  box-shadow: 0 0 14px rgba(255, 69, 69, 0.8);
+  cursor: grab;
+}
+
+.rangeInput:focus-visible {
+  outline: 1.5px solid #fff1d6;
+  outline-offset: 6px;
+}
+
+.tunerStats {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.freqReadout {
+  color: #f2eee4;
+  font-weight: 600;
+}
+
+.strengthReadout {
+  color: #ff4545;
+  font-weight: 600;
+}
+
+.autoLockLink {
+  background: none;
+  border: none;
+  color: rgba(198, 172, 124, 0.82);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.autoLockLink:hover,
+.autoLockLink:focus-visible {
+  color: #fff1d6;
+  outline: 1px solid #fff1d6;
+  outline-offset: 2px;
+}
+
+/* Stage 2: Last Transmission + Hold-to-Assemble Metallic X-Men Emblem */
+.assemblyDock {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 20px max(5vh, 28px);
+  gap: 14px;
+  text-align: center;
+}
+
+.narrativeWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.narrativeLine {
+  font-family: var(--font-dm-serif-text), serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+  color: #f2eee4;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+
+.emblemButton {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease;
+}
+
+.emblemButton:hover,
+.emblemButton:focus-visible {
+  transform: scale(1.04);
+  outline: 1.5px solid #ff4545;
+  outline-offset: 8px;
+}
+
+.emblemButton:active {
+  transform: scale(0.97);
+}
+
+.emblemSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 calc(12px + var(--charge) * 28px) rgba(220, 38, 38, calc(0.28 + var(--charge) * 0.6)));
+}
+
+.holdLabel {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f2eee4;
+}
+
+.holdSub {
+  font-size: 0.58rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c6ac7c;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stage 3: Audio-synchronized "TO ME, MY X-MEN." climax */
+.climaxOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.climaxEmblem {
+  position: absolute;
+  width: min(520px, 82vw);
+  height: min(520px, 82vw);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.climaxLineOne {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(2.8rem, 6.8vw, 5.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f2eee4;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+}
+
+.climaxLineTwo {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(3.8rem, 11vw, 8.6rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff1d6 0%, #ff4545 46%, #991b1b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 34px rgba(220, 38, 38, 0.55));
+  opacity: 0;
+}
+
+.opticFracture {
+  width: min(640px, 88vw);
+  height: 3px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, transparent 0%, #dc2626 16%, #fff1d6 50%, #dc2626 84%, transparent 100%);
+  box-shadow: 0 0 22px rgba(255, 69, 69, 0.9);
+  transform: scaleX(0);
+  transform-origin: center center;
+}
+
+.enableAudioBtn {
+  margin-top: 22px;
+  pointer-events: auto;
+  padding: 7px 14px;
+  border: 1px solid #ff4545;
+  background: rgba(9, 6, 7, 0.82);
+  color: #fff1d6;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Integrated UNLEASHED cinematic climax video stage */
+.videoStage {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #090607;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.48s ease;
+}
+
+.videoStageActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.unleashedVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

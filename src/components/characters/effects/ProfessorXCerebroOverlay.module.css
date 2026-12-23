@@ -1,0 +1,371 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: #050a12;
+  color: #f2eee4;
+  overflow: hidden;
+  font-family: var(--font-geist), sans-serif;
+  user-select: none;
+}
+
+.dimensionBg {
+  position: absolute;
+  inset: 0;
+  background: url("/images/characters/professor-xavier/psychic-dimension.webp") center center / cover no-repeat;
+  opacity: 0.42;
+  filter: saturate(0.82) brightness(0.72);
+  transition: opacity 0.8s ease, transform 1.2s ease;
+  pointer-events: none;
+}
+
+.dimensionBgEntering {
+  opacity: 0.08;
+  transform: scale(1.06);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 62% at 50% 48%, rgba(56, 189, 248, 0.14) 0%, rgba(5, 10, 18, 0.72) 66%, #050a12 100%),
+    linear-gradient(180deg, rgba(5, 10, 18, 0.82) 0%, transparent 28%, transparent 72%, rgba(5, 10, 18, 0.94) 100%);
+}
+
+/* Top persistent header inside Cerebro */
+.topBar {
+  position: absolute;
+  top: 22px;
+  left: max(4vw, 20px);
+  right: max(4vw, 20px);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandMeta {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.82);
+}
+
+.returnBtn {
+  padding: 7px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: rgba(5, 10, 18, 0.78);
+  color: #e0f2fe;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.returnBtn:hover,
+.returnBtn:focus-visible {
+  border-color: #a5f3fc;
+  background: rgba(24, 59, 86, 0.56);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.34);
+  outline: 1.5px solid #a5f3fc;
+  outline-offset: 2px;
+}
+
+/* Entering / Exiting narrative caption */
+.statusCenter {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.statusText {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+}
+
+/* Exploring header */
+.exploreHeader {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  width: min(640px, 90vw);
+  transition: opacity 0.4s ease;
+}
+
+.exploreHeaderDim {
+  opacity: 0.16;
+}
+
+.exploreTitle {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  text-shadow: 0 2px 24px rgba(56, 189, 248, 0.38);
+}
+
+.exploreSub {
+  margin-top: 4px;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(198, 172, 124, 0.86);
+}
+
+/* Neural connections SVG spanning the viewport */
+.networkSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Selectable consciousness signature nodes */
+.signatureLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transition: opacity 0.45s ease;
+}
+
+.signatureLayerDim {
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.sigBtn {
+  --sig-color: #38bdf8;
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  color: #f2eee4;
+  transition: transform 0.28s ease;
+}
+
+.sigBtn:hover,
+.sigBtn:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+  outline: none;
+}
+
+.sigOrb {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sig-color);
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--sig-color) 42%, transparent) 0%, rgba(5, 10, 18, 0.78) 72%);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--sig-color) 48%, transparent), inset 0 0 12px rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sigBtn:focus-visible .sigOrb {
+  box-shadow: 0 0 0 2px #e0f2fe, 0 0 28px var(--sig-color);
+}
+
+.sigPortraitPreview {
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0.45;
+  filter: saturate(0.75);
+  transition: opacity 0.28s ease, filter 0.28s ease;
+}
+
+.sigBtn:hover .sigPortraitPreview,
+.sigBtn:focus-visible .sigPortraitPreview {
+  opacity: 0.95;
+  filter: saturate(1);
+}
+
+.sigLabel {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+
+.sigTag {
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(224, 242, 254, 0.72);
+  white-space: nowrap;
+}
+
+/* Connected Memory Resonance identity reveal */
+.memoryPanel {
+  --mem-color: #38bdf8;
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 36px;
+}
+
+.memoryCard {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 440px);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  max-width: 760px;
+  width: 100%;
+  padding: clamp(22px, 3vw, 34px);
+  background: rgba(5, 10, 18, 0.84);
+  border: 1px solid color-mix(in srgb, var(--mem-color) 52%, transparent);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.78), 0 0 42px color-mix(in srgb, var(--mem-color) 20%, transparent);
+}
+
+.memoryPortrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mem-color) 62%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--mem-color) 28%, transparent);
+}
+
+.memoryImg {
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.memoryBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.memoryEyebrow {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mem-color);
+}
+
+.memoryName {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f2eee4;
+}
+
+.memorySubtitle {
+  font-family: var(--font-dm-serif-text), serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #c6ac7c;
+}
+
+.memoryInsight {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #dceaf5;
+}
+
+.deadpoolNote {
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: rgba(220, 38, 38, 0.16);
+  border-left: 2px solid #dc2626;
+  font-family: var(--font-dm-serif-text), serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #fff1d6;
+}
+
+.memoryMeta {
+  margin-top: 4px;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(165, 243, 252, 0.72);
+}
+
+.disconnectBtn {
+  margin-top: 10px;
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--mem-color) 65%, transparent);
+  background: rgba(5, 10, 18, 0.85);
+  color: #f2eee4;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.disconnectBtn:hover,
+.disconnectBtn:focus-visible {
+  border-color: #e0f2fe;
+  background: color-mix(in srgb, var(--mem-color) 24%, transparent);
+  outline: 1.5px solid #e0f2fe;
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .memoryCard {
+    grid-template-columns: 1fr;
+    max-height: 82svh;
+    overflow-y: auto;
+    gap: 16px;
+  }
+
+  .memoryPortrait {
+    width: 148px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .sigOrb {
+    width: 56px;
+    height: 56px;
+  }
+}

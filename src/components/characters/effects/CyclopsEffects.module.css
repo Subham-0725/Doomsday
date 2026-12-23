@@ -1,0 +1,109 @@
+.wrapper {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  translate: -50% 0;
+  bottom: calc(var(--floor) - 18px);
+  width: min(58vw, calc(var(--stage-height) * 0.9));
+  height: calc((var(--stage-height) - var(--floor)) * 0.96);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.emblemLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-8%);
+  pointer-events: none;
+}
+
+.emblemSvg {
+  width: 80%;
+  height: auto;
+  max-height: 74%;
+  overflow: visible;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.78));
+}
+
+@keyframes emblemPulse {
+  0%, 100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.emblemCrimsonGlow {
+  animation: emblemPulse 3.8s ease-in-out infinite;
+}
+
+/* Single discreet replay control positioned clear of Cyclops, credits & navigation */
+.replayWrap {
+  position: absolute;
+  right: max(var(--gutter, 6vw), 26px);
+  bottom: calc(var(--foot, 108px) + 22px);
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.replayBtn {
+  padding: 7px 14px;
+  border: 1px solid rgba(220, 38, 38, 0.56);
+  background: rgba(9, 6, 7, 0.82);
+  color: #f2eee4;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.replayBtn:hover,
+.replayBtn:focus-visible {
+  border-color: #ff4545;
+  background: rgba(69, 10, 10, 0.52);
+  box-shadow: 0 0 16px rgba(220, 38, 38, 0.36);
+  outline: 1.5px solid #ff4545;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblemCrimsonGlow {
+    animation: none;
+    opacity: 0.45;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    width: 64vw;
+    height: min(82vw, calc(var(--stage-height) - 230px));
+  }
+
+  .replayWrap {
+    bottom: calc(var(--foot, 142px) + 16px);
+    right: 4vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: calc(var(--art-top, 90px) - 8px);
+    bottom: auto;
+    left: 66%;
+    width: 90vw;
+    height: calc(var(--art-height, 360px) + 18px);
+  }
+
+  .replayWrap {
+    position: relative;
+    inset: auto;
+    margin-top: 14px;
+  }
+}

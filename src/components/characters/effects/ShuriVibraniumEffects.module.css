@@ -1,0 +1,136 @@
+.wrapper {
+  position: absolute;
+  /* Lock horizontal center strictly to Shuri's figure anchor */
+  left: var(--tablet-focus, var(--focus, 69%));
+  transform: translateX(-50%);
+  top: max(46px, 4%);
+  width: min(64vw, calc(var(--stage-height) * 1.06));
+  height: calc((var(--stage-height) - var(--foot)) * 0.82);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 8% 12% 14% 12%;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 38%, rgba(168, 85, 247, 0.2), transparent 68%),
+    radial-gradient(ellipse 36% 28% at 50% 44%, rgba(76, 29, 149, 0.34), transparent 72%),
+    radial-gradient(ellipse 28% 22% at 50% 24%, rgba(212, 175, 55, 0.14), transparent 68%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 82% 80% at 50% 46%, black 56%, transparent 99%);
+}
+
+/* Slow controlled kinetic discharge pulse (12s cycle) */
+.shockwave {
+  transform-origin: 480px 340px;
+  animation: kineticPulse 12s ease-in-out infinite;
+}
+
+@keyframes kineticPulse {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  42% {
+    opacity: 0.56;
+    transform: scale(0.96);
+  }
+  64% {
+    opacity: 0.88;
+    transform: scale(1.06);
+  }
+  84% {
+    opacity: 0.18;
+    transform: scale(1.1);
+  }
+}
+
+/* Minimal drifting kinetic motes */
+.particles {
+  position: absolute;
+  inset: 10% 10% 14% 10%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.violetMote,
+.goldMote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: vibraniumDrift 10.5s ease-in-out infinite;
+}
+
+.violetMote {
+  background: #d8b4fe;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.7);
+}
+
+.goldMote {
+  background: #d4af37;
+  box-shadow: 0 0 7px rgba(212, 175, 55, 0.6);
+  width: 2.5px;
+  height: 2.5px;
+}
+
+.violetMote:nth-child(1) { left: 20%; top: 34%; animation-delay: 0s; }
+.violetMote:nth-child(2) { left: 78%; top: 28%; animation-delay: 3.1s; animation-duration: 11.4s; }
+.violetMote:nth-child(3) { left: 52%; top: 68%; animation-delay: 5.6s; animation-duration: 10.2s; }
+.goldMote:nth-child(4) { left: 32%; top: 22%; animation-delay: 2s; animation-duration: 12.2s; }
+.goldMote:nth-child(5) { left: 68%; top: 58%; animation-delay: 6.4s; animation-duration: 11.8s; }
+
+@keyframes vibraniumDrift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  22% { opacity: 0.72; }
+  75% { opacity: 0.34; }
+  100% { transform: translate3d(0, -48px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shockwave,
+  .violetMote,
+  .goldMote {
+    animation: none;
+  }
+
+  .shockwave {
+    opacity: 0.48;
+  }
+
+  .violetMote,
+  .goldMote {
+    opacity: 0.24;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 18vw);
+    width: 80vw;
+    height: 52vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 64px;
+    left: 66%;
+    width: 100vw;
+    height: calc(var(--art-height) * 0.72);
+  }
+
+  .particles {
+    display: none;
+  }
+}

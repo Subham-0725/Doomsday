@@ -1,0 +1,227 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Moody laboratory atmosphere grade over bright concrete lab background */
+.labAtmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 11, 16, 0.96) 0%,
+      rgba(6, 11, 16, 0.84) 36%,
+      rgba(12, 36, 53, 0.42) 64%,
+      rgba(6, 11, 16, 0.68) 100%
+    ),
+    radial-gradient(
+      ellipse 34% 46% at 69% 46%,
+      rgba(13, 148, 136, 0.2) 0%,
+      rgba(12, 36, 53, 0.14) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 18% 22% at 88% 58%,
+      rgba(217, 119, 6, 0.14) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 11, 16, 0.72) 0%,
+      transparent 20%,
+      transparent 74%,
+      rgba(6, 11, 16, 0.92) 100%
+    );
+  pointer-events: none;
+}
+
+/* Subtle pulsing lab equipment indicators aligned with shelving & workstation */
+.labIndicator {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.indicatorTeal {
+  background: #67e8f9;
+  box-shadow: 0 0 12px rgba(13, 148, 136, 0.85), 0 0 24px rgba(103, 232, 249, 0.45);
+}
+
+.indicatorAmber {
+  background: #fbbf24;
+  box-shadow: 0 0 10px rgba(217, 119, 6, 0.85), 0 0 20px rgba(251, 191, 36, 0.35);
+}
+
+/* THE MUTANT GENOME — monumental rotating 3D DNA double helix behind Beast */
+.helixStage {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 68%));
+  top: 47%;
+  width: min(44vw, 520px);
+  height: min(84svh, 760px);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.helixSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(13, 148, 136, 0.22));
+}
+
+/* Soft periodic vertical molecular scan sweep inside the helix bounds */
+.scanBand {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 8%;
+  height: 76px;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(103, 232, 249, 0.14) 44%,
+    rgba(251, 191, 36, 0.22) 52%,
+    rgba(13, 148, 136, 0.1) 64%,
+    transparent 100%
+  );
+  border-top: 1px solid rgba(103, 232, 249, 0.28);
+  pointer-events: none;
+}
+
+/* Restrained fictional scientific annotations with leader lines */
+.annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.annotation {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 9.5px/1.15 var(--font-geist), sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.72);
+  text-shadow: 0 1px 6px rgba(6, 11, 16, 0.92);
+  white-space: nowrap;
+}
+
+.annotationLine {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(13, 148, 136, 0.25), rgba(103, 232, 249, 0.72));
+}
+
+.annotationDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.8);
+}
+
+.annotationAmber .annotationLine {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.72), rgba(217, 119, 6, 0.22));
+}
+
+.annotationAmber .annotationDot {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+}
+
+/* Grounded contact shadow beneath Beast's wide athletic stance */
+.groundShadow {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 68%));
+  bottom: calc(var(--floor, 121px) - 8px);
+  width: min(36vw, 440px);
+  height: 44px;
+  translate: -50% 0;
+  background:
+    radial-gradient(
+      ellipse 46% 48% at 50% 52%,
+      rgba(6, 11, 16, 0.96) 0%,
+      rgba(6, 11, 16, 0.72) 44%,
+      rgba(13, 148, 136, 0.16) 72%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+/* Sparse seeded molecular particles (24 desktop / 16 tablet / 10 mobile) */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.particleTeal {
+  background: radial-gradient(circle, rgba(103, 232, 249, 0.92), rgba(13, 148, 136, 0.22) 64%, transparent 100%);
+  box-shadow: 0 0 6px rgba(13, 148, 136, 0.52);
+}
+
+.particleAmber {
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.9), rgba(217, 119, 6, 0.2) 64%, transparent 100%);
+  box-shadow: 0 0 5px rgba(217, 119, 6, 0.42);
+}
+
+.particleSilver {
+  background: radial-gradient(circle, rgba(242, 238, 228, 0.86), rgba(203, 213, 225, 0.2) 64%, transparent 100%);
+}
+
+@media (max-width: 899px) {
+  .particleTabletHide,
+  .annotationDesktopOnly {
+    display: none;
+  }
+
+  .helixStage {
+    width: 48vw;
+    height: min(74svh, 580px);
+  }
+}
+
+@media (max-width: 639px) {
+  .particleMobileHide,
+  .annotations {
+    display: none;
+  }
+
+  .helixStage {
+    left: 65%;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) * 0.46);
+    width: 82vw;
+    height: calc(var(--art-height, 380px) * 1.02);
+  }
+
+  .groundShadow {
+    left: 66%;
+    bottom: auto;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) - 18px);
+    width: 68vw;
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanBand {
+    display: none;
+  }
+}

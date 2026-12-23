@@ -1,0 +1,185 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Deep Crimson Legacy moody grading over daylight Soviet concrete monument */
+.monumentGrade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 9, 9, 0.96) 0%,
+      rgba(16, 9, 9, 0.88) 38%,
+      rgba(53, 13, 13, 0.56) 66%,
+      rgba(16, 9, 9, 0.84) 100%
+    ),
+    radial-gradient(
+      ellipse 36% 48% at 69% 42%,
+      rgba(185, 28, 28, 0.24) 0%,
+      rgba(53, 13, 13, 0.2) 50%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 9, 9, 0.78) 0%,
+      transparent 22%,
+      transparent 72%,
+      rgba(16, 9, 9, 0.95) 100%
+    );
+  pointer-events: none;
+}
+
+/* Broad constructivist propaganda diagonal rays behind the star */
+.constructivistRays {
+  position: absolute;
+  inset: 0;
+  opacity: 0.44;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 44%,
+      rgba(127, 29, 29, 0.26) 44.5%,
+      rgba(127, 29, 29, 0.26) 51%,
+      transparent 51.5%,
+      transparent 58%,
+      rgba(212, 175, 55, 0.1) 58.3%,
+      rgba(212, 175, 55, 0.1) 60%,
+      transparent 60.4%
+    ),
+    linear-gradient(
+      62deg,
+      transparent 52%,
+      rgba(53, 13, 13, 0.34) 52.5%,
+      rgba(53, 13, 13, 0.34) 61%,
+      transparent 61.5%
+    );
+  pointer-events: none;
+}
+
+/* THE CRIMSON STAR — monumental intact 5-pointed star behind Red Guardian */
+.starStage {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  top: 41%;
+  width: min(44vw, 480px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.starHalo {
+  position: absolute;
+  inset: 6%;
+  background: radial-gradient(
+    ellipse 48% 48% at 50% 50%,
+    rgba(185, 28, 28, 0.36) 0%,
+    rgba(212, 175, 55, 0.14) 46%,
+    transparent 76%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* Genuine alpha cutout (yuva420p) — no polygon mask needed */
+.starClip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.8));
+}
+
+.starImg {
+  object-fit: contain;
+  filter: brightness(0.88) contrast(1.12) saturate(1.08);
+  opacity: 0.78;
+}
+
+/* Broad directional metallic lighting sweep across the star */
+.starSweep {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    116deg,
+    transparent 36%,
+    rgba(212, 175, 55, 0.28) 48%,
+    rgba(242, 238, 228, 0.34) 50%,
+    transparent 58%
+  );
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+/* Grounded contact shadow beneath Red Guardian's heavy boots */
+.groundShadow {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  bottom: calc(var(--floor, 121px) - 8px);
+  width: min(28vw, 330px);
+  height: 38px;
+  translate: -50% 0;
+  background: radial-gradient(
+    ellipse 48% 50% at 50% 52%,
+    rgba(16, 9, 9, 0.96) 0%,
+    rgba(53, 13, 13, 0.44) 48%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Sparse seeded dust motes (16 desktop / 10 tablet / 6 mobile) */
+.dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.speck {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.speckBrass {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.88), rgba(185, 28, 28, 0.16) 66%, transparent 100%);
+}
+
+.speckIvory {
+  background: radial-gradient(circle, rgba(214, 200, 174, 0.84), rgba(121, 117, 112, 0.18) 64%, transparent 100%);
+}
+
+@media (max-width: 899px) {
+  .speckTabletHide {
+    display: none;
+  }
+
+  .starStage {
+    width: 48vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .speckMobileHide,
+  .constructivistRays {
+    display: none;
+  }
+
+  .starStage {
+    left: 66%;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) * 0.42);
+    width: 76vw;
+  }
+
+  .groundShadow {
+    left: 66%;
+    bottom: auto;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) - 16px);
+    width: 46vw;
+    height: 24px;
+  }
+}

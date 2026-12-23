@@ -1,0 +1,144 @@
+.wrapper {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  transform: translateX(-50%);
+  top: max(42px, 3%);
+  width: min(66vw, calc(var(--stage-height) * 1.08));
+  height: calc((var(--stage-height) - var(--foot)) * 0.88);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 8% 12% 12% 12%;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 42%, rgba(36, 39, 44, 0.56), transparent 68%),
+    radial-gradient(ellipse 34% 26% at 56% 36%, rgba(234, 88, 12, 0.14), transparent 70%),
+    radial-gradient(ellipse 30% 24% at 38% 54%, rgba(23, 59, 115, 0.18), transparent 72%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 84% 80% at 50% 48%, black 56%, transparent 99%);
+}
+
+/* One-time rapid Berserker Slash tear reveal */
+.slash {
+  clip-path: inset(0 0 100% 0);
+  animation: clawTear 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slashOne {
+  animation-delay: 0.25s;
+}
+
+.slashTwo {
+  animation-delay: 0.34s;
+}
+
+.slashThree {
+  animation-delay: 0.43s;
+}
+
+@keyframes clawTear {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.sparkBurst {
+  opacity: 0;
+  animation: sparkImpact 1.4s ease-out 0.42s forwards;
+}
+
+@keyframes sparkImpact {
+  0% {
+    opacity: 0;
+    transform: translate3d(-8px, -8px, 0);
+  }
+  18% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0.44;
+    transform: translate3d(10px, -12px, 0);
+  }
+}
+
+/* Sparse slow-drifting industrial embers */
+.embers {
+  position: absolute;
+  inset: 12% 10% 14% 10%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ember {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 7px rgba(234, 88, 12, 0.72);
+  opacity: 0;
+  animation: emberRise 10s ease-in-out infinite;
+}
+
+.ember:nth-child(1) { left: 26%; bottom: 20%; animation-delay: 0.6s; }
+.ember:nth-child(2) { left: 48%; bottom: 14%; animation-delay: 3.1s; background: #ea580c; animation-duration: 11.4s; }
+.ember:nth-child(3) { left: 66%; bottom: 26%; animation-delay: 5.2s; animation-duration: 9.6s; width: 2px; height: 2px; }
+.ember:nth-child(4) { left: 78%; bottom: 18%; animation-delay: 2.2s; animation-duration: 12.2s; }
+
+@keyframes emberRise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  18% { opacity: 0.72; }
+  78% { opacity: 0.34; }
+  100% { transform: translate3d(22px, -92px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slash {
+    animation: none;
+    clip-path: none;
+  }
+
+  .sparkBurst {
+    animation: none;
+    opacity: 0.42;
+  }
+
+  .ember {
+    animation: none;
+    opacity: 0.24;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 18vw);
+    width: 80vw;
+    height: 52vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 64px;
+    left: 66%;
+    width: 100vw;
+    height: calc(var(--art-height) * 0.76);
+  }
+
+  .embers {
+    display: none;
+  }
+}

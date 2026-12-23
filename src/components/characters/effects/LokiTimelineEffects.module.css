@@ -1,0 +1,130 @@
+.wrapper {
+  position: absolute;
+  width: min(72vw, calc(var(--stage-height) * 1.12));
+  height: calc((var(--stage-height) - var(--foot)) * 0.9);
+  left: calc(var(--tablet-focus, var(--focus, 68%)) - min(36vw, var(--stage-height) * 0.56));
+  top: max(40px, 3%);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nebula {
+  position: absolute;
+  inset: 6% 8% 10% 8%;
+  background:
+    radial-gradient(ellipse 46% 36% at 58% 34%, rgba(34, 184, 207, 0.2), transparent 68%),
+    radial-gradient(ellipse 34% 28% at 52% 46%, rgba(57, 255, 136, 0.14), transparent 66%),
+    radial-gradient(ellipse 36% 26% at 70% 24%, rgba(198, 172, 124, 0.12), transparent 72%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 80% 78% at 52% 46%, black 56%, transparent 99%);
+}
+
+/* Meditative travelling energy pulses along selected timelines */
+.pulseStrand {
+  stroke-dasharray: 90 920;
+  stroke-dashoffset: 1010;
+  opacity: 0;
+}
+
+.pulseOne {
+  animation: timelineFlow 10.5s ease-in-out infinite;
+}
+
+.pulseTwo {
+  animation: timelineFlow 12.8s ease-in-out 2.6s infinite;
+}
+
+.pulseThree {
+  animation: timelineFlow 11.4s ease-in-out 5.1s infinite;
+}
+
+@keyframes timelineFlow {
+  0% {
+    stroke-dashoffset: 1010;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.78;
+  }
+  72% {
+    opacity: 0.45;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+}
+
+/* Minimal drifting cosmic dust */
+.dust {
+  position: absolute;
+  inset: 10% 10% 16% 10%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #a7f3d0;
+  box-shadow: 0 0 8px rgba(57, 255, 136, 0.55);
+  opacity: 0;
+  animation: cosmicDrift 11s ease-in-out infinite;
+}
+
+.mote:nth-child(1) { left: 24%; bottom: 22%; animation-delay: 0s; }
+.mote:nth-child(2) { left: 48%; bottom: 30%; animation-delay: 2.4s; background: #c6ac7c; animation-duration: 13s; }
+.mote:nth-child(3) { left: 66%; bottom: 48%; animation-delay: 4.5s; background: #22b8cf; animation-duration: 10.2s; }
+.mote:nth-child(4) { left: 78%; bottom: 18%; animation-delay: 1.7s; animation-duration: 12.2s; }
+.mote:nth-child(5) { left: 36%; bottom: 56%; animation-delay: 6.2s; background: #c6ac7c; width: 2px; height: 2px; }
+
+@keyframes cosmicDrift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  22% { opacity: 0.62; }
+  75% { opacity: 0.32; }
+  100% { transform: translate3d(18px, -78px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseStrand {
+    animation: none;
+    opacity: 0;
+  }
+
+  .mote {
+    animation: none;
+    opacity: 0.24;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 18vw);
+    height: 54vw;
+    width: 86vw;
+    left: calc(var(--tablet-focus, 73%) - 43vw);
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 62px;
+    left: 2%;
+    width: 116%;
+    height: calc(var(--art-height) * 0.8);
+  }
+
+  .dust {
+    display: none;
+  }
+}

@@ -1,0 +1,108 @@
+.wrapper {
+  position: absolute;
+  width: min(68vw, calc(var(--stage-height) * 1.06));
+  height: calc((var(--stage-height) - var(--foot)) * 0.88);
+  left: calc(var(--tablet-focus, var(--focus, 68%)) - min(33vw, var(--stage-height) * 0.51));
+  top: max(46px, 4%);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 8% 10% 12% 10%;
+  background:
+    radial-gradient(ellipse 42% 34% at 54% 38%, rgba(255, 181, 46, 0.2), transparent 68%),
+    radial-gradient(ellipse 38% 32% at 44% 52%, rgba(185, 28, 36, 0.16), transparent 70%),
+    radial-gradient(ellipse 34% 26% at 64% 26%, rgba(255, 226, 163, 0.12), transparent 72%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 78% 76% at 50% 48%, black 56%, transparent 99%);
+}
+
+/* Sparse slow-drifting golden sparks & crimson Ta Lo petals */
+.particles {
+  position: absolute;
+  inset: 10% 8% 16% 8%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.goldSpark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffe2a3;
+  box-shadow: 0 0 8px rgba(255, 181, 46, 0.65);
+  opacity: 0;
+  animation: sparkFloat 9.2s ease-in-out infinite;
+}
+
+.goldSpark:nth-child(1) { left: 22%; bottom: 20%; animation-delay: 0s; }
+.goldSpark:nth-child(2) { left: 56%; bottom: 14%; animation-delay: 2.8s; animation-duration: 10.6s; }
+.goldSpark:nth-child(3) { left: 78%; bottom: 28%; animation-delay: 5.1s; animation-duration: 8.8s; width: 2px; height: 2px; }
+
+.petal {
+  position: absolute;
+  width: 6px;
+  height: 3px;
+  border-radius: 60% 20% 60% 20%;
+  background: #b91c24;
+  opacity: 0;
+  animation: petalDrift 12s linear infinite;
+}
+
+.petal:nth-child(4) { left: 16%; top: 18%; animation-delay: 1.2s; }
+.petal:nth-child(5) { left: 68%; top: 10%; animation-delay: 6.4s; animation-duration: 13.5s; }
+
+@keyframes sparkFloat {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.72; }
+  75% { opacity: 0.36; }
+  100% { transform: translate3d(16px, -96px, 0); opacity: 0; }
+}
+
+@keyframes petalDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  16% { opacity: 0.58; }
+  80% { opacity: 0.42; }
+  100% { transform: translate3d(42px, 128px, 0) rotate(140deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goldSpark,
+  .petal {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 18vw);
+    height: 54vw;
+    width: 80vw;
+    left: calc(var(--tablet-focus, 73%) - 40vw);
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 68px;
+    left: 4%;
+    width: 112%;
+    height: calc(var(--art-height) * 0.78);
+  }
+
+  .particles {
+    display: none;
+  }
+}

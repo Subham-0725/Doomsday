@@ -1,0 +1,416 @@
+.wrapper {
+  --heat: 0;
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  translate: -50% 0;
+  bottom: calc(var(--floor) - 22px);
+  width: min(62vw, calc(var(--stage-height) * 0.92));
+  height: calc((var(--stage-height) - var(--floor)) * 0.96);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* Completely dormant at FLAME OFF (--heat: 0); blooms warmly as Johnny ignites */
+.firelight {
+  position: absolute;
+  inset: -14% -22% -6% -22%;
+  opacity: calc(var(--heat) * 0.88);
+  background:
+    radial-gradient(ellipse 42% 46% at 50% 48%, rgba(255, 241, 194, 0.28) 0%, rgba(251, 191, 36, 0.3) 18%, rgba(234, 88, 12, 0.24) 44%, rgba(127, 29, 29, 0.14) 68%, transparent 84%),
+    radial-gradient(ellipse 36% 26% at 50% 82%, rgba(249, 115, 22, 0.34), transparent 72%);
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+
+/* Forged-in-fire Fantastic Four emblem behind Johnny */
+.emblemLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-6%);
+  pointer-events: none;
+}
+
+.emblemSvg {
+  width: 82%;
+  height: auto;
+  max-height: 76%;
+  overflow: visible;
+}
+
+.emblemFlameGroup {
+  opacity: var(--heat);
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+
+/* Hand-localized ignition bursts anchored inside the figure box */
+.handBurst {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  margin-top: -46px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff9ed 0%,
+    rgba(255, 241, 194, 0.88) 18%,
+    rgba(251, 191, 36, 0.62) 40%,
+    rgba(234, 88, 12, 0.28) 66%,
+    transparent 82%
+  );
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Organic rising embers pool — hidden at FLAME OFF */
+.emberField {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  opacity: var(--heat);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.ember {
+  position: absolute;
+  bottom: 10%;
+  width: 3.5px;
+  height: 8px;
+  border-radius: 50% 50% 35% 35%;
+  background: linear-gradient(180deg, #fff9ed 0%, #fde047 38%, #f97316 78%, #991b1b 100%);
+  box-shadow: 0 0 9px rgba(249, 115, 22, 0.84);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Stage-wide interactive fireball & cursor-trail overlay */
+.fxStage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cursorTrail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 237, 0.8) 0%,
+    rgba(251, 191, 36, 0.44) 36%,
+    rgba(234, 88, 12, 0.18) 64%,
+    transparent 84%
+  );
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Substantial multi-layered directional fireball projectile */
+.projectile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 34px;
+  margin-left: -36px;
+  margin-top: -17px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 72% 50%;
+  will-change: transform, opacity;
+}
+
+.projectileTailOuter {
+  position: absolute;
+  left: -46px;
+  top: 4px;
+  width: 74px;
+  height: 26px;
+  border-radius: 50% 100% 100% 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(127, 29, 29, 0) 0%,
+    rgba(153, 27, 27, 0.65) 26%,
+    rgba(234, 88, 12, 0.86) 62%,
+    rgba(251, 191, 36, 0.94) 100%
+  );
+  filter: blur(2px);
+}
+
+.projectileTailInner {
+  position: absolute;
+  left: -24px;
+  top: 9px;
+  width: 52px;
+  height: 16px;
+  border-radius: 50% 100% 100% 50%;
+  background: linear-gradient(
+    90deg,
+    rgba(234, 88, 12, 0) 0%,
+    rgba(251, 191, 36, 0.82) 55%,
+    #fff9ed 100%
+  );
+}
+
+.projectileEnvelope {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  width: 34px;
+  height: 30px;
+  border-radius: 58% 42% 42% 58% / 50%;
+  background: radial-gradient(
+    circle at 64% 50%,
+    #fff9ed 0%,
+    #fff1c2 22%,
+    #fde047 42%,
+    #f97316 68%,
+    rgba(153, 27, 27, 0.55) 92%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 14px rgba(251, 191, 36, 0.9),
+    0 0 28px rgba(234, 88, 12, 0.72),
+    0 0 42px rgba(153, 27, 27, 0.45);
+}
+
+/* Localized combustion impact burst with shock ring + radial spark lines */
+.impact {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 138px;
+  height: 138px;
+  margin-left: -69px;
+  margin-top: -69px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.16);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.impactCore {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff9ed 0%,
+    rgba(255, 241, 194, 0.85) 20%,
+    rgba(251, 191, 36, 0.58) 42%,
+    rgba(234, 88, 12, 0.3) 68%,
+    transparent 100%
+  );
+}
+
+.impactRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(253, 224, 71, 0.92);
+  box-shadow:
+    0 0 22px rgba(249, 115, 22, 0.78),
+    inset 0 0 16px rgba(234, 88, 12, 0.55);
+}
+
+.impactSparks {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+}
+
+/* Controlled combustion sweep flash during ignition */
+.ignitionFlash {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 380px;
+  height: 490px;
+  margin-left: -190px;
+  margin-top: -245px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 249, 237, 0.82) 0%,
+    rgba(251, 191, 36, 0.52) 32%,
+    rgba(234, 88, 12, 0.24) 64%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Clean, spacious activation cluster kept clear of Johnny's feet & bottom credits */
+.controls {
+  position: absolute;
+  right: max(var(--gutter, 6vw), 28px);
+  bottom: calc(var(--foot, 108px) + 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.hint {
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 241, 194, 0.9);
+  text-shadow: 0 1px 10px rgba(20, 8, 7, 0.95);
+}
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.flameBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border: 1.5px solid rgba(249, 115, 22, 0.78);
+  background: linear-gradient(145deg, rgba(20, 8, 7, 0.92), rgba(36, 16, 12, 0.88));
+  color: #fff1c2;
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.48), inset 0 0 12px rgba(234, 88, 12, 0.16);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.flameBtn:hover,
+.flameBtn:focus-visible {
+  border-color: #fde047;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.48), inset 0 0 14px rgba(251, 191, 36, 0.22);
+  outline: 1.5px solid #fde047;
+  outline-offset: 3px;
+  transform: translateY(-1px);
+}
+
+.flameBtnActive {
+  border-color: #fde047;
+  background: linear-gradient(125deg, #7f1d1d 0%, #ea580c 100%);
+  color: #fff9ed;
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.62), inset 0 0 12px rgba(255, 241, 194, 0.28);
+}
+
+.thermalBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 186px;
+  padding: 6px 10px;
+  background: rgba(20, 8, 7, 0.78);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.thermalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 0.54rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(255, 241, 194, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+.thermalPct {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.thermalTrack {
+  width: 100%;
+  height: 3px;
+  background: rgba(127, 29, 29, 0.4);
+  overflow: hidden;
+}
+
+.thermalFill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7f1d1d 0%, #ea580c 36%, #fbbf24 72%, #fff1c2 100%);
+  will-change: transform;
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    width: 66vw;
+    height: min(82vw, calc(var(--stage-height) - 230px));
+  }
+
+  .thermalBox {
+    display: none;
+  }
+
+  .controls {
+    bottom: calc(var(--foot, 142px) + 18px);
+    right: 4vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: calc(var(--art-top, 90px) - 10px);
+    bottom: auto;
+    left: 66%;
+    width: 92vw;
+    height: calc(var(--art-height, 360px) + 20px);
+  }
+
+  .controls {
+    position: relative;
+    inset: auto;
+    align-items: flex-start;
+    margin-top: 18px;
+  }
+
+  .thermalBox {
+    min-width: 176px;
+  }
+
+  .buttonRow {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emberField,
+  .cursorTrail {
+    display: none;
+  }
+}

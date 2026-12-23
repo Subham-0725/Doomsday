@@ -1,0 +1,136 @@
+.wrapper {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  transform: translateX(-50%);
+  top: max(42px, 3%);
+  width: min(68vw, calc(var(--stage-height) * 1.1));
+  height: calc((var(--stage-height) - var(--foot)) * 0.88);
+  opacity: var(--energy, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 6% 10% 12% 10%;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 36%, rgba(20, 184, 166, 0.22), transparent 68%),
+    radial-gradient(ellipse 36% 28% at 44% 26%, rgba(103, 232, 249, 0.16), transparent 68%),
+    radial-gradient(ellipse 38% 30% at 58% 54%, rgba(6, 78, 80, 0.34), transparent 72%);
+}
+
+.lightShafts {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(156deg, transparent 22%, rgba(103, 232, 249, 0.08) 32%, transparent 40%),
+    linear-gradient(164deg, transparent 48%, rgba(204, 251, 241, 0.07) 56%, transparent 66%);
+  mask-image: linear-gradient(180deg, black 0%, rgba(0, 0, 0, 0.55) 55%, transparent 94%);
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse 82% 80% at 50% 48%, black 56%, transparent 99%);
+}
+
+/* Slow fluid ocean current pulse (13–15s cycle) */
+.currentFlow {
+  stroke-dasharray: 160 920;
+  stroke-dashoffset: 1080;
+  opacity: 0;
+}
+
+.flowOne {
+  animation: oceanSurge 13s ease-in-out infinite;
+}
+
+.flowTwo {
+  animation: oceanSurge 15s ease-in-out 3.2s infinite;
+}
+
+@keyframes oceanSurge {
+  0% {
+    stroke-dashoffset: 1080;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  72% {
+    opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: -180;
+    opacity: 0;
+  }
+}
+
+/* Sparse rising underwater bubbles */
+.bubbles {
+  position: absolute;
+  inset: 12% 10% 10% 10%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(204, 251, 241, 0.56);
+  background: radial-gradient(circle at 35% 35%, rgba(204, 251, 241, 0.35), transparent 70%);
+  opacity: 0;
+  animation: bubbleRise 12s ease-in-out infinite;
+}
+
+.bubble:nth-child(1) { left: 22%; bottom: 10%; animation-delay: 0s; width: 4px; height: 4px; }
+.bubble:nth-child(2) { left: 38%; bottom: 4%; animation-delay: 2.8s; animation-duration: 14s; width: 6px; height: 6px; }
+.bubble:nth-child(3) { left: 62%; bottom: 12%; animation-delay: 5.1s; animation-duration: 11.4s; }
+.bubble:nth-child(4) { left: 76%; bottom: 8%; animation-delay: 1.6s; animation-duration: 13.2s; width: 3.5px; height: 3.5px; }
+.bubble:nth-child(5) { left: 50%; bottom: 20%; animation-delay: 7.4s; animation-duration: 12.6s; width: 4.5px; height: 4.5px; }
+
+@keyframes bubbleRise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  18% { opacity: 0.68; }
+  80% { opacity: 0.36; }
+  100% { transform: translate3d(12px, -130px, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .currentFlow {
+    animation: none;
+    opacity: 0.28;
+    stroke-dasharray: none;
+  }
+
+  .bubble {
+    animation: none;
+    opacity: 0.22;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .wrapper {
+    top: auto;
+    bottom: calc(var(--floor) + 18vw);
+    width: 82vw;
+    height: 54vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .wrapper {
+    top: 64px;
+    left: 66%;
+    width: 102vw;
+    height: calc(var(--art-height) * 0.78);
+  }
+
+  .bubbles {
+    display: none;
+  }
+}

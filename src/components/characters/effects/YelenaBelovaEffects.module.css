@@ -1,0 +1,178 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Covert Venom moody espionage grading over the olive-lit operations room */
+.opsGrade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 9, 0.96) 0%,
+      rgba(8, 12, 9, 0.86) 36%,
+      rgba(24, 35, 27, 0.44) 64%,
+      rgba(8, 12, 9, 0.78) 100%
+    ),
+    radial-gradient(
+      ellipse 34% 46% at 69% 42%,
+      rgba(53, 74, 50, 0.24) 0%,
+      rgba(24, 35, 27, 0.16) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 20% 24% at 69% 38%,
+      rgba(153, 27, 27, 0.18) 0%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 9, 0.76) 0%,
+      transparent 22%,
+      transparent 74%,
+      rgba(8, 12, 9, 0.94) 100%
+    );
+  pointer-events: none;
+}
+
+/* Subtle pulsing crimson security indicator */
+.securityDot {
+  position: absolute;
+  right: 8%;
+  top: 21%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b91c1c;
+  box-shadow: 0 0 12px rgba(153, 27, 27, 0.92), 0 0 22px rgba(185, 28, 28, 0.46);
+  pointer-events: none;
+}
+
+/* Subtle covert technical marking */
+.tacticalCode {
+  position: absolute;
+  right: 6%;
+  top: 16%;
+  font: 500 9.5px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(181, 194, 160, 0.34);
+  pointer-events: none;
+}
+
+/* THE WIDOW'S MARK — intact metallic hourglass emblem + restrained surveillance brackets */
+.emblemStage {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  top: 43%;
+  width: min(40vw, 440px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.emblemSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.72));
+}
+
+/* Narrow horizontal surveillance scan band (subtle, fades after entrance + occasional pulse) */
+.scanBand {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 12%;
+  height: 36px;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(112, 132, 90, 0.14) 44%,
+    rgba(181, 194, 160, 0.34) 50%,
+    rgba(153, 27, 27, 0.16) 58%,
+    transparent 100%
+  );
+  border-top: 1px solid rgba(181, 194, 160, 0.28);
+  pointer-events: none;
+}
+
+/* Grounded contact shadow beneath Yelena */
+.groundShadow {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  bottom: calc(var(--floor, 121px) - 8px);
+  width: min(26vw, 310px);
+  height: 36px;
+  translate: -50% 0;
+  background: radial-gradient(
+    ellipse 48% 50% at 50% 52%,
+    rgba(8, 12, 9, 0.96) 0%,
+    rgba(24, 35, 27, 0.56) 48%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Sparse seeded espionage dust motes (18 desktop / 12 tablet / 8 mobile) */
+.dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.speck {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.speckOlive {
+  background: radial-gradient(circle, rgba(181, 194, 160, 0.85), rgba(112, 132, 90, 0.18) 64%, transparent 100%);
+}
+
+.speckCrimson {
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.84), rgba(153, 27, 27, 0.18) 64%, transparent 100%);
+}
+
+@media (max-width: 899px) {
+  .speckTabletHide,
+  .tacticalCode {
+    display: none;
+  }
+
+  .emblemStage {
+    width: 46vw;
+  }
+}
+
+@media (max-width: 639px) {
+  .speckMobileHide {
+    display: none;
+  }
+
+  .emblemStage {
+    left: 66%;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) * 0.43);
+    width: 72vw;
+  }
+
+  .groundShadow {
+    left: 66%;
+    bottom: auto;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) - 16px);
+    width: 44vw;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanBand {
+    display: none;
+  }
+}

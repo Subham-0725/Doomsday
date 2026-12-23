@@ -1,0 +1,488 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Behind Mystique (figure is z-index: 2) */
+.rearLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* In front of Mystique (limited outer foreground shards only, z-index: 4) */
+.frontLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Interactive mirror selector layer (above rear shards, clear of face & copy, z-index: 5) */
+.interactiveLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Dark Shattered Identity grading over bright Hall of False Identities */
+.hallGrade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 12, 0.96) 0%,
+      rgba(5, 7, 12, 0.84) 37%,
+      rgba(16, 27, 53, 0.42) 64%,
+      rgba(5, 7, 12, 0.72) 100%
+    ),
+    radial-gradient(
+      ellipse 30% 42% at 69% 36%,
+      rgba(125, 211, 252, 0.14) 0%,
+      rgba(18, 62, 128, 0.16) 44%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 16% 20% at 72% 16%,
+      rgba(185, 28, 28, 0.16) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 12, 0.74) 0%,
+      transparent 22%,
+      transparent 74%,
+      rgba(5, 7, 12, 0.92) 100%
+    );
+  pointer-events: none;
+}
+
+/* A THOUSAND FACES — suspended irregular mirror shards */
+.shardSlot {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.shardInteractiveSlot {
+  pointer-events: auto;
+}
+
+.shardFloat {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.shardButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shardButton:disabled {
+  cursor: default;
+}
+
+.shardButton:hover:not(:disabled),
+.shardButton:focus-visible:not(:disabled) {
+  transform: scale(1.07) perspective(700px) rotateY(-6deg);
+}
+
+.shardButton:focus-visible .shardGlass {
+  outline: 1.5px solid #f2eee4;
+  outline-offset: 4px;
+}
+
+.shardGlass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      142deg,
+      rgba(203, 213, 225, 0.24) 0%,
+      rgba(16, 27, 53, 0.82) 34%,
+      rgba(5, 7, 12, 0.92) 72%,
+      rgba(18, 62, 128, 0.34) 100%
+    );
+  border: 1px solid rgba(203, 213, 225, 0.44);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.72),
+    inset 0 0 12px rgba(125, 211, 252, 0.16);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.shardButton .shardGlass {
+  border-color: rgba(203, 213, 225, 0.56);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.78),
+    inset 0 0 16px rgba(125, 211, 252, 0.22);
+}
+
+.shardButton:hover:not(:disabled) .shardGlass,
+.shardButton:focus-visible:not(:disabled) .shardGlass {
+  border-color: var(--shard-accent, #7dd3fc);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.86),
+    0 0 18px color-mix(in srgb, var(--shard-accent, #7dd3fc) 55%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--shard-accent, #7dd3fc) 32%, transparent);
+}
+
+.shardSelected .shardGlass {
+  border-color: var(--shard-accent, #f2eee4);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.88),
+    0 0 22px color-mix(in srgb, var(--shard-accent, #7dd3fc) 72%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--shard-accent, #7dd3fc) 36%, transparent);
+}
+
+.shardRear .shardGlass {
+  border-color: rgba(203, 213, 225, 0.22);
+  opacity: 0.72;
+}
+
+.shardFront .shardGlass {
+  border-color: rgba(242, 238, 228, 0.56);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.82),
+    inset 0 0 16px rgba(125, 211, 252, 0.24);
+}
+
+/* Partial identity glimpse clipped cleanly inside shards */
+.shardPortrait {
+  object-fit: cover;
+  object-position: center 22%;
+  opacity: 0.34;
+  filter: grayscale(0.35) contrast(1.18) brightness(0.86);
+  mix-blend-mode: luminosity;
+  transition: opacity 0.26s ease, filter 0.26s ease, transform 0.26s ease;
+}
+
+.shardButton:hover:not(:disabled) .shardPortrait,
+.shardButton:focus-visible:not(:disabled) .shardPortrait,
+.shardSelected .shardPortrait {
+  opacity: 0.88;
+  filter: grayscale(0.08) contrast(1.08) brightness(0.98);
+  mix-blend-mode: normal;
+  transform: scale(1.04);
+}
+
+.trueFormPortrait {
+  opacity: 0.56;
+  filter: grayscale(0.1) contrast(1.12) brightness(0.94);
+  mix-blend-mode: normal;
+}
+
+/* Cropped cobalt scale texture (strictly excludes mannequin hand on right edge of scales.webp) */
+.shardScales {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/characters/mystique/effects/scales.webp");
+  background-repeat: no-repeat;
+  background-size: 240% auto;
+  background-position: 26% 38%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: brightness(0.95) contrast(1.22);
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.shardButton:hover:not(:disabled) .shardScales {
+  opacity: 0.32;
+}
+
+.shardSheen {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(242, 238, 228, 0.36) 47%,
+    rgba(125, 211, 252, 0.2) 51%,
+    rgba(185, 28, 28, 0.14) 55%,
+    transparent 64%
+  );
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.shardLabel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 4px;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(5, 7, 12, 0.94);
+  border: 1px solid var(--shard-accent, rgba(203, 213, 225, 0.38));
+  color: #f2eee4;
+  font: 500 10px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.shardButton:hover:not(:disabled) .shardLabel,
+.shardButton:focus-visible:not(:disabled) .shardLabel,
+.shardSelected .shardLabel {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Organic cobalt scale shimmer pulse behind Mystique's silhouette */
+.scaleRevealHalo {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 68%));
+  top: 46%;
+  width: min(32vw, 380px);
+  height: min(74svh, 660px);
+  translate: -50% -50%;
+  background-image: url("/images/characters/mystique/effects/scales.webp");
+  background-repeat: no-repeat;
+  background-size: 250% auto;
+  background-position: 26% 36%;
+  mask-image: radial-gradient(ellipse 46% 52% at 50% 48%, black 24%, transparent 86%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  filter: brightness(0.92) contrast(1.18);
+  pointer-events: none;
+}
+
+/* Grounded contact shadow + subtle glassy floor reflection hint */
+.groundShadow {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 68%));
+  bottom: calc(var(--floor, 121px) - 8px);
+  width: min(26vw, 300px);
+  height: 36px;
+  translate: -50% 0;
+  background:
+    radial-gradient(
+      ellipse 48% 50% at 50% 52%,
+      rgba(5, 7, 12, 0.96) 0%,
+      rgba(16, 27, 53, 0.56) 48%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+.floorReflection {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 68%));
+  top: calc(100% - var(--floor, 121px) + 2px);
+  width: min(16vw, 190px);
+  height: 92px;
+  translate: -50% 0;
+  transform: scaleY(-1);
+  opacity: 0.14;
+  filter: blur(1.6px) brightness(0.76) saturate(0.72);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 100%);
+  pointer-events: none;
+}
+
+.reflectionImg {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* Restrained crimson & silver glass dust specks */
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.moteSilver {
+  background: radial-gradient(circle, rgba(242, 238, 228, 0.9), rgba(125, 211, 252, 0.2) 64%, transparent 100%);
+}
+
+.moteCrimson {
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.82), rgba(185, 28, 28, 0.16) 66%, transparent 100%);
+}
+
+/* Compact Identity Theft status & REVEAL TRUE FORM placed in open center gap above 23 / 23 */
+.controlsDock {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--foot, 108px) + 56px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.guidance {
+  text-align: center;
+}
+
+.guidanceTitle {
+  font: 600 10.5px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #c6ac7c;
+  text-shadow: 0 1px 6px rgba(5, 7, 12, 0.9);
+}
+
+.guidanceSub {
+  margin-top: 2px;
+  font: 400 12px/1.3 var(--font-geist), sans-serif;
+  letter-spacing: 0.04em;
+  color: rgba(242, 238, 228, 0.84);
+  text-shadow: 0 1px 8px rgba(5, 7, 12, 0.92);
+  white-space: nowrap;
+}
+
+.assumedBadge {
+  text-align: center;
+  padding: 5px 12px;
+  background: rgba(5, 7, 12, 0.86);
+  border-bottom: 2px solid var(--badge-accent, #7dd3fc);
+}
+
+.assumedEyebrow {
+  display: block;
+  font: 500 9.5px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(203, 213, 225, 0.78);
+}
+
+.assumedName {
+  display: block;
+  margin-top: 2px;
+  font: 700 13px/1.2 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f2eee4;
+}
+
+.revealBtn {
+  pointer-events: auto;
+  background: rgba(5, 7, 12, 0.86);
+  border: 1px solid rgba(203, 213, 225, 0.42);
+  color: #f2eee4;
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: 2px;
+  font: 500 10.5px/1 var(--font-geist), sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.revealBtn:hover:not(:disabled),
+.revealBtn:focus-visible:not(:disabled) {
+  background: rgba(18, 62, 128, 0.52);
+  border-color: rgba(125, 211, 252, 0.9);
+  outline: none;
+}
+
+.revealBtn:focus-visible {
+  outline: 1.5px solid #f2eee4;
+  outline-offset: 2px;
+}
+
+.revealBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 899px) {
+  .tabletHide {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .mobileHide,
+  .floorReflection {
+    display: none;
+  }
+
+  .groundShadow {
+    left: 66%;
+    bottom: auto;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) - 16px);
+    width: 44vw;
+    height: 24px;
+  }
+
+  .scaleRevealHalo {
+    left: 66%;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) * 0.48);
+    width: 64vw;
+    height: calc(var(--art-height, 380px) * 0.92);
+  }
+
+  .controlsDock {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-items: center;
+    padding: 8px 6vw 14px;
+    z-index: 6;
+  }
+
+  .guidance,
+  .assumedBadge {
+    text-align: center;
+  }
+
+  .assumedBadge {
+    border-right: 0;
+    border-bottom: 2px solid var(--badge-accent, #7dd3fc);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scaleRevealHalo {
+    display: none;
+  }
+
+  .shardButton,
+  .shardGlass,
+  .shardPortrait,
+  .shardLabel {
+    transition: none;
+  }
+}

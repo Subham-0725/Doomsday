@@ -1,0 +1,538 @@
+.wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* Behind Nightcrawler (figure is z-index: 2) */
+.riftLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.riftAnchor {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  top: 47%;
+  width: min(46vw, 560px);
+  height: min(82svh, 720px);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* THE OTHER DIMENSION — irregular deep charcoal-black spatial rupture */
+.riftAbyss {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 56%;
+  height: 86%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(
+      ellipse 68% 58% at 52% 46%,
+      rgba(4, 5, 11, 0.96) 0%,
+      rgba(17, 18, 28, 0.88) 46%,
+      rgba(37, 35, 77, 0.34) 76%,
+      transparent 100%
+    );
+  clip-path: polygon(
+    52% 2%,
+    61% 14%,
+    56% 24%,
+    71% 36%,
+    64% 48%,
+    73% 61%,
+    59% 73%,
+    63% 86%,
+    49% 98%,
+    38% 84%,
+    44% 71%,
+    30% 59%,
+    37% 46%,
+    28% 34%,
+    43% 23%,
+    39% 11%
+  );
+  filter: blur(5px);
+  opacity: 0.92;
+  will-change: transform, opacity;
+}
+
+/* Soft localized moonlight backlight behind Nightcrawler's head/torso (no neon sticker outline) */
+.moonBacklight {
+  position: absolute;
+  left: 51%;
+  top: 34%;
+  width: 68%;
+  height: 54%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    ellipse 50% 56% at 50% 50%,
+    rgba(203, 213, 225, 0.14) 0%,
+    rgba(129, 140, 248, 0.08) 42%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+/* Restrained internal edge illumination inside the rupture */
+.riftGlowPulse {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 58%;
+  height: 76%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    ellipse 42% 54% at 50% 48%,
+    rgba(129, 140, 248, 0.18) 0%,
+    rgba(67, 56, 202, 0.11) 46%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Two restrained charcoal-tinted smoke tendril layers from rift-smoke.webp */
+.riftSmokeSlot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 52% 56% at 50% 48%, black 34%, transparent 92%);
+}
+
+.riftSmokeInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.riftSmokeImg {
+  object-fit: contain;
+}
+
+.riftSmokeA {
+  transform: rotate(-16deg) scale(1.02, 1.14);
+  opacity: 0.48;
+  filter: grayscale(0.72) brightness(0.46) contrast(1.36);
+}
+
+.riftSmokeB {
+  transform: rotate(166deg) scale(0.86, 1.06);
+  opacity: 0.34;
+  filter: grayscale(0.62) hue-rotate(14deg) brightness(0.4) contrast(1.42);
+}
+
+.moonMist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--foot, 108px);
+  height: 22%;
+  background:
+    radial-gradient(
+      ellipse 36% 64% at var(--tablet-focus, var(--focus, 69%)) 100%,
+      rgba(12, 16, 36, 0.42),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(4, 5, 11, 0.28) 58%,
+      rgba(4, 5, 11, 0.86) 100%
+    );
+}
+
+/* Tight grounded contact shadow beneath boots */
+.groundShadow {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  bottom: calc(var(--floor, 121px) - 8px);
+  width: min(26vw, 310px);
+  height: 34px;
+  translate: -50% 0;
+  background:
+    radial-gradient(
+      ellipse 50% 50% at 50% 52%,
+      rgba(4, 5, 11, 0.96) 0%,
+      rgba(4, 5, 11, 0.72) 42%,
+      rgba(17, 18, 28, 0.32) 70%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+/* Localized reappearance ground disturbance (subtle charcoal floor pulse) */
+.groundDisturbance {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 180px;
+  height: 44px;
+  translate: -50% -50%;
+  opacity: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse 50% 50% at 50% 50%,
+      rgba(129, 140, 248, 0.22) 0%,
+      rgba(37, 35, 77, 0.32) 38%,
+      rgba(17, 18, 28, 0.22) 64%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+/* Sparse atmospheric motes (20 desktop / 14 tablet / 8 mobile) */
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.moteIndigo {
+  background: radial-gradient(circle, rgba(203, 213, 225, 0.8), rgba(129, 140, 248, 0.2) 65%, transparent 100%);
+}
+
+.moteGold {
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.78), rgba(198, 172, 124, 0.16) 65%, transparent 100%);
+}
+
+/* SHADOW ANCHORS — irregular dimensional disturbances (NO generic glowing dots) */
+.echoLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.echoButton {
+  position: absolute;
+  translate: -50% -50%;
+  width: 60px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  color: #f2eee4;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.echoButton:disabled {
+  cursor: default;
+}
+
+/* Charcoal smoke base pooled gently on the stone floor */
+.echoMist {
+  position: absolute;
+  width: 44px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(4, 5, 11, 0.72) 0%,
+    rgba(37, 35, 77, 0.34) 55%,
+    transparent 100%
+  );
+  transition: transform 0.22s ease, opacity 0.22s ease, background 0.22s ease;
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+/* Jagged asymmetrical spatial fracture sliver */
+.echoSliver {
+  position: relative;
+  width: 14px;
+  height: 26px;
+  translate: 0 -4px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(17, 18, 28, 0.92) 18%,
+    rgba(129, 140, 248, 0.56) 50%,
+    rgba(17, 18, 28, 0.92) 82%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    52% 0%,
+    68% 22%,
+    54% 40%,
+    78% 58%,
+    50% 80%,
+    56% 100%,
+    38% 76%,
+    22% 54%,
+    42% 36%,
+    30% 18%
+  );
+  box-shadow: 0 0 8px rgba(67, 56, 202, 0.36);
+  opacity: 0.62;
+  transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
+}
+
+.echoReflect {
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  translate: 0 6px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(203, 213, 225, 0.36) 50%,
+    transparent 100%
+  );
+  opacity: 0.45;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+
+.echoButton:hover .echoSliver,
+.echoButton:focus-visible .echoSliver {
+  opacity: 1;
+  transform: scale(1.22, 1.32);
+  filter: drop-shadow(0 0 7px rgba(129, 140, 248, 0.78));
+}
+
+.echoButton:hover .echoMist,
+.echoButton:focus-visible .echoMist {
+  opacity: 1;
+  transform: scale(1.28);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(17, 18, 28, 0.86) 0%,
+    rgba(67, 56, 202, 0.42) 55%,
+    transparent 100%
+  );
+}
+
+.echoButton:hover .echoReflect,
+.echoButton:focus-visible .echoReflect {
+  opacity: 0.9;
+  transform: scaleX(1.35);
+}
+
+.echoButton:focus-visible .echoSliver {
+  outline: 1.5px solid rgba(203, 213, 225, 0.88);
+  outline-offset: 6px;
+}
+
+.echoCurrent .echoSliver {
+  opacity: 0.24;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(198, 172, 124, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+.echoCurrent .echoReflect {
+  background: linear-gradient(90deg, transparent, rgba(198, 172, 124, 0.56), transparent);
+  opacity: 0.68;
+}
+
+.echoLabel {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  translate: -50% 4px;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(4, 5, 11, 0.92);
+  border: 1px solid rgba(203, 213, 225, 0.28);
+  color: #f2eee4;
+  font: 500 10px/1.2 var(--font-geist), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, translate 0.18s ease;
+}
+
+.echoButton:hover .echoLabel,
+.echoButton:focus-visible .echoLabel {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* Spectral afterimage pool (bounded to 3 slots, masked charcoal-indigo silhouette) */
+.afterimageLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.afterimageSlot {
+  position: absolute;
+  translate: -50% 0;
+  aspect-ratio: 899 / 1083;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 97%;
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, black 34%, transparent 94%);
+}
+
+.afterimageImg {
+  object-fit: contain;
+  object-position: bottom;
+  filter: grayscale(0.55) brightness(0.9) contrast(1.2)
+    drop-shadow(0 0 8px rgba(129, 140, 248, 0.52));
+}
+
+/* Pooled Origin (0) & Destination (1) charcoal-black BAMF smoke bursts */
+.bamfLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.bamfAnchor {
+  position: absolute;
+  left: var(--tablet-focus, var(--focus, 69%));
+  top: 49%;
+  width: 380px;
+  height: 420px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* Restrained internal indigo pulse inside dense charcoal smoke */
+.bamfFlash {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 58%;
+  height: 58%;
+  translate: -50% -50%;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(129, 140, 248, 0.42) 0%,
+    rgba(67, 56, 202, 0.24) 38%,
+    rgba(17, 18, 28, 0.16) 62%,
+    transparent 82%
+  );
+  mix-blend-mode: screen;
+}
+
+.bamfPuff {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, black 38%, transparent 94%);
+}
+
+/* Charcoal-black smoke treatment — removes raw electric cobalt saturation */
+.bamfPuffImg {
+  object-fit: contain;
+  filter: grayscale(0.9) brightness(0.38) contrast(1.52);
+}
+
+.bamfPuffB {
+  filter: grayscale(0.84) brightness(0.32) contrast(1.58);
+}
+
+.bamfPuffC {
+  filter: grayscale(0.76) hue-rotate(12deg) brightness(0.46) contrast(1.38);
+}
+
+.bamfWord {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  translate: -50% -50%;
+  font: 800 clamp(1rem, 1.9vw, 1.55rem)/1 var(--font-barlow-condensed), sans-serif;
+  letter-spacing: 0.26em;
+  color: rgba(242, 238, 228, 0.88);
+  text-shadow:
+    -1.5px 0 rgba(129, 140, 248, 0.56),
+    1.5px 0 rgba(37, 35, 77, 0.78),
+    0 0 10px rgba(4, 5, 11, 0.82);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 899px) {
+  .moteTabletHide {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .moteMobileHide {
+    display: none;
+  }
+
+  .riftAnchor {
+    left: 64%;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) * 0.48);
+    width: 88vw;
+    height: calc(var(--art-height, 380px) * 1.08);
+  }
+
+  .moonMist {
+    bottom: auto;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) - 70px);
+    height: 112px;
+  }
+
+  .groundShadow {
+    left: 66%;
+    bottom: auto;
+    top: calc(var(--art-top, 90px) + var(--art-height, 380px) - 16px);
+    width: 48vw;
+    height: 24px;
+  }
+
+  .echoButton {
+    width: 48px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bamfLayer,
+  .afterimageLayer,
+  .groundDisturbance {
+    display: none;
+  }
+
+  .echoSliver,
+  .echoMist,
+  .echoReflect,
+  .echoLabel {
+    transition: none;
+  }
+}
