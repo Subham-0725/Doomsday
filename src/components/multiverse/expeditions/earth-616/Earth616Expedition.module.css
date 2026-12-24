@@ -469,15 +469,36 @@
 }
 
 @media (max-width: 900px) {
+  .atmosphere {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(8, 13, 18, 0.78) 0%,
+        rgba(8, 13, 18, 0.62) 52%,
+        rgba(8, 13, 18, 0.86) 100%
+      );
+  }
+
   .content {
     grid-template-columns: 1fr;
     align-content: start;
     overflow-y: auto;
-    gap: 1.5rem;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: max(6rem, calc(5.2rem + env(safe-area-inset-top)))
+      max(1.25rem, env(safe-area-inset-right))
+      max(2.25rem, calc(1.5rem + env(safe-area-inset-bottom)))
+      max(1.25rem, env(safe-area-inset-left));
+    gap: 1.75rem;
+  }
+
+  .archiveWrap {
+    width: 100%;
+    padding-top: 0.5rem;
   }
 
   .emblemStage {
-    width: 260px;
+    width: min(280px, 78vw);
     height: auto;
     flex-direction: column;
     gap: 1rem;

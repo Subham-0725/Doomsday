@@ -656,7 +656,7 @@ export default function AFracturedMultiverse() {
     <section
       ref={sectionRef}
       aria-label="Chapter 02 — A Fractured Multiverse"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#080B0A]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#080B0A]"
     >
       {/* Scene 01 Layer: Fractured Timelines */}
       <div ref={scene1LayerRef} className="absolute inset-0">

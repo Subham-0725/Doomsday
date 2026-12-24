@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import CinematicScrollIndicator from "../shared/CinematicScrollIndicator";
 import styles from "./MultiverseNexus.module.css";
 
 export default function NexusControls({
   realities,
   visible,
+  isCompact = false,
+  reducedMotion = false,
+  barRef,
   selectedId,
   hoveredId,
   disabled = false,
@@ -18,12 +22,27 @@ export default function NexusControls({
 
   return (
     <div
+      ref={barRef}
       className={`${styles.controlsBar} ${visible ? styles.visible : ""}`}
       aria-hidden={!visible}
     >
       <p className={`type-label ${styles.barHint}`}>
-        Drag to explore · Select to discover
+        {isCompact
+          ? "DRAG TO EXPLORE · TAP TO DISCOVER"
+          : "Drag to explore · Select to discover"}
       </p>
+
+      <CinematicScrollIndicator
+        eyebrow="THE JOURNEY CONTINUES"
+        destination="THE TVA"
+        instruction="SCROLL TO DISCOVER"
+        accentColor="#C6AC7C"
+        glowColor="rgba(198, 172, 124, 0.36)"
+        targetId="tva"
+        visible={visible}
+        reducedMotion={reducedMotion}
+        className={styles.nexusScrollIndicator}
+      />
 
       <div className={styles.barActions}>
         <div className={styles.selectorWrap}>

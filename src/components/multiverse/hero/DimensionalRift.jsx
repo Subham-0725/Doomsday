@@ -11,6 +11,8 @@ import {
 
 export default function DimensionalRift({
   progressRef,
+  targetPosition,
+  targetScale = 1,
   reducedMotion = false,
   isMobile = false,
   interactive = false,
@@ -20,8 +22,11 @@ export default function DimensionalRift({
   onSelect,
   forceReveal = false,
 }) {
+  const groupRef = useRef(null);
   const outerRef = useRef(null);
   const innerRef = useRef(null);
+  const posScratch = useRef(new THREE.Vector3());
+  const desiredPosition = targetPosition || RIFT_POSITION;
 
   const geometry = useMemo(() => new THREE.PlaneGeometry(16, 16, 1, 1), []);
   const outerMaterial = useMemo(
@@ -74,6 +79,18 @@ export default function DimensionalRift({
     if (!outer) return;
 
     const delta = Math.min(rawDelta, 0.05);
+    if (groupRef.current) {
+      posScratch.current.set(desiredPosition[0], desiredPosition[1], desiredPosition[2]);
+      if (reducedMotion) {
+        groupRef.current.position.copy(posScratch.current);
+        groupRef.current.scale.setScalar(targetScale);
+      } else {
+        const lerpAmt = 1 - Math.exp(-delta * 6.5);
+        groupRef.current.position.lerp(posScratch.current, lerpAmt);
+        const nextScale = THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, lerpAmt);
+        groupRef.current.scale.setScalar(nextScale);
+      }
+    }
     const p = progressRef?.current ?? 0;
     const targetReveal = forceReveal
       ? isSelected
@@ -109,7 +126,7 @@ export default function DimensionalRift({
   });
 
   return (
-    <group position={RIFT_POSITION}>
+    <group ref={groupRef} position={RIFT_POSITION}>
       {/* Primary warped accretion shell */}
       <mesh
         ref={outerRef}

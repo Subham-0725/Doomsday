@@ -323,7 +323,7 @@ export default function TheRiseOfDoom() {
     <section
       ref={sectionRef}
       aria-label="Chapter 03 — The Rise of Doom"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#080B0A]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#080B0A]"
     >
       {/* Scene 01 Layer: The Man Behind the Mask */}
       <div ref={scene1LayerRef} className="absolute inset-0">

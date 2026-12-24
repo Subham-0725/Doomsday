@@ -484,6 +484,10 @@
   border-left: 1.5px solid rgba(213, 140, 50, 0.62);
 }
 
+.mobileSelectorWrap {
+  display: none;
+}
+
 .connectorSvg {
   position: absolute;
   inset: 0;
@@ -564,46 +568,354 @@
   outline: none;
 }
 
-/* ── TABLET ── */
+/* TVA bottom-center continuation indicator toward Multiversal Phenomena */
+.tvaScrollIndicator {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(0.85rem, 2.4svh, 1.75rem);
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(92vw, 28rem);
+}
+
+/* ── TABLET & MOBILE: Compact archive-local shell with Temporal Reality Selector ── */
 @media (max-width: 960px) {
-  .archiveBodyGrid {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(220px, 52%) minmax(0, 1fr);
+  .terminalOverlay {
+    overflow: hidden;
   }
 
-  .connectorSvg {
+  /* Keep header + flexible content + footer locked inside the archive frame so
+     Return to Chamber stays persistently accessible without a global fixed bar. */
+  .archiveFrame {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+
+  .archiveBodyGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(175px, 32svh, 290px) auto;
+    align-content: start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
+  }
+
+  .connectorSvg,
+  .realityRail {
     display: none;
   }
 
-  .realityRail {
+  .mobileSelectorWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.7rem 0.95rem 0.85rem;
+    border-top: 1px solid rgba(213, 140, 50, 0.26);
+    background: linear-gradient(
+      180deg,
+      rgba(16, 13, 9, 0.86) 0%,
+      rgba(11, 9, 6, 0.98) 100%
+    );
+  }
+
+  .selectorRow {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem 1.1rem;
-    border-left: none;
-    border-top: 1px solid rgba(213, 140, 50, 0.24);
-    padding: 0.75rem 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .selectorBtn {
+    min-height: 44px;
+    padding: 0.35rem 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08rem;
+    border: 1px solid rgba(213, 140, 50, 0.32);
+    background: rgba(16, 13, 9, 0.72);
+    color: rgba(229, 215, 188, 0.72);
+    font-family: var(--font-geist-mono), monospace;
+    cursor: pointer;
+    border-radius: 2px;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .selectorBtn:hover,
+  .selectorBtn:focus-visible {
+    border-color: rgba(255, 204, 118, 0.7);
+    color: #fff1c9;
+    outline: none;
+  }
+
+  .selectorBtn:focus-visible {
+    box-shadow: 0 0 0 1px #ffcc76;
+  }
+
+  .selectorBtnActive {
+    border-color: #ffcc76;
+    background: rgba(213, 140, 50, 0.2);
+    color: #fff1c9;
+    box-shadow: inset 0 0 14px rgba(213, 140, 50, 0.16);
+  }
+
+  .selectorPrefix {
+    font-size: 0.46rem;
+    letter-spacing: 0.16em;
+    opacity: 0.72;
+    line-height: 1;
+  }
+
+  .selectorCode {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+  }
+
+  .selectedPanel {
+    padding: 0.6rem 0.75rem;
+    border-left: 2px solid #d58c32;
+    background: rgba(48, 37, 26, 0.18);
+    animation: tvaPanelReveal 200ms ease-out;
+  }
+
+  .selectedTitleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.45rem;
+    margin-top: 0.12rem;
+  }
+
+  .selectedDivider {
+    color: rgba(213, 140, 50, 0.55);
+    font-size: 0.78rem;
+  }
+
+  @keyframes tvaPanelReveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
 /* ── MOBILE ── */
 @media (max-width: 680px) {
-  .termHeader {
+  .section {
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.6rem 0.85rem;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+
+  .entryWrap,
+  .chamberHud {
+    padding-bottom: 1.5rem;
+  }
+
+  .tvaScrollIndicator {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    padding: 0.75rem 1rem max(1rem, calc(0.65rem + env(safe-area-inset-bottom)));
+  }
+
+  .terminalOverlay {
+    padding: var(--tva-nav-top, 74px) max(0.5rem, env(safe-area-inset-right))
+      max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  }
+
+  .termHeader {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.2rem 0.6rem;
+    padding: 0.52rem 0.75rem;
+  }
+
+  .termTitleGroup {
+    gap: 0.08rem;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .termMetaRow {
+    gap: 0.15rem 0.55rem;
+  }
+
+  .termTag {
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+  }
+
+  .termSub {
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+  }
+
+  .termStatus {
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    padding-top: 0;
+  }
+
+  .archiveTitle {
+    font-size: clamp(1.12rem, 5.2vw, 1.48rem);
+    line-height: 1.04;
+    margin-top: 0.08rem;
+  }
+
+  .archiveSubtitle {
+    font-size: 0.74rem;
+    line-height: 1.25;
   }
 
   .archiveBodyGrid {
-    grid-template-rows: minmax(190px, 44%) minmax(0, 1fr);
+    grid-template-rows: clamp(148px, 25svh, 210px) auto;
   }
 
-  .realityRail {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    padding: 0.65rem 0.85rem;
+  .mobileSelectorWrap {
+    gap: 0.55rem;
+    padding: 0.55rem 0.7rem 0.65rem;
+  }
+
+  .selectedPanel {
+    padding: 0.52rem 0.65rem;
+  }
+
+  .labelName {
+    font-size: 1.14rem;
+    margin-top: 0;
+  }
+
+  .labelTitle {
+    margin-top: 0;
+    font-size: 0.54rem;
+  }
+
+  .labelDesc {
+    font-size: 0.74rem;
+    line-height: 1.42;
+    margin-top: 0.28rem;
   }
 
   .archiveFooter {
-    padding: 0.52rem 0.85rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem max(0.55rem, calc(0.35rem + env(safe-area-inset-bottom)));
+  }
+
+  .flowLabel {
+    text-align: center;
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+  }
+
+  .termBtnExit {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.58rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Extremely narrow devices (e.g. 320px): switch selector cleanly to 2x2 grid */
+@media (max-width: 359px) {
+  .selectorRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+}
+
+/* ── SHORT SCREENS & MOBILE LANDSCAPE ── */
+@media (max-height: 540px) and (orientation: landscape) {
+  .terminalOverlay {
+    overflow: hidden;
+    padding: var(--tva-nav-top, 58px) max(0.65rem, env(safe-area-inset-right))
+      max(0.45rem, env(safe-area-inset-bottom)) max(0.65rem, env(safe-area-inset-left));
+  }
+
+  .archiveFrame {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+
+  .termHeader {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.38rem 0.75rem;
+  }
+
+  .archiveSubtitle {
+    display: none;
+  }
+
+  .archiveBodyGrid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(240px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+    overflow: hidden;
+  }
+
+  .realityRail,
+  .connectorSvg {
+    display: none;
+  }
+
+  .mobileSelectorWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.5rem 0.65rem;
+    border-top: none;
+    border-left: 1px solid rgba(213, 140, 50, 0.24);
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .selectorRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+
+  .archiveFooter {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.32rem 0.75rem;
+  }
+
+  .termBtnExit {
+    width: auto;
+    min-height: 44px;
+    padding: 0.35rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selectedPanel {
+    animation: none;
   }
 }

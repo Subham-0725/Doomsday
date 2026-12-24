@@ -22,6 +22,11 @@ import {
   REALITIES,
   REALITY_BY_ID,
 } from "../data/realities";
+import {
+  computeFittedOrbitRadius,
+  getNexusLayout,
+  resolveNexusProfile,
+} from "../nexus/nexusResponsive";
 import styles from "./MultiverseHero.module.css";
 import nexusStyles from "../nexus/MultiverseNexus.module.css";
 
@@ -45,7 +50,7 @@ function detectWebGL() {
   }
 }
 
-export default function MultiverseHero() {
+export default function MultiverseHero({ onChapterChange }) {
   const sectionRef = useRef(null);
   const heroCopyRef = useRef(null);
   const stageThreeRef = useRef(null);
@@ -69,14 +74,23 @@ export default function MultiverseHero() {
   });
   const labelElsRef = useRef({});
   const nexusHeaderRef = useRef(null);
+  const nexusControlsRef = useRef(null);
   const protectedHeaderBottomRef = useRef(210);
+  const protectedControlsTopRef = useRef(700);
+  const containerSizeRef = useRef({ width: 1280, height: 720 });
 
   const [webglOk, setWebglOk] = useState(true);
   const [canvasReady, setCanvasReady] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [docVisible, setDocVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [viewport, setViewport] = useState({ isMobile: false, isTablet: false });
+  const [viewport, setViewport] = useState({
+    isMobile: false,
+    isTablet: false,
+    profile: "desktop",
+    fittedOrbitRadius: NEXUS_DEFAULT_ORBIT.radius,
+  });
+  const nexusLayout = getNexusLayout(viewport.profile);
 
   // Explicit Phase 1 / Phase 2 camera-ownership state machine
   // HERO_CINEMATIC | NEXUS_EXPLORE | REALITY_APPROACH | REALITY_OVERVIEW | RETURN_TO_NEXUS
@@ -113,16 +127,40 @@ export default function MultiverseHero() {
     motionMq.addEventListener("change", syncMotion);
 
     const syncViewport = () => {
-      const w = window.innerWidth;
+      const rect = sectionRef.current?.getBoundingClientRect();
+      const w = rect?.width || window.innerWidth;
+      const h = window.innerHeight;
+      containerSizeRef.current = { width: w, height: h };
       const isMobile = w < 768;
-      setViewport({
-        isMobile,
-        isTablet: w >= 768 && w < 1024,
+      const profile = resolveNexusProfile(w, h);
+      const layout = getNexusLayout(profile);
+      const fittedRadius = computeFittedOrbitRadius(layout, w, h);
+
+      setViewport((prev) => {
+        if (
+          prev.isMobile === isMobile &&
+          prev.isTablet === (w >= 768 && w < 1024) &&
+          prev.profile === profile &&
+          Math.abs(prev.fittedOrbitRadius - fittedRadius) < 0.05
+        ) {
+          return prev;
+        }
+        return {
+          isMobile,
+          isTablet: w >= 768 && w < 1024,
+          profile,
+          fittedOrbitRadius: fittedRadius,
+        };
       });
-      orbitRef.current.targetRadius = isMobile ? 32 : NEXUS_DEFAULT_ORBIT.radius;
+      orbitRef.current.targetRadius = fittedRadius;
+      orbitRef.current.targetPhi = Math.max(
+        layout.minPhi,
+        Math.min(layout.maxPhi, orbitRef.current.targetPhi)
+      );
     };
     syncViewport();
     window.addEventListener("resize", syncViewport, { passive: true });
+    window.addEventListener("orientationchange", syncViewport, { passive: true });
 
     const onVisibility = () => setDocVisible(!document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
@@ -140,6 +178,7 @@ export default function MultiverseHero() {
       window.cancelAnimationFrame(frameId);
       motionMq.removeEventListener("change", syncMotion);
       window.removeEventListener("resize", syncViewport);
+      window.removeEventListener("orientationchange", syncViewport);
       document.removeEventListener("visibilitychange", onVisibility);
       observer?.disconnect();
     };
@@ -175,10 +214,30 @@ export default function MultiverseHero() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mode]);
 
-  // Entrance typography stagger + ScrollTrigger progress choreography (Phase 1).
+  const inHero = mode === "HERO_CINEMATIC";
+
+  // Notify route orchestrator of the active narrative chapter (single source of truth).
+  useEffect(() => {
+    if (!onChapterChange) return;
+    if (mode === "HERO_CINEMATIC") {
+      onChapterChange("INTRO");
+    } else if (mode === "NEXUS_ENTRY") {
+      onChapterChange("NEXUS_ENTRY");
+    } else if (
+      mode === "EXPEDITION_DESCENT" ||
+      mode === "EXPEDITION_ACTIVE" ||
+      mode === "EXPEDITION_ASCENT"
+    ) {
+      onChapterChange("EXPEDITION");
+    } else {
+      onChapterChange("NEXUS");
+    }
+  }, [mode, onChapterChange]);
+
+  // Entrance typography stagger + ScrollTrigger progress choreography (Chapter I only).
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || !inHero) return;
 
     const ctx = gsap.context(() => {
       if (reducedMotion) {
@@ -242,7 +301,7 @@ export default function MultiverseHero() {
     }, section);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [reducedMotion, inHero]);
 
   const enterNexus = useCallback(() => {
     if (mode !== "HERO_CINEMATIC") return;
@@ -251,21 +310,28 @@ export default function MultiverseHero() {
     setMode("NEXUS_ENTRY");
   }, [mode]);
 
-  // Measure actual rendered navbar height & Nexus header bounds (never inside the render loop).
+  // Measure actual rendered navbar, Nexus header, and bottom controls bounds (never inside the render loop).
   useEffect(() => {
     const measureSafeBounds = () => {
       const section = sectionRef.current;
       const navbar = document.querySelector("header");
+      const vh = window.innerHeight;
       if (section && navbar) {
         const navRect = navbar.getBoundingClientRect();
-        const gap = window.innerWidth < 768 ? 18 : 28;
+        const gap = window.innerWidth < 768 ? 14 : vh < 540 ? 10 : 28;
         section.style.setProperty("--nexus-header-top", `${Math.round(navRect.bottom + gap)}px`);
       }
       if (nexusHeaderRef.current) {
         const hRect = nexusHeaderRef.current.getBoundingClientRect();
-        protectedHeaderBottomRef.current = Math.round(hRect.bottom + 20);
+        protectedHeaderBottomRef.current = Math.round(hRect.bottom + (vh < 540 ? 8 : 14));
       } else if (navbar) {
-        protectedHeaderBottomRef.current = Math.round(navbar.getBoundingClientRect().bottom + 124);
+        protectedHeaderBottomRef.current = Math.round(navbar.getBoundingClientRect().bottom + 112);
+      }
+      if (nexusControlsRef.current) {
+        const cRect = nexusControlsRef.current.getBoundingClientRect();
+        protectedControlsTopRef.current = Math.round(cRect.top - 10);
+      } else {
+        protectedControlsTopRef.current = vh - (nexusLayout.labelBottomReserve || 118);
       }
     };
 
@@ -274,31 +340,44 @@ export default function MultiverseHero() {
     const navbar = document.querySelector("header");
     if (ro && navbar) ro.observe(navbar);
     if (ro && nexusHeaderRef.current) ro.observe(nexusHeaderRef.current);
+    if (ro && nexusControlsRef.current) ro.observe(nexusControlsRef.current);
     window.addEventListener("resize", measureSafeBounds, { passive: true });
+    window.addEventListener("orientationchange", measureSafeBounds, { passive: true });
     const frameId = window.requestAnimationFrame(measureSafeBounds);
 
     return () => {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener("resize", measureSafeBounds);
+      window.removeEventListener("orientationchange", measureSafeBounds);
       ro?.disconnect();
     };
-  }, [mode, viewport]);
+  }, [mode, viewport, nexusLayout.labelBottomReserve]);
 
-  const handleLabelProject = useCallback((id, x, y, inView) => {
-    const el = labelElsRef.current[id];
-    if (!el) return;
-    if (!inView) {
-      el.style.opacity = "0";
-      return;
-    }
-    // Anchor by TOP edge so hover expansion grows downward only — never into the Nexus header.
-    const safeTop = protectedHeaderBottomRef.current;
-    const safeBottom = Math.max(safeTop + 40, window.innerHeight - 118);
-    const clampedY = Math.max(safeTop, Math.min(safeBottom, y));
-    const clampedX = Math.max(92, Math.min(window.innerWidth - 92, x));
-    el.style.opacity = "1";
-    el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, 0)`;
-  }, []);
+  const handleLabelProject = useCallback(
+    (id, x, y, inView) => {
+      const el = labelElsRef.current[id];
+      if (!el) return;
+      if (!inView) {
+        el.style.opacity = "0";
+        return;
+      }
+      // Anchor by TOP edge so hover expansion grows downward only — never into the Nexus header.
+      const safeTop = protectedHeaderBottomRef.current;
+      const safeBottom = Math.max(
+        safeTop + 36,
+        Math.min(
+          protectedControlsTopRef.current - 30,
+          window.innerHeight - (nexusLayout.labelBottomReserve || 118)
+        )
+      );
+      const clampX = nexusLayout.labelClampX || 92;
+      const clampedY = Math.max(safeTop, Math.min(safeBottom, y));
+      const clampedX = Math.max(clampX, Math.min(window.innerWidth - clampX, x));
+      el.style.opacity = "1";
+      el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, 0)`;
+    },
+    [nexusLayout.labelBottomReserve, nexusLayout.labelClampX]
+  );
 
   const handleEntrySettled = useCallback(() => {
     setMode((prev) => (prev === "NEXUS_ENTRY" ? "NEXUS_EXPLORE" : prev));
@@ -307,8 +386,10 @@ export default function MultiverseHero() {
   const exitNexus = useCallback(() => {
     setHoveredId(null);
     setSelectedId(null);
+    progressRef.current = 0;
+    setShowEnterNexus(reducedMotion);
     setMode("HERO_CINEMATIC");
-  }, []);
+  }, [reducedMotion]);
 
   const handleSelectReality = useCallback(
     (id) => {
@@ -380,7 +461,6 @@ export default function MultiverseHero() {
     (inDescent || inAscent) && activeExpedition?.kind === "void";
   // Suspend WebGL completely inside all HTML-based expeditions (Earth-616, Earth-828, Earth-10005).
   const isActive = webglOk && isVisible && docVisible && !inExpedition;
-  const inHero = mode === "HERO_CINEMATIC";
   const inExplore = mode === "NEXUS_EXPLORE";
   const inApproach = mode === "REALITY_APPROACH";
   const inOverview = mode === "REALITY_OVERVIEW";
@@ -391,7 +471,9 @@ export default function MultiverseHero() {
     <section
       ref={sectionRef}
       aria-label="Beyond Reality — Multiverse"
-      className={`${styles.section} ${reducedMotion ? styles.sectionReduced : ""}`}
+      className={`${styles.section} ${
+        !inHero ? styles.sectionChapterTwo : reducedMotion ? styles.sectionReduced : ""
+      }`}
     >
       <div className={styles.sticky}>
         {!webglOk && <MultiverseFallback />}
@@ -404,6 +486,8 @@ export default function MultiverseHero() {
               mode={mode}
               selectedId={selectedId}
               hoveredId={hoveredId}
+              nexusLayout={nexusLayout}
+              fittedOrbitRadius={viewport.fittedOrbitRadius}
               showVoidRupture={showVoidRupture}
               voidRuptureRef={voidRuptureRef}
               progressRef={progressRef}
@@ -500,8 +584,8 @@ export default function MultiverseHero() {
                   <span
                     className="type-label"
                     style={{
-                      fontSize: "0.625rem",
-                      letterSpacing: "0.26em",
+                      fontSize: nexusLayout.isCompact ? "0.5625rem" : "0.625rem",
+                      letterSpacing: nexusLayout.isCompact ? "0.18em" : "0.26em",
                       color: isHover ? "#F2EEE4" : "rgba(198,172,124,0.88)",
                       textShadow: "0 2px 10px rgba(3,5,9,0.95)",
                     }}
@@ -511,8 +595,8 @@ export default function MultiverseHero() {
                   <span
                     className="type-body"
                     style={{
-                      fontSize: "0.625rem",
-                      letterSpacing: "0.08em",
+                      fontSize: nexusLayout.isCompact ? "0.5625rem" : "0.625rem",
+                      letterSpacing: nexusLayout.isCompact ? "0.04em" : "0.08em",
                       color: isHover ? "#F2EEE4" : "rgba(242,238,228,0.68)",
                       textShadow: "0 2px 10px rgba(3,5,9,0.95)",
                     }}
@@ -552,6 +636,9 @@ export default function MultiverseHero() {
           <NexusControls
             realities={REALITIES}
             visible
+            isCompact={nexusLayout.isCompact}
+            reducedMotion={reducedMotion}
+            barRef={nexusControlsRef}
             selectedId={selectedId}
             hoveredId={hoveredId}
             disabled={false}

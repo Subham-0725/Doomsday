@@ -1,5 +1,4 @@
-import MultiverseHero from "@/components/multiverse/hero/MultiverseHero";
-import TVASection from "@/components/multiverse/tva/TVASection";
+import MultiverseExperience from "@/components/multiverse/MultiverseExperience";
 
 export const metadata = {
   title: "Multiverse — Avengers: Doomsday",
@@ -8,10 +7,5 @@ export const metadata = {
 };
 
 export default function MultiversePage() {
-  return (
-    <main className="min-h-screen w-full bg-[#030509] text-[#F2EEE4]">
-      <MultiverseHero />
-      <TVASection />
-    </main>
-  );
+  return <MultiverseExperience />;
 }

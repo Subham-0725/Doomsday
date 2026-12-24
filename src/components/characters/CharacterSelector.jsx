@@ -38,6 +38,7 @@ export default function CharacterSelector({
   const closeButtonRef = useRef(null);
   const overlayRef = useRef(null);
   const panelRef = useRef(null);
+  const rosterGridRef = useRef(null);
   const closingRef = useRef(false);
 
   const currentIndex = Math.max(
@@ -97,6 +98,17 @@ export default function CharacterSelector({
     if (!overlay || !panel) return;
 
     closeButtonRef.current?.focus();
+
+    // Bring currently selected card into view inside the internal roster grid only
+    const grid = rosterGridRef.current;
+    if (grid) {
+      const activeCard = grid.querySelector('[aria-pressed="true"]');
+      if (activeCard) {
+        const targetTop =
+          activeCard.offsetTop - (grid.clientHeight - activeCard.offsetHeight) / 2;
+        grid.scrollTop = Math.max(0, targetTop);
+      }
+    }
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -330,46 +342,8 @@ export default function CharacterSelector({
         </button>
       </div>
 
-      {/* Compact mobile navigation row (< 640px) */}
-      <nav aria-label="Character navigation" className={styles.mobileBar}>
-        {previousCharacter ? (
-          <button
-            type="button"
-            onClick={() => onSelect(previousCharacter.id)}
-            aria-label={`Previous character: ${previousCharacter.name}`}
-            className={styles.mobileNavBtn}
-            style={{
-              "--preview-accent": previousCharacter.theme?.primary || "#C6AC7C",
-            }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              aria-hidden="true"
-              className={styles.mobileChevron}
-            >
-              <path
-                d="M15 5L8 12L15 19"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className={styles.mobileAvatarFrame}>
-              <Image
-                src={previousCharacter.images.profile}
-                alt=""
-                fill
-                sizes="40px"
-                className={styles.avatar}
-              />
-            </span>
-          </button>
-        ) : (
-          <span className={styles.mobileSpacer} aria-hidden="true" />
-        )}
-
+      {/* Compact mobile bottom roster trigger (< 640px) — prev/next live on sideNav beside artwork */}
+      <div className={styles.mobileBar}>
         <div className={styles.mobileCenter}>
           <span className={styles.counter} aria-live="polite">
             <strong>{formatIndex(currentIndex)}</strong>
@@ -387,51 +361,7 @@ export default function CharacterSelector({
             Roster
           </button>
         </div>
-
-        {nextCharacter ? (
-          <button
-            type="button"
-            onClick={() => onSelect(nextCharacter.id)}
-            aria-label={isNextMystery ? "Next character: Unknown" : `Next character: ${nextCharacter.name}`}
-            className={styles.mobileNavBtn}
-            style={{
-              "--preview-accent": isNextMystery
-                ? "#94A3B8"
-                : nextCharacter.theme?.primary || "#C6AC7C",
-            }}
-          >
-            {isNextMystery ? (
-              <span className={styles.mobileMysteryFrame} aria-hidden="true">?</span>
-            ) : (
-              <span className={styles.mobileAvatarFrame}>
-                <Image
-                  src={nextCharacter.images.profile}
-                  alt=""
-                  fill
-                  sizes="40px"
-                  className={styles.avatar}
-                />
-              </span>
-            )}
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              aria-hidden="true"
-              className={styles.mobileChevron}
-            >
-              <path
-                d="M9 5L16 12L9 19"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        ) : (
-          <span className={styles.mobileSpacer} aria-hidden="true" />
-        )}
-      </nav>
+      </div>
 
       {/* Character Roster Overlay (scales dynamically to all 21+ characters) */}
       {rosterOpen && (
@@ -483,7 +413,7 @@ export default function CharacterSelector({
               </button>
             </div>
 
-            <div className={styles.rosterGrid} data-lenis-prevent>
+            <div ref={rosterGridRef} className={styles.rosterGrid} data-lenis-prevent>
               {characters.map((character, index) => {
                 const isActive = character.id === selectedId;
                 const cardAccent = character.theme?.primary || "#C6AC7C";

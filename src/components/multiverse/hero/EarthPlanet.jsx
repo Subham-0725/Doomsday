@@ -23,6 +23,8 @@ const SUN_VEC = new THREE.Vector3(...SUN_DIRECTION).normalize();
 export default function EarthPlanet({
   config,
   sharedGeometry,
+  targetPosition,
+  targetRadius,
   reducedMotion = false,
   isMobile = false,
   interactive = false,
@@ -31,9 +33,14 @@ export default function EarthPlanet({
   onHover,
   onSelect,
 }) {
+  const groupRef = useRef(null);
   const planetRef = useRef(null);
   const cloudRef = useRef(null);
   const atmoRef = useRef(null);
+  const posScratch = useRef(new THREE.Vector3());
+  const desiredPosition = targetPosition || config.position;
+  const desiredRadius = targetRadius ?? config.radius;
+  const desiredScale = desiredRadius / config.radius;
 
   const surfaceMaterial = useMemo(
     () =>
@@ -110,6 +117,19 @@ export default function EarthPlanet({
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
+    if (groupRef.current) {
+      posScratch.current.set(desiredPosition[0], desiredPosition[1], desiredPosition[2]);
+      if (reducedMotion) {
+        groupRef.current.position.copy(posScratch.current);
+        groupRef.current.scale.setScalar(desiredScale);
+      } else {
+        const lerpAmt = 1 - Math.exp(-delta * 6.5);
+        groupRef.current.position.lerp(posScratch.current, lerpAmt);
+        const curScale = groupRef.current.scale.x;
+        const nextScale = THREE.MathUtils.lerp(curScale, desiredScale, lerpAmt);
+        groupRef.current.scale.setScalar(nextScale);
+      }
+    }
     if (!reducedMotion) {
       if (planetRef.current) {
         planetRef.current.rotation.y += config.rotationSpeed * delta;
@@ -136,7 +156,7 @@ export default function EarthPlanet({
   const { position, radius, tilt } = config;
 
   return (
-    <group position={position} rotation={tilt}>
+    <group ref={groupRef} position={position} rotation={tilt}>
       {/* Primary planetary sphere (reuses shared unit SphereGeometry) */}
       <mesh
         ref={planetRef}

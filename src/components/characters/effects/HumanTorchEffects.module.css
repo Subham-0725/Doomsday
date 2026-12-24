@@ -385,22 +385,23 @@
 
 @media (max-width: 639px) {
   .wrapper {
-    top: calc(var(--art-top, 90px) - 10px);
+    top: calc(var(--art-top, 90px) + 6px);
     bottom: auto;
     left: 66%;
-    width: 92vw;
-    height: calc(var(--art-height, 360px) + 20px);
+    width: 88vw;
+    height: calc(var(--art-height, 360px) + 8px);
   }
 
   .controls {
     position: relative;
     inset: auto;
     align-items: flex-start;
-    margin-top: 18px;
+    padding-top: calc(var(--art-top, 90px) - 4px);
+    gap: 6px;
   }
 
   .thermalBox {
-    min-width: 176px;
+    min-width: 168px;
   }
 
   .buttonRow {

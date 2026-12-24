@@ -294,7 +294,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       aria-label="Avengers: Doomsday — The Rise of Doom"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#080C09]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#080C09]"
     >
       {/* Optimized Web-Ready Throne-Room Video */}
       <video
@@ -324,7 +324,7 @@ export default function Hero() {
       {/* Lower-Third Cinematic Title & Narrative Composition */}
       <div
         ref={titleGroupRef}
-        className="relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-[7vh] text-center select-none sm:pb-[8vh] md:pb-[7vh]"
+        className="doom-hero-safe-stack relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-[7vh] text-center select-none sm:pb-[8vh] md:pb-[7vh]"
       >
         <p
           ref={sagaRef}
@@ -392,7 +392,7 @@ export default function Hero() {
       <div
         ref={scrollIndicatorRef}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 sm:bottom-7"
+        className="doom-hero-scroll-cue pointer-events-none absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 sm:bottom-[max(1.75rem,env(safe-area-inset-bottom))]"
       >
         <p className="type-label text-[11px] tracking-[0.36em] text-[#C6AC7C]/90 sm:text-xs">
           SCROLL TO REVEAL

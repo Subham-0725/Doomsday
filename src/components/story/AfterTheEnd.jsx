@@ -464,7 +464,7 @@ export default function AfterTheEnd() {
     <section
       ref={sectionRef}
       aria-label="Chapter 01 — After the End"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#080C09]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#080C09]"
     >
       {/* Scene 01 Layer: Thanos Battlefield */}
       <div ref={scene1LayerRef} className="absolute inset-0">

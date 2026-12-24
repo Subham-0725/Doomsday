@@ -40,13 +40,15 @@ const THREAD_FRAG = /* glsl */ `
 
 export default function TimelineThreads({
   progressRef,
+  threadDefs,
   reducedMotion = false,
   forceReveal = false,
 }) {
+  const activeDefs = threadDefs || THREAD_DEFS;
   // Paired fine braided strands (primary + offset harmonic filament) instead of thick neon tubes.
   const threads = useMemo(() => {
     const out = [];
-    THREAD_DEFS.forEach((def, defIdx) => {
+    activeDefs.forEach((def, defIdx) => {
       [0, 1].forEach((strand) => {
         const offsetSign = strand === 0 ? 1 : -1;
         const pts = def.points.map((p, idx) => {
@@ -76,7 +78,7 @@ export default function TimelineThreads({
       });
     });
     return out;
-  }, [reducedMotion]);
+  }, [activeDefs, reducedMotion]);
 
   useEffect(() => {
     return () => {

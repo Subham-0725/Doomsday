@@ -371,12 +371,13 @@
 }
 
 @media (max-width: 639px) {
+  /* Push stone emblem cleanly below compact HUD so Ben Grimm's face is never covered */
   .wrapper {
-    top: calc(var(--art-top, 90px) - 8px);
+    top: calc(var(--art-top, 90px) + 116px);
     bottom: auto;
     left: 66%;
-    width: 92vw;
-    height: calc(var(--art-height, 360px) + 18px);
+    width: 88vw;
+    height: calc(var(--art-height, 360px) - 66px);
   }
 
   .shockwave {
@@ -394,15 +395,31 @@
   .reaction {
     position: relative;
     inset: auto;
-    margin-top: 12px;
+    margin-top: 10px;
     max-width: 100%;
   }
 
+  /* Compact HUD safely below the fixed navbar */
   .controls {
     position: relative;
     inset: auto;
     align-items: flex-start;
-    margin-top: 14px;
+    padding-top: calc(var(--art-top, 90px) - 6px);
+    gap: 6px;
+  }
+
+  .gaugeGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .clobberBtn {
+    min-width: 0;
+    padding: 7px 14px;
+    font-size: 0.88rem;
   }
 
   .buttonRow {

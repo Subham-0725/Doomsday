@@ -439,6 +439,51 @@
     display: none;
   }
 
+  /* Constrain mirror layers strictly inside the mobile artwork zone (never over title/bio) */
+  .rearLayer,
+  .frontLayer,
+  .interactiveLayer {
+    bottom: auto;
+    height: calc(var(--art-top, 90px) + var(--art-height, 380px) + 12px);
+    overflow: hidden;
+  }
+
+  .shardSlot {
+    transform-origin: center center;
+  }
+
+  .shardInteractiveSlot:nth-of-type(1) {
+    left: 20% !important;
+    top: calc(var(--art-top, 90px) + 92px) !important;
+    width: 48px !important;
+    height: 62px !important;
+  }
+
+  .shardInteractiveSlot:nth-of-type(2) {
+    left: 20% !important;
+    top: calc(var(--art-top, 90px) + 166px) !important;
+    width: 48px !important;
+    height: 62px !important;
+  }
+
+  .shardInteractiveSlot:nth-of-type(3) {
+    left: 84% !important;
+    top: calc(var(--art-top, 90px) + 98px) !important;
+    width: 48px !important;
+    height: 62px !important;
+  }
+
+  .shardRear {
+    left: 84% !important;
+    top: calc(var(--art-top, 90px) + 172px) !important;
+    width: 42px !important;
+    height: 54px !important;
+  }
+
+  .shardLabel {
+    display: none;
+  }
+
   .groundShadow {
     left: 66%;
     bottom: auto;
@@ -454,13 +499,21 @@
     height: calc(var(--art-height, 380px) * 0.92);
   }
 
+  /* Position A THOUSAND FACES HUD cleanly BELOW the fixed navbar */
   .controlsDock {
     position: relative;
+    left: auto;
     right: auto;
     bottom: auto;
+    translate: none;
     align-items: center;
-    padding: 8px 6vw 14px;
+    padding: calc(var(--art-top, 90px) - 4px) 6vw 6px;
     z-index: 6;
+  }
+
+  .guidanceSub {
+    white-space: normal;
+    font-size: 11px;
   }
 
   .guidance,

@@ -39,7 +39,7 @@
   top: var(--word-top, 18%); left: var(--word-left, 21%);
   color: transparent;
   -webkit-text-stroke: 1.2px color-mix(in srgb, var(--word-color, var(--accent)) 52%, transparent);
-  font: 800 var(--word-size, 33vw)/.85 var(--font-barlow-condensed), sans-serif;
+  font: 800 clamp(180px, var(--word-size, 33vw), 620px)/.85 var(--font-barlow-condensed), sans-serif;
   letter-spacing: -.035em;
   text-transform: uppercase;
   mask-image: linear-gradient(100deg, transparent, #0006 19%, black 44%, black 81%, #0005);
@@ -242,11 +242,11 @@
   .figure { height: min(89vw, calc(var(--stage-height) - 263px)); }
   .ink { top: auto; bottom: calc(var(--floor) + 25vw); height: 45vw; }
   .credits { gap: 5vw; }
-  .credits ul { display: grid; grid-template-columns: repeat(2,max-content); }
+  .credits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 18px; }
 }
 @media (max-width:639px) {
   .prefixOptical { -webkit-text-stroke: 1.5px rgba(186, 230, 253, 0.92); }
-  .poster { --gutter: 6vw; --art-height: clamp(310px,115vw,510px); --art-top: 90px;
+  .poster { --gutter: 6vw; --art-height: clamp(270px,min(106vw,52svh),490px); --art-top: 90px;
     display: block; min-height: 100svh; padding: 0 var(--gutter) 30px; }
   .scenery { bottom: auto; height: calc(var(--art-top) + var(--art-height) + 63px);
     mask-image: linear-gradient(black 84%, transparent); }
@@ -260,13 +260,42 @@
   .copy { width: 100%; padding-top: calc(var(--art-top) + var(--art-height) * .65); }
   .rank { position: absolute; top: calc(var(--art-top) + 2px); left: 0; width: 23%; display: block; font-size: .61rem; line-height: 1.65; }
   .rank::before { display: block; margin: 0 0 9px; width: 22px; }
-  .name { font-size: clamp(3.75rem,14vw,5.5rem); text-shadow: 0 1px 14px #03070566; }
-  .name span:last-child { font-size: var(--last-line-scale, 1.4em); text-shadow: none; }
-  .singleWord span:last-child { font-size: var(--single-word-size, 1.55em); }
+  .name { font-size: clamp(3.3rem,13vw,5.2rem); text-shadow: 0 1px 14px #03070566; }
+  .name span:last-child { font-size: var(--last-line-scale, 1.36em); text-shadow: none; }
+  .singleWord span:last-child { font-size: var(--single-word-size, 1.48em); }
   .alias { margin-top: 17px; }
   .description { margin-top: 12px; max-width: 45ch; }
   .credits { position: relative; inset: auto; margin-top: 25px; padding: 20px 0 0; grid-template-columns: minmax(0,1fr); gap: 17px; }
   .credits ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 13px; }
+}
+@media (max-width:389px) {
+  .name { font-size: clamp(2.8rem,12.2vw,3.9rem); }
+  .singleWord span:last-child { font-size: min(var(--single-word-size, 1.36em), 1.36em); }
+}
+/* Mobile HUD clearance for character-specific interactive posters */
+@media (max-width: 639px) {
+  .poster[data-effect="the-thing-stone"] .figure {
+    top: calc(var(--art-top) + 124px);
+    height: calc(var(--art-height) - 66px);
+  }
+  .poster[data-effect="the-thing-stone"] .copy {
+    padding-top: calc(var(--art-height) * 0.72);
+  }
+  .poster[data-effect="the-thing-stone"] .rank,
+  .poster[data-effect="gambit-kinetic"] .rank,
+  .poster[data-effect="human-torch-inferno"] .rank,
+  .poster[data-effect="mystique-mirrors"] .rank {
+    top: calc(var(--art-top) + 60px);
+    font-size: 0.56rem;
+    line-height: 1.45;
+  }
+  .poster[data-effect="the-thing-stone"] .rank {
+    top: calc(var(--art-top) + 128px);
+  }
+  .poster[data-effect="gambit-kinetic"] .figure {
+    top: calc(var(--art-top) + 18px);
+    height: calc(var(--art-height) - 18px);
+  }
 }
 @media (forced-colors: active) {
   .prefixMetal,

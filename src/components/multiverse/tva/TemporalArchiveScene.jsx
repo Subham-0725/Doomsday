@@ -293,16 +293,17 @@ function ArchiveContent({ isMobile, reducedMotion, onAnchorProject }) {
     };
   }, [allIds, majorCurves, secondaryCurves, majorStateRefs, secStateRefs, reducedMotion]);
 
-  // Automatic responsive camera fit so the entire network fills ~80% width across viewports.
+  // Automatic responsive camera fit so the entire network fills its container cleanly across ratios.
   useEffect(() => {
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const aspect = size.width / Math.max(size.height, 1);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
-    const fitW = 13.8 / Math.tan(hFov / 2);
-    const fitH = 5.4 / Math.tan(vFov / 2);
-    const dist = Math.max(fitW, fitH) * (isMobile ? 1.08 : 1.02);
-    camera.position.set(0, 0.4, dist);
+    const fitW = (isMobile ? 13.0 : 13.8) / Math.tan(hFov / 2);
+    const fitH = (isMobile ? 4.65 : 5.65) / Math.tan(vFov / 2);
+    const dist = Math.max(fitW, fitH) * (isMobile ? 0.98 : 1.02);
+    camera.position.set(0, isMobile ? 0.25 : 0.4, dist);
     camera.lookAt(0, 0.15, 0);
+    camera.updateProjectionMatrix();
   }, [camera, size, isMobile]);
 
   const projVec = useRef(null);

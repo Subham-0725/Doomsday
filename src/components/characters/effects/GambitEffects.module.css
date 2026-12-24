@@ -457,29 +457,38 @@
     left: 50%;
     right: auto;
     translate: -50% 0;
-    top: calc(var(--art-top, 90px) + 14px);
-    width: 92vw;
-    height: 155px;
+    top: calc(var(--art-top, 90px) + 54px);
+    width: 88vw;
+    height: 138px;
   }
 
   .cardSlot {
-    width: 54px;
+    width: 44px;
   }
 
+  /* Position PICK A CARD HUD cleanly BELOW the fixed navbar */
   .controls {
     position: relative;
     inset: auto;
     translate: none;
     align-items: flex-start;
     text-align: left;
-    margin-top: 14px;
+    padding-top: calc(var(--art-top, 90px) - 4px);
+    margin-bottom: 6px;
+    gap: 5px;
   }
 
   .hintBox {
     align-items: flex-start;
   }
 
+  .hintTitle {
+    font-size: 0.88rem;
+  }
+
   .hintSub {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
     white-space: normal;
   }
 }

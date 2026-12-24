@@ -47,6 +47,12 @@ const dmSerifText = DM_Serif_Text({
   display: "swap",
 });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata = {
   title: "Avengers: Doomsday",
   description: "Avengers: Doomsday — Cinematic Storytelling Experience",

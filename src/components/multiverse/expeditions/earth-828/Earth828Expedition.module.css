@@ -585,17 +585,72 @@
 
 /* ── MOBILE ── */
 @media (max-width: 680px) {
+  .stage {
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Keep the Baxter Building skyline pinned inside the scrolling .stage
+     without leaking outside or breaking under transformed ancestors. */
+  .backdrop {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    margin-bottom: -100vh;
+    margin-bottom: -100svh;
+    z-index: 0;
+  }
+
+  /* Balanced mobile scrim keeping daylight skyline & Baxter Building clear behind both rows */
+  .localizedScrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 28, 44, 0.58) 0%,
+        rgba(12, 28, 44, 0.28) 34%,
+        rgba(12, 28, 44, 0.22) 68%,
+        rgba(12, 28, 44, 0.62) 100%
+      ),
+      radial-gradient(
+        ellipse at 50% 42%,
+        rgba(12, 28, 44, 0.04) 0%,
+        rgba(12, 28, 44, 0.26) 100%
+      );
+  }
+
   .layout {
-    padding: 4.8rem 1rem 0.7rem;
+    height: auto;
+    min-height: 100svh;
+    padding: max(5.5rem, calc(4.8rem + env(safe-area-inset-top)))
+      max(0.9rem, env(safe-area-inset-right))
+      max(1.2rem, calc(0.75rem + env(safe-area-inset-bottom)))
+      max(0.9rem, env(safe-area-inset-left));
+    gap: 1rem;
+  }
+
+  .ensembleRow {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.85rem;
+  }
+
+  .copyCol {
+    padding-bottom: 0;
   }
 
   .ensembleStage {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, minmax(110px, 1fr));
-    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(165px, 26svh, 215px);
+    gap: 0.5rem 0.6rem;
+    height: auto;
     align-items: end;
-    padding-top: 0.5rem;
+    padding: 0.25rem 0 0.5rem;
   }
 
   .charBtn {
@@ -608,11 +663,47 @@
     z-index: 1 !important;
   }
 
+  .contactShadow {
+    left: 16%;
+    right: 16%;
+    bottom: 0;
+    height: 9%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(6, 16, 28, 0.72) 0%,
+      rgba(6, 16, 28, 0.24) 56%,
+      transparent 78%
+    );
+  }
+
+  .selectorBar {
+    border-top: 1px solid rgba(216, 229, 234, 0.26);
+    border-radius: 12px;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 28, 44, 0.34) 0%,
+      rgba(12, 28, 44, 0.72) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 0.45rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom));
+  }
+
+  .selectorScroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding: 0.25rem 0.2rem 0.15rem;
+    gap: 0.65rem;
+  }
+
   .focusRow {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(190px, 42%) 1fr;
+    grid-template-rows: minmax(190px, 42svh) auto;
     gap: 0.65rem;
-    overflow-y: auto;
   }
 
   .focusVisual {

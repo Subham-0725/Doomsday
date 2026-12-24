@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import TVATimeDoor from "./TVATimeDoor";
 import TVATerminal from "./TVATerminal";
+import CinematicScrollIndicator from "../shared/CinematicScrollIndicator";
 import styles from "./TVA.module.css";
 
 const ARRIVAL_IMG = "/images/multiverse/tva/arrival.webp";
@@ -53,6 +54,19 @@ export default function TVASection() {
       window.removeEventListener("resize", syncViewport);
     };
   }, []);
+
+  // Lock background page scroll strictly while the full-screen Temporal Archive overlay is active.
+  useEffect(() => {
+    if (phase !== "ARCHIVE_ACTIVE") return;
+    const prevOverflow = document.body.style.overflow;
+    const lenis = typeof window !== "undefined" ? window.__lenis : null;
+    document.body.style.overflow = "hidden";
+    lenis?.stop();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      lenis?.start();
+    };
+  }, [phase]);
 
   // Restrained chamber typography reveal whenever CHAMBER_IDLE becomes active.
   useLayoutEffect(() => {
@@ -195,6 +209,21 @@ export default function TVASection() {
           isMobile={isMobile}
           reducedMotion={reducedMotion}
           onReturnToChamber={() => setPhase("CHAMBER_IDLE")}
+        />
+      )}
+
+      {/* Continuation indicator shown only in normal scrollable TVA states (never over Time Door or Archive) */}
+      {(phase === "TVA_READY" || phase === "CHAMBER_IDLE") && (
+        <CinematicScrollIndicator
+          eyebrow="BEYOND THE SACRED TIMELINE"
+          destination="MULTIVERSAL PHENOMENA"
+          instruction="SCROLL TO DISCOVER"
+          accentColor="#FFCC76"
+          glowColor="rgba(213, 140, 50, 0.38)"
+          targetId="incursion"
+          visible
+          reducedMotion={reducedMotion}
+          className={styles.tvaScrollIndicator}
         />
       )}
     </section>

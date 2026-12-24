@@ -18,6 +18,8 @@ function easeInOutCubic(t) {
 export default function NexusCameraController({
   mode,
   selectedId,
+  nexusLayout,
+  fittedOrbitRadius,
   progressRef,
   pointerRef,
   orbitRef,
@@ -31,7 +33,10 @@ export default function NexusCameraController({
   onReturnSettled,
 }) {
   const { camera, size } = useThree();
-  const baseFov = isMobile ? 54 : 44;
+  const baseFov = nexusLayout?.fov ?? (isMobile ? 54 : 44);
+  const nexusTarget = nexusLayout?.target || NEXUS_DEFAULT_TARGET;
+  const nexusOrbitDefaults = nexusLayout?.orbit || NEXUS_DEFAULT_ORBIT;
+  const defaultRadius = fittedOrbitRadius ?? nexusOrbitDefaults.radius;
 
   const currentTarget = useRef(new THREE.Vector3(-10.8, 2.5, -12.0));
   const posScratch = useRef(new THREE.Vector3());
@@ -51,15 +56,21 @@ export default function NexusCameraController({
 
   // Local damped orbit state owned solely by this controller
   const smoothNexusOrbit = useRef({
-    theta: NEXUS_DEFAULT_ORBIT.theta,
-    phi: NEXUS_DEFAULT_ORBIT.phi,
-    radius: isMobile ? 33 : NEXUS_DEFAULT_ORBIT.radius,
+    theta: nexusOrbitDefaults.theta,
+    phi: nexusOrbitDefaults.phi,
+    radius: defaultRadius,
   });
 
   const smoothPlanetOrbit = useRef({
     theta: 0,
     phi: 1.42,
   });
+
+  const getRealityPlacement = (reality) => {
+    const p = nexusLayout?.placements?.[reality.id];
+    if (p) return p;
+    return { position: reality.position, radius: reality.radius };
+  };
 
   const { positionCurve, lookCurve } = useMemo(() => {
     const zPull = isMobile ? 3.8 : 0;
@@ -102,11 +113,19 @@ export default function NexusCameraController({
 
   useEffect(() => {
     if (resetTick > 0) {
-      smoothNexusOrbit.current.theta = NEXUS_DEFAULT_ORBIT.theta;
-      smoothNexusOrbit.current.phi = NEXUS_DEFAULT_ORBIT.phi;
-      smoothNexusOrbit.current.radius = isMobile ? 33 : NEXUS_DEFAULT_ORBIT.radius;
+      smoothNexusOrbit.current.theta = nexusOrbitDefaults.theta;
+      smoothNexusOrbit.current.phi = nexusOrbitDefaults.phi;
+      smoothNexusOrbit.current.radius = defaultRadius;
+      if (orbitRef?.current) {
+        orbitRef.current.theta = nexusOrbitDefaults.theta;
+        orbitRef.current.phi = nexusOrbitDefaults.phi;
+        orbitRef.current.radius = defaultRadius;
+        orbitRef.current.targetTheta = nexusOrbitDefaults.theta;
+        orbitRef.current.targetPhi = nexusOrbitDefaults.phi;
+        orbitRef.current.targetRadius = defaultRadius;
+      }
     }
-  }, [resetTick, isMobile]);
+  }, [resetTick, nexusOrbitDefaults.theta, nexusOrbitDefaults.phi, defaultRadius, orbitRef]);
 
   useEffect(() => {
     const prev = lastModeRef.current;
@@ -118,10 +137,15 @@ export default function NexusCameraController({
 
     if (mode === "NEXUS_ENTRY") {
       smoothNexusOrbit.current = {
-        theta: NEXUS_DEFAULT_ORBIT.theta,
-        phi: NEXUS_DEFAULT_ORBIT.phi,
-        radius: isMobile ? 33 : NEXUS_DEFAULT_ORBIT.radius,
+        theta: nexusOrbitDefaults.theta,
+        phi: nexusOrbitDefaults.phi,
+        radius: defaultRadius,
       };
+      if (orbitRef?.current) {
+        orbitRef.current.targetTheta = nexusOrbitDefaults.theta;
+        orbitRef.current.targetPhi = nexusOrbitDefaults.phi;
+        orbitRef.current.targetRadius = defaultRadius;
+      }
     }
 
     if (mode === "REALITY_APPROACH" && prev === "NEXUS_EXPLORE") {
@@ -141,8 +165,13 @@ export default function NexusCameraController({
       smoothNexusOrbit.current.theta = savedOrbitRef.current.theta;
       smoothNexusOrbit.current.phi = savedOrbitRef.current.phi;
       smoothNexusOrbit.current.radius = savedOrbitRef.current.radius;
+      if (orbitRef?.current) {
+        orbitRef.current.targetTheta = savedOrbitRef.current.theta;
+        orbitRef.current.targetPhi = savedOrbitRef.current.phi;
+        orbitRef.current.targetRadius = savedOrbitRef.current.radius;
+      }
     }
-  }, [mode, selectedId, camera, isMobile]);
+  }, [mode, selectedId, camera, nexusOrbitDefaults.theta, nexusOrbitDefaults.phi, defaultRadius, orbitRef]);
 
   const computeOrbitPos = (target, theta, phi, radius, out) => {
     const sinPhi = Math.sin(phi);
@@ -154,31 +183,34 @@ export default function NexusCameraController({
   };
 
   // Compute camera-relative framing target so EVERY reality sits identically on the right (desktop)
-  // or upper-center (mobile) regardless of world position or orbit angle.
+  // or upper-center (mobile) regardless of responsive world position or orbit angle.
   const computeRealityFraming = (reality, theta, phi, outPos, outLook) => {
+    const placement = getRealityPlacement(reality);
     const aspect = size.width / Math.max(size.height, 1);
     const aspectScale = THREE.MathUtils.clamp(aspect / 1.5, 0.82, 1.15);
     const dist = isMobile
-      ? reality.mobileOrbitDistance
+      ? reality.kind === "void"
+        ? 16.5 * (placement.radius / 3.4)
+        : placement.radius * 3.95
       : (reality.orbitDistance / aspectScale) * 1.02;
 
-    computeOrbitPos(reality.position, theta, phi, dist, outPos);
+    computeOrbitPos(placement.position, theta, phi, dist, outPos);
 
     fwdScratch.current
       .set(
-        reality.position[0] - outPos.x,
-        reality.position[1] - outPos.y,
-        reality.position[2] - outPos.z
+        placement.position[0] - outPos.x,
+        placement.position[1] - outPos.y,
+        placement.position[2] - outPos.z
       )
       .normalize();
     rightScratch.current.crossVectors(fwdScratch.current, upVec.current).normalize();
 
-    outLook.set(...reality.position);
+    outLook.set(...placement.position);
     if (isMobile) {
-      outLook.y -= reality.radius * 0.42;
+      outLook.y -= placement.radius * 0.42;
     } else {
       // Shift target LEFT along camera-right so the planet renders cleanly on the RIGHT half
-      const shiftAmount = reality.kind === "void" ? 2.1 : reality.radius * 0.68;
+      const shiftAmount = reality.kind === "void" ? 2.1 : placement.radius * 0.68;
       outLook.addScaledVector(rightScratch.current, -shiftAmount);
     }
   };
@@ -225,15 +257,14 @@ export default function NexusCameraController({
       transitionElapsed.current += delta;
       const t = THREE.MathUtils.clamp(transitionElapsed.current / dur, 0, 1);
 
-      const nexusR = isMobile ? 33 : NEXUS_DEFAULT_ORBIT.radius;
       computeOrbitPos(
-        NEXUS_DEFAULT_TARGET,
-        NEXUS_DEFAULT_ORBIT.theta,
-        NEXUS_DEFAULT_ORBIT.phi,
-        nexusR,
+        nexusTarget,
+        nexusOrbitDefaults.theta,
+        nexusOrbitDefaults.phi,
+        defaultRadius,
         posScratch.current
       );
-      lookScratch.current.set(...NEXUS_DEFAULT_TARGET);
+      lookScratch.current.set(...nexusTarget);
 
       const eased = easeInOutCubic(t);
       camera.position.lerpVectors(startPosRef.current, posScratch.current, eased);
@@ -282,13 +313,13 @@ export default function NexusCameraController({
       }
 
       computeOrbitPos(
-        NEXUS_DEFAULT_TARGET,
+        nexusTarget,
         smooth.theta,
         smooth.phi,
         smooth.radius,
         posScratch.current
       );
-      lookScratch.current.set(...NEXUS_DEFAULT_TARGET);
+      lookScratch.current.set(...nexusTarget);
 
       camera.position.lerp(posScratch.current, reducedMotion ? 0.25 : 0.09);
       currentTarget.current.lerp(lookScratch.current, reducedMotion ? 0.25 : 0.09);
@@ -369,6 +400,7 @@ export default function NexusCameraController({
     if (mode === "EXPEDITION_DESCENT" && selectedId) {
       const reality = REALITY_BY_ID[selectedId];
       if (!reality) return;
+      const placement = getRealityPlacement(reality);
       const dur = reducedMotion ? 0.5 : 2.3;
       transitionElapsed.current += delta;
       const t = THREE.MathUtils.clamp(transitionElapsed.current / dur, 0, 1);
@@ -376,9 +408,9 @@ export default function NexusCameraController({
 
       // Dive smoothly from overview down to low-orbit horizon.
       // Keep Earth-828 slightly further back (1.65x) so procedural terrain never turns blurry.
-      const startDist = isMobile ? reality.mobileOrbitDistance : reality.orbitDistance;
+      const startDist = isMobile ? placement.radius * 3.95 : reality.orbitDistance;
       const endDist =
-        reality.radius *
+        placement.radius *
         (reality.id === "earth-828" ||
         reality.id === "earth-10005" ||
         reality.id === "earth-838"
@@ -387,16 +419,16 @@ export default function NexusCameraController({
       const dist = THREE.MathUtils.lerp(startDist, endDist, eased);
 
       computeOrbitPos(
-        reality.position,
+        placement.position,
         smoothPlanetOrbit.current.theta + eased * 0.25,
         THREE.MathUtils.lerp(smoothPlanetOrbit.current.phi, 1.24, eased),
         dist,
         posScratch.current
       );
       lookScratch.current.set(
-        reality.position[0],
-        reality.position[1] + reality.radius * 0.16,
-        reality.position[2]
+        placement.position[0],
+        placement.position[1] + placement.radius * 0.16,
+        placement.position[2]
       );
 
       camera.position.lerp(posScratch.current, 0.18);
@@ -436,13 +468,13 @@ export default function NexusCameraController({
       const t = THREE.MathUtils.clamp(transitionElapsed.current / dur, 0, 1);
 
       computeOrbitPos(
-        NEXUS_DEFAULT_TARGET,
+        nexusTarget,
         savedOrbitRef.current.theta,
         savedOrbitRef.current.phi,
         savedOrbitRef.current.radius,
         posScratch.current
       );
-      lookScratch.current.set(...NEXUS_DEFAULT_TARGET);
+      lookScratch.current.set(...nexusTarget);
 
       const eased = easeInOutCubic(t);
       camera.position.lerpVectors(startPosRef.current, posScratch.current, eased);

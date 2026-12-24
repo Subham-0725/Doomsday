@@ -572,3 +572,52 @@ body {
     rgba(8, 11, 10, 0.84) 100%
   );
 }
+
+/* Short-viewport & mobile landscape safety (prevents titles colliding with fixed navbar) */
+@media (max-height: 540px) {
+  .doom-hero-safe-stack {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .doom-hero-title {
+    font-size: clamp(2.4rem, 11vh, 3.8rem);
+  }
+
+  .doom-hero-subtitle {
+    font-size: clamp(0.7rem, 2.8vh, 0.95rem);
+  }
+
+  .doom-hero-tagline {
+    font-size: clamp(0.85rem, 3.4vh, 1.05rem);
+  }
+
+  .doom-hero-scroll-cue {
+    display: none;
+  }
+
+  .doom-chapter-heading {
+    font-size: clamp(2.1rem, 10vh, 3.4rem);
+  }
+
+  .doom-ch2-heading-top,
+  .doom-ch3-heading-top {
+    font-size: clamp(1.9rem, 9vh, 3rem);
+  }
+
+  .doom-ch2-heading-bottom,
+  .doom-ch3-heading-main {
+    font-size: clamp(2.3rem, 11vh, 3.8rem);
+  }
+
+  .doom-chapter-narrative,
+  .doom-ch2-narrative-lead,
+  .doom-ch2-narrative-emphasis,
+  .doom-ch2-s2-lead,
+  .doom-ch2-s2-emphasis,
+  .doom-ch2-s3-emphasis,
+  .doom-ch2-s3-question,
+  .doom-ch3-identity-name,
+  .doom-ch3-ambition-emphasis {
+    font-size: clamp(1.1rem, 4.8vh, 1.65rem);
+  }
+}
